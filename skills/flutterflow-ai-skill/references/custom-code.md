@@ -1,0 +1,143 @@
+# Custom code
+
+Custom code is Dart that you write yourself inside a FlutterFlow project. Use it for the part that FlutterFlow cannot do, and keep that part small. A whole page written as one custom widget can no longer be edited visually.
+
+## Which kind?
+
+| Kind | Use it for | Example |
+|---|---|---|
+| Custom function | A quick calculation or text change, with an answer right away | "2 of 5 finished" |
+| Custom action | Work that takes time or needs a package | Read a file, call a service |
+| Custom widget | Something to look at that FlutterFlow does not have | A special chart |
+
+Before you write one, check the widgets and actions FlutterFlow already has. Then check whether a component is enough.
+
+## Custom function: write only the body
+
+FlutterFlow writes the first line from `args` and `returns`. Give it just the inside:
+
+```dart
+app.customFunction(
+  'progressLabel',
+  args: {'finished': int_, 'total': int_},
+  returns: string,
+  code: r"return '$finished of $total finished';",
+  description: 'Text for the reading progress line.',
+);
+```
+
+A function cannot have imports and cannot read app state by itself. Pass the value in as an argument ([docs](https://docs.flutterflow.io/concepts/custom-code/custom-functions)).
+
+If you write a full function here, the dry run still passes, so nothing warns you.
+
+The `r` before the quote stops your script from filling in `$finished` too early. Without it, Dart looks for `finished` in the script and fails.
+
+## Custom action: write the whole function
+
+An action always returns a `Future`. The name in the code must match the name you register.
+
+```dart
+final dynamic loadGreeting = app.customAction(
+  'loadGreeting',
+  args: {'name': string},
+  returns: string,
+  code: r"""
+Future<String> loadGreeting(String name) async {
+  await Future<void>.delayed(const Duration(milliseconds: 200));
+  return 'Hello, $name';
+}
+""",
+  description: 'Builds a greeting after a short wait.',
+);
+```
+
+The next step needs a place to keep the answer. Declare it with `app.state('greeting', string);`. Then call the action and use its result:
+
+```dart
+onTap: [
+  CallCustomAction(
+    loadGreeting,
+    args: {'name': 'Reader'},
+    outputAs: 'greetingResult',
+  ),
+  UpdateAppState.set('greeting', ActionOutput('greetingResult')),
+],
+```
+
+In a real action, decide what happens when the network fails or the user closes the page before it finishes.
+
+## Custom widget
+
+```dart
+class ProgressDots extends StatefulWidget {
+  const ProgressDots({super.key, this.width, this.height, this.total});
+
+  final double? width;
+  final double? height;
+  final int? total;
+
+  @override
+  State<ProgressDots> createState() => _ProgressDotsState();
+}
+
+class _ProgressDotsState extends State<ProgressDots> {
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        width: widget.width,
+        height: widget.height,
+        child: Wrap(
+          spacing: 4,
+          children: [
+            for (var i = 0; i < (widget.total ?? 0); i++)
+              const Icon(Icons.circle, size: 12),
+          ],
+        ),
+      );
+}
+```
+
+Register it with its own settings. To give it a size in a script, put it in a Container that has one:
+
+```dart
+final dynamic dots = app.customWidget(
+  'ProgressDots',
+  parameters: {'total': int_},
+  description: 'One dot per book.',
+  code: widgetCode, // the class above, as text
+);
+
+// inside a page:
+Container(width: 200, height: 24, child: dots(total: 5)),
+```
+
+- **Keep `width` and `height` in the class.** FlutterFlow needs both to size the widget ([docs](https://docs.flutterflow.io/concepts/custom-code/custom-widgets)). Do not list them under `parameters:`, and do not pass them in the script. The CLI refuses them there with `Unknown parameter(s)`. You can set them in the editor.
+- **Use a `StatefulWidget`.** In an earlier test, the FlutterFlow editor refused to save a `StatelessWidget` that the CLI had accepted.
+- **Let your own settings be empty.** Write `final int? total;` and use `widget.total ?? 0`. Someone can place the widget in the editor without filling in every field.
+- **Leave out the `material.dart` import.** FlutterFlow adds it.
+
+## Packages from pub.dev
+
+Add the package in the same script as the code that uses it:
+
+```dart
+app.pubDependency('intl', '^0.20.0');
+```
+
+The CLI does not choose a package or a version for you. Check that the package supports every platform the app runs on and that it is still maintained. The version above is only an example.
+
+## Changing code that already exists
+
+`app.customFunction`, `app.customAction` and `app.customWidget` create new items. Running the same declaration again does nothing. Using the same name with different code stops with an error.
+
+To change an existing item, read its current code first and keep the parts you were not asked to change. Then use the matching update call. `flutterflow ai docs custom-code` lists them for your version.
+
+Do not copy a file out of `generated_code/` and send it back as the new code. FlutterFlow adds its own lines at the top of that file, and they would be added twice.
+
+## Check it properly
+
+The CLI checks the format, the names and the shape of custom code. It does not check that the code fits the rest of your project. A wrong field name or a missing import can pass a dry run. In our test, a widget with a misspelled setting name in its code passed too.
+
+1. The workspace has a scratch folder called `.ffai_staging`. Put the code in a file under `.ffai_staging/lib/`. For a widget, add `import 'package:flutter/material.dart';` at the top of this test file only. For a custom function, wrap the body in a complete function in this test file, such as `String progressLabel(int finished, int total) { ... }`.
+2. Run `dart analyze .ffai_staging/` and fix the errors. This needs a fresh `generated_code/`, so it only works for a project that already exists.
+3. Copy the code into your script without the added import, and do a dry run. For a custom function, copy only the body.
+4. After the push, run the app from FlutterFlow and use the feature ([ways to run it](https://docs.flutterflow.io/testing/run-your-app)). Only that shows that the code works.

@@ -1,0 +1,131 @@
+# FlutterFlow AI skill
+
+A set of instructions that teaches an AI coding agent to work on [FlutterFlow](https://www.flutterflow.io) projects from the terminal, carefully and in small steps.
+
+You describe the change. The skill tells the agent to read your project, write a small script, test it, show you what will change and ask before it touches your real app.
+
+**This is an early version.** The new-app steps are tested up to the check before a push, with an API key. Signing in through the browser is not tested yet. Changing a live project with this version is not tested yet, so start with a new or unimportant project.
+
+Version 0.1. Made by Duško Ličanin. This is an unofficial project. It is not made by, reviewed by or connected to FlutterFlow.
+
+## What has been tested
+
+New to words like CLI, workspace or push? They are explained in [Getting started](skills/flutterflow-ai-skill/references/getting-started.md#words-you-will-meet).
+
+| What | Status |
+|---|---|
+| Installing the FlutterFlow CLI 0.0.56 in a clean folder on a Mac | Tested 2026-12-22 |
+| Creating a workspace for a new app with an API key, without a paid plan | Tested 2026-12-22 |
+| The example app and the main code snippets, checked with the CLI's own check, without a push. Not included: the Firestore and existing-page snippets. | Tested 2026-12-23 |
+| Signing in with `flutterflow login` | **Not tested yet** |
+| Opening and editing an existing project with this version | **Not tested yet** |
+| Pushing a change to a live project with this version, reading it back and undoing it | **Not tested yet** |
+| Using the skill in Claude Code | Tested 2026-12-23. It loads from a project folder. The install commands below copy the files correctly into an empty home folder, but we have not started Claude Code from that copy. In one practice task the agent made two pages, did a dry run, then stopped and asked before the push. We also asked 12 questions about FlutterFlow work, with and without the skill. A second AI, which did not know which answers used the skill, marked 11 of 12 as right with it and 4 of 12 without it. |
+| Installing the skill in Codex | Written, **not tested yet** |
+| Windows and Linux | Not tested. The commands below are written for a Mac or Linux terminal. |
+
+## What you need
+
+- [Claude Code](https://code.claude.com/docs) or [Codex](https://developers.openai.com/codex).
+- Git.
+- Dart 3.7 or newer. It comes with [Flutter](https://docs.flutter.dev/get-started).
+- A FlutterFlow account. You can practise on your own computer without a paid plan: make a workspace for a new app and check scripts in it. To open or change an existing project you need a paid plan. We have not tested whether the first push of a new app needs one too. After that push the app counts as an existing project, so reading it back or changing it from the CLI may need a paid plan. When we tried to open an existing project without a plan, the CLI showed `HTTP 402: FlutterFlow AI SDK access requires an active paid, enterprise, or beta plan` (2026-12-22). See [FlutterFlow pricing](https://www.flutterflow.io/pricing).
+
+## Install
+
+### Claude Code
+
+```bash
+git clone https://github.com/DanLika/flutterflow-ai-skill.git
+mkdir -p ~/.claude/skills
+cp -R flutterflow-ai-skill/skills/flutterflow-ai-skill ~/.claude/skills/
+```
+
+Start a new Claude Code session and type `/flutterflow-ai-skill`. If it appears in the list, it is installed.
+
+### Codex
+
+Not tested yet. These steps follow the [Codex documentation](https://developers.openai.com/codex/skills).
+
+```bash
+git clone https://github.com/DanLika/flutterflow-ai-skill.git
+mkdir -p ~/.agents/skills
+cp -R flutterflow-ai-skill/skills/flutterflow-ai-skill ~/.agents/skills/
+```
+
+### Other agents
+
+The skill is plain Markdown. Ask your agent to read `skills/flutterflow-ai-skill/SKILL.md` before it starts. We have not tested this.
+
+### Update
+
+Remove the old copy first, so files that no longer exist do not stay behind. For Codex, use `~/.agents/skills` instead of `~/.claude/skills`.
+
+```bash
+cd flutterflow-ai-skill
+git pull
+rm -rf ~/.claude/skills/flutterflow-ai-skill
+cp -R skills/flutterflow-ai-skill ~/.claude/skills/
+```
+
+### Uninstall
+
+```bash
+rm -rf ~/.claude/skills/flutterflow-ai-skill
+rm -rf ~/.agents/skills/flutterflow-ai-skill
+```
+
+## Where to start
+
+### I am new to this
+
+1. Install the skill, as shown above.
+2. Follow [Getting started](skills/flutterflow-ai-skill/references/getting-started.md). It explains the words, makes a workspace for a new practice app and ends with your first check. Nothing on FlutterFlow changes in those steps.
+3. In the terminal, go to the workspace folder and start your agent (`claude` or `codex`). Paste this:
+
+   > Use the flutterflow-ai-skill skill. I am a beginner. Read this workspace and explain what is in it. Then suggest one small change to the first page. Do not push anything until I say yes.
+
+You should get a short explanation and one suggestion. When you agree, the agent does a dry run and shows you the result. It should then ask again before the first push, which creates the app in your FlutterFlow account.
+
+The first push of a new app has no earlier version to go back to. If you do not want the app, delete the project in FlutterFlow.
+
+**To undo a later change** (these steps come from the FlutterFlow documentation, we have not tested them with this version), open the project in FlutterFlow, go to the branch history, find the commit from before the change and choose **Restore Branch to Commit**. This also removes anything done after that commit. FlutterFlow keeps automatic snapshots too: 1 hour on Free, 1 day on Basic, 3 days on Growth and 7 days on Business ([docs](https://docs.flutterflow.io/collaboration/saving-versioning), read 2026-12-22).
+
+### I already use FlutterFlow
+
+Read [Safe changes](skills/flutterflow-ai-skill/references/safe-changes.md) first. It covers old local copies, pushes that time out, and working while a teammate has the editor open.
+
+### I know FlutterFlow and Dart well
+
+Start with [SKILL.md](skills/flutterflow-ai-skill/SKILL.md) and use the map:
+
+- [Pages, layout and components](skills/flutterflow-ai-skill/references/pages-and-components.md)
+- [State, actions and data](skills/flutterflow-ai-skill/references/state-actions-and-data.md)
+- [Custom code](skills/flutterflow-ai-skill/references/custom-code.md)
+- [Troubleshooting and limits](skills/flutterflow-ai-skill/references/troubleshooting-and-limits.md)
+- [Example app](skills/flutterflow-ai-skill/examples/reading_list.dart)
+
+## What it does not do
+
+- It does not replace the FlutterFlow editor or its documentation.
+- It does not run your app or test it on a phone.
+- It does not cover the CLI's newer kind of workspace, called `fft`. [Getting started](skills/flutterflow-ai-skill/references/getting-started.md#why---interface-sdk) explains the difference.
+- It does not install the FlutterFlow CLI or store your API key.
+- It cannot stop an agent from making a mistake. Read what the agent shows you before you say yes.
+
+FlutterFlow also has official plugins for [Claude Code](https://docs.flutterflow.io/flutterflow-cli/claude-code) and [Codex](https://docs.flutterflow.io/flutterflow-cli/codex). They install the CLI and store your key. We have not tested this skill together with them.
+
+## Next
+
+- Test a push, read-back and undo on a live project
+- Test the Codex install
+- Cover `fft` workspaces
+- More on responsive layouts, animations and branches
+
+## Something wrong?
+
+Open an issue with your CLI version, the command you ran and the error. Remove your API key, project ID and any private data first.
+
+## Licence
+
+[MIT](LICENSE). FlutterFlow is a trademark of its owner.

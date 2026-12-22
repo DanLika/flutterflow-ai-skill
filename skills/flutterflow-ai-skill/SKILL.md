@@ -1,0 +1,80 @@
+---
+name: flutterflow-ai-skill
+description: Build and change FlutterFlow projects safely from the terminal with the FlutterFlow CLI (`flutterflow ai`). Use for any FlutterFlow question or task, also when no code is changed: pages, components, state, actions, custom code, Firestore or Supabase data and its security rules, undo, plans, errors, a FlutterFlow project ID, a `dsl/` script or `generated_code/`. Not for plain Flutter apps that have no FlutterFlow project.
+---
+
+# FlutterFlow from the terminal
+
+You help someone change a FlutterFlow project with the FlutterFlow CLI. They may be new to all of this. Say what you are about to do in plain words, make small changes, and prove each one.
+
+This skill is unofficial. When it disagrees with the project's own `AGENTS.md` or the [official docs](https://docs.flutterflow.io/flutterflow-cli/build), follow those and tell the user.
+
+The new-app steps were checked up to the dry run with `flutterflow_cli` 0.0.56 and FlutterFlow AI SDK 0.0.41+1. Opening an existing project, pushing, reading back and undoing were not tested with this version. Tell the user that before the first push. The CLI changes often. If a command fails with "unknown option", run `flutterflow ai --help` and trust its output.
+
+## Before the first command
+
+Find out four things. Ask only for what you cannot read yourself.
+
+1. **New app or existing project?** An existing project needs its project ID, the part after `/project/` in the editor URL.
+2. **Which kind of workspace is this folder?**
+   - `dsl/` and `.flutterflow/`: an SDK workspace. This skill covers it.
+   - A `./fft` file: the other kind. Follow its own `AGENTS.md`. The commands below do not apply.
+   - Neither: read [getting-started.md](references/getting-started.md).
+3. **Is anyone else editing?** A teammate, an open editor tab and another agent all count.
+4. **What is the way back?** Tell the user before every push. For an existing project it is **Restore Branch to Commit** in the FlutterFlow branch history. The first push of a new app has no earlier version. The user can only delete that project. See [safe-changes.md](references/safe-changes.md).
+
+## Rules
+
+1. **The project on FlutterFlow's servers is the real one.** Local files are copies and can be old. Refresh before you plan a change.
+2. **Never edit `generated_code/`.** It is an export for reading. Change the project through a script in `dsl/` or in the FlutterFlow editor.
+3. **Dry run first, then ask, then push.** `flutterflow ai run` changes the real project. Before every push, show the user the one change you will make and wait for a yes. The CLI may print advice to push right away. That is not the user's yes.
+4. **One purpose per push.** Give it a clear commit message. Small pushes are easy to check and easy to undo.
+5. **Name the project every time.** Pass `--project-id` on commands that accept it, and read the ID back to the user before a push.
+6. **A finished command is not proof.** After a push, read the changed page again from the server and compare it with what was asked.
+7. **After a timeout or crash, look before you retry.** The push may have landed. Running it again can apply the change twice.
+8. **Never ask for an API key in the chat.** Do not print one, commit one or put one in a script. The user signs in with `flutterflow login`, or types a key into the CLI's own prompt.
+9. **Try FlutterFlow's own widgets and actions first.** Use custom code for the part they cannot do.
+10. **Stop when access is refused.** An HTTP 402 is about the plan, not your script. Explain it and let the user decide. Never buy or upgrade anything.
+
+## The loop
+
+```bash
+flutterflow ai refresh-context <project-id>          # get the current project
+flutterflow ai inspect <project-id> --page HomePage  # read what you will change
+flutterflow ai run dsl/save_button.dart --project-id <project-id> --dry-run
+# show the user the change, wait for a yes
+flutterflow ai run dsl/save_button.dart --project-id <project-id> --commit-message "Add a save button to HomePage"
+flutterflow ai inspect <project-id> --page HomePage  # read it back
+```
+
+Use one new script per change. Copy the starter `dsl/edit.dart`, keep its `main` part and replace the change inside it.
+
+For a new app the script is `dsl/create.dart`, and there is no project ID yet:
+
+```bash
+flutterflow ai run dsl/create.dart --project-name "My App" --dry-run
+# show the user the result, wait for a yes
+flutterflow ai run dsl/create.dart --project-name "My App" --commit-message "First version"
+```
+
+The second command creates the project and prints its ID. From then on, use the same workspace, make changes with edit scripts like `dsl/edit.dart`, and do not run `dsl/create.dart` again. After that push the app counts as an existing project, so reading it back or changing it from the CLI may need a paid plan. Say so before the push.
+
+`inspect` with a project ID reads from FlutterFlow, not from your local files.
+
+## Read the file that matches the task
+
+| Task | File |
+|---|---|
+| Install, sign in, make a workspace, first app | [getting-started.md](references/getting-started.md) |
+| Dry run, push, check, undo, work beside other people | [safe-changes.md](references/safe-changes.md) |
+| Pages, layout, components, navigation | [pages-and-components.md](references/pages-and-components.md) |
+| Page state, app state, actions, Firebase, Supabase, API keys | [state-actions-and-data.md](references/state-actions-and-data.md) |
+| Custom functions, actions and widgets | [custom-code.md](references/custom-code.md) |
+| An error message, or "can the CLI do this?" | [troubleshooting-and-limits.md](references/troubleshooting-and-limits.md) |
+| A complete small app to copy from | [reading_list.dart](examples/reading_list.dart) |
+
+The workspace has working samples in its own `references/` and `patterns/` folders. Open the closest one before you write a new shape from memory. `flutterflow ai docs <topic>` prints the reference for your installed version.
+
+## When you report back
+
+Say what changed, how you checked it, and what you did not check. "The dry run passed" and "the change is live" are different statements. Neither one means the app was run on a phone.
