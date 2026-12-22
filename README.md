@@ -20,7 +20,7 @@ New to words like CLI, workspace or push? They are explained in [Getting started
 | Signing in with `flutterflow login` | **Not tested yet** |
 | Opening and editing an existing project with this version | **Not tested yet** |
 | Pushing a change to a live project with this version, reading it back and undoing it | **Not tested yet** |
-| Using the skill in Claude Code | Tested 2026-12-23. It loads from a project folder. The install commands below copy the files correctly into an empty home folder, but we have not started Claude Code from that copy. In one practice task the agent made two pages, did a dry run, then stopped and asked before the push. We also asked 12 questions about FlutterFlow work, with and without the skill. A second AI, which did not know which answers used the skill, marked 11 of 12 as right with it and 4 of 12 without it. |
+| Using the skill in Claude Code | Tested 2026-12-23. It loads from a project folder. The install commands below copy the files correctly into an empty home folder, but we have not started Claude Code from that copy. In one practice task the agent made two pages, did a dry run, then stopped and asked before the push. We also asked 12 questions about FlutterFlow work, with and without the skill. A second AI, which did not know which answers used the skill, marked the answers. With the skill, 11, 11 and 12 of 12 were right in three runs. Without it, 4 of 12 were right in one run. |
 | Installing the skill in Codex | Written, **not tested yet** |
 | Windows and Linux | Not tested. The commands below are written for a Mac or Linux terminal. |
 
@@ -93,7 +93,7 @@ The first push of a new app has no earlier version to go back to. If you do not 
 
 ### I already use FlutterFlow
 
-Read [Safe changes](skills/flutterflow-ai-skill/references/safe-changes.md) first. It covers old local copies, pushes that time out, and working while a teammate has the editor open.
+First make a workspace for your project, as shown in [Getting started](skills/flutterflow-ai-skill/references/getting-started.md#make-a-workspace). Then read [Safe changes](skills/flutterflow-ai-skill/references/safe-changes.md). It covers old local copies, pushes that time out, and working while a teammate has the editor open.
 
 ### I know FlutterFlow and Dart well
 

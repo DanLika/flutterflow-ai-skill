@@ -72,7 +72,7 @@ The CLI has two kinds of workspace. For an existing project it picks the newer k
 
 ## Your first check
 
-In a new-app workspace, check the starter script. This does not change anything on FlutterFlow:
+In a new-app workspace, check the starter script. This does not change anything on FlutterFlow. The first check downloads about 50 MB and can take a few minutes:
 
 ```bash
 cd reading_list

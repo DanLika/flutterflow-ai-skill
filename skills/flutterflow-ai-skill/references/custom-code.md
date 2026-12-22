@@ -99,11 +99,15 @@ class _ProgressDotsState extends State<ProgressDots> {
 Register it with its own settings. To give it a size in a script, put it in a Container that has one:
 
 ```dart
+const widgetCode = r'''
+// the class above
+''';
+
 final dynamic dots = app.customWidget(
   'ProgressDots',
   parameters: {'total': int_},
   description: 'One dot per book.',
-  code: widgetCode, // the class above, as text
+  code: widgetCode,
 );
 
 // inside a page:
@@ -138,6 +142,6 @@ Do not copy a file out of `generated_code/` and send it back as the new code. Fl
 The CLI checks the format, the names and the shape of custom code. It does not check that the code fits the rest of your project. A wrong field name or a missing import can pass a dry run. In our test, a widget with a misspelled setting name in its code passed too.
 
 1. The workspace has a scratch folder called `.ffai_staging`. Put the code in a file under `.ffai_staging/lib/`. For a widget, add `import 'package:flutter/material.dart';` at the top of this test file only. For a custom function, wrap the body in a complete function in this test file, such as `String progressLabel(int finished, int total) { ... }`.
-2. Run `dart analyze .ffai_staging/` and fix the errors. This needs a fresh `generated_code/`, so it only works for a project that already exists.
+2. Run `dart analyze .ffai_staging/` and fix the errors. This needs a fresh `generated_code/`, so it only works for a project that already exists. For a new app, skip steps 1 and 2 until after the first push.
 3. Copy the code into your script without the added import, and do a dry run. For a custom function, copy only the body.
 4. After the push, run the app from FlutterFlow and use the feature ([ways to run it](https://docs.flutterflow.io/testing/run-your-app)). Only that shows that the code works.
