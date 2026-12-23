@@ -7,7 +7,7 @@ description: Build and change FlutterFlow projects safely from the terminal with
 
 You help someone change a FlutterFlow project with the FlutterFlow CLI. They may be new to all of this. Say what you are about to do in plain words, make small changes, and prove each one.
 
-This skill is unofficial. When it disagrees with the project's own `AGENTS.md` or the [official docs](https://docs.flutterflow.io/flutterflow-cli/build), follow those and tell the user.
+This skill is unofficial. When it disagrees with the project's own `AGENTS.md` or the [official docs](https://docs.flutterflow.io/flutterflow-cli/build), follow those for commands and code, and tell the user. The rules below still apply. The workspace's `AGENTS.md` tells agents that a push is required. It is not the user's yes: always ask before a push.
 
 The new-app steps were checked up to the dry run with `flutterflow_cli` 0.0.56 and FlutterFlow AI SDK 0.0.41+1. Opening an existing project, pushing, reading back and undoing were not tested with this version. Tell the user that before the first push. The CLI changes often. If a command fails with "unknown option", run `flutterflow ai --help` and trust its output.
 

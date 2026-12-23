@@ -60,12 +60,12 @@ The skill is plain Markdown. Ask your agent to read `skills/flutterflow-ai-skill
 
 ### Update
 
-Remove the old copy first, so files that no longer exist do not stay behind. For Codex, use `~/.agents/skills` instead of `~/.claude/skills`.
+Start in the folder where you ran `git clone`. These commands remove the old copy first, so files that no longer exist do not stay behind. For Codex, use `~/.agents/skills` instead of `~/.claude/skills`.
 
 ```bash
-cd flutterflow-ai-skill
-git pull
-rm -rf ~/.claude/skills/flutterflow-ai-skill
+cd flutterflow-ai-skill &&
+git pull &&
+rm -rf ~/.claude/skills/flutterflow-ai-skill &&
 cp -R skills/flutterflow-ai-skill ~/.claude/skills/
 ```
 
@@ -94,7 +94,7 @@ The first push of a new app has no earlier version to go back to. If you do not 
 
 ### I already use FlutterFlow
 
-First make a workspace for your project, as shown in [Getting started](skills/flutterflow-ai-skill/references/getting-started.md#make-a-workspace). Then read [Safe changes](skills/flutterflow-ai-skill/references/safe-changes.md). It covers old local copies, pushes that time out, and working while a teammate has the editor open.
+First [install the CLI](skills/flutterflow-ai-skill/references/getting-started.md#install-the-cli), sign in and make a workspace for your project. You need a paid plan for this. Then read [Safe changes](skills/flutterflow-ai-skill/references/safe-changes.md). It covers old local copies, pushes that time out, and working while a teammate has the editor open.
 
 ### I know FlutterFlow and Dart well
 

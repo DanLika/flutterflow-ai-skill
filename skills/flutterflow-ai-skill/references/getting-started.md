@@ -5,6 +5,8 @@
 | Word | Meaning |
 |---|---|
 | CLI | A program you use by typing commands in a terminal |
+| Dart | The programming language that FlutterFlow scripts and Flutter apps use |
+| Path | The list of folders where your terminal looks for programs |
 | SDK | The FlutterFlow toolkit that the CLI downloads. It lets a Dart file describe your app. |
 | Workspace | A folder on your computer that is linked to one FlutterFlow project |
 | `dsl/` | The folder in the workspace that holds your change scripts |
