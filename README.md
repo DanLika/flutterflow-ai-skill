@@ -6,7 +6,7 @@ You describe the change. The skill tells the agent to read your project, write a
 
 **This is an early version.** We tested creating and changing one small live project, with an API key. Signing in through the browser is not tested yet. Large projects are not tested with this version either, so start with a new or unimportant project.
 
-Version 0.1.3. Made by Duško Ličanin. This is an unofficial project. It is not made by, reviewed by or connected to FlutterFlow.
+Version 0.1.4. Made by Duško Ličanin. This is an unofficial project. It is not made by, reviewed by or connected to FlutterFlow.
 
 ## What has been tested
 
@@ -19,7 +19,7 @@ New to words like CLI, workspace or push? They are explained in [Getting started
 | The example app and the main code snippets, checked with the CLI's own check, without a push. Not included: the Firestore snippets. | Tested 2026-12-23 |
 | Edits to existing pages, applied to a project on our own computer | Tested 2026-12-23. A few of them were also pushed to a live test project, see below. |
 | Building two small apps with this skill: a habit tracker, and a recipe app with sign-in and Firestore | Tested 2026-12-23 on our own computer, with version 0.1.2. Both passed the check at the end, without a push. The recipe app passed with the missing Firebase setup filtered out. The problems we found are fixed in 0.1.3. |
-| The Firestore rule for private data | Passed 14 checks in the local Firestore emulator, 2026-12-23. Not deployed. |
+| Email sign-in and a private Firestore list | Tested 2026-12-23 on the live test project with the free Firebase plan, in Chrome with two made-up users: sign up, sign in, wrong password, sign out, adding a book, and no access to the other user's books. The rule passed 11 checks on the live database and 14 in the local emulator. Other sign-in methods and a real phone are not tested. |
 | Signing in with `flutterflow login` | **Not tested yet** |
 | Pushing a new app without a paid plan | Tried 2026-12-23. FlutterFlow refused it with HTTP 402 and created nothing. |
 | Opening a project without a paid plan | Tried 2026-12-22. FlutterFlow refused it with HTTP 402. With the Basic plan it worked, 2026-12-23. |

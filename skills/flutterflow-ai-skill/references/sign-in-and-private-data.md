@@ -5,16 +5,17 @@ Before you change a project with anything on this page, follow [Safe changes](sa
 Contents
 - What the user sets up
 - Pages for sign-in and a private list
+- Close the page and the open rule
 - The rule that protects the data
 - The order for a new app
 
-This page is for an app where people sign in with Firebase and see only their own data. The script compiles on our computer with SDK 0.0.41+1. The rules passed 14 checks in the local Firestore emulator. Neither was tested on a live project.
+This page is for an app where people sign in with Firebase and see only their own data. On 2026-12-23 we pushed the scripts to a live test project with SDK 0.0.41+1 and used the app in Chrome with two made-up users. The rule passed 11 checks on the live database. A real phone and other sign-in methods are not tested.
 
 ## What the user sets up
 
 - Firebase, connected in the FlutterFlow settings. The free Spark plan is enough to start.
 - **Email/Password**, turned on under Authentication in the Firebase console.
-- An index: a list that filters by one field and sorts by another needs one. The dry run does not check this, and without it the list fails in the running app. Deploy the indexes from FlutterFlow's Firestore settings, or open the link in the error message.
+- An index: a list that filters by one field and sorts by another needs one. The dry run does not check this. Without the index the running app shows no error, only the loading text that never ends. A new index took several minutes to get ready in our test, and until then the list looks the same. Deploy the indexes from FlutterFlow's Firestore settings, or open the link that Firebase prints in the app's log.
 
 ## Pages for sign-in and a private list
 
@@ -109,6 +110,35 @@ app.firebaseAuth(
 - `obscureText: true` hides the password while the user types.
 - To give each person their own document, add `autoCreateUserDocument: true` and `userCollectionName: 'users'` to `app.firebaseAuth`. In that collection `photo_url` must have the type `imagePath`, not `string`.
 
+## Close the page and the open rule
+
+Do this in a second script, after the push that adds the pages. Without it, two things are wrong (seen on a live project, 2026-12-23):
+
+- A signed-out person can open `/my-books` by its address. They see no books, only "Loading..." that never ends.
+- FlutterFlow makes its own rules for the new collection, and they let **everyone** read, change and delete the books. If somebody presses Deploy in the FlutterFlow Firestore settings, these can replace the safe rule below.
+
+Add this import to the script:
+
+```text
+import 'package:flutterflow_ai/src/helpers/routing_helpers.dart'
+    show setPageRequiresAuth;
+```
+
+```dart
+app.raw((project) {
+  setPageRequiresAuth(project, pageName: 'MyBooksPage', requiresAuth: true);
+  final id = project.backend.collections.entries
+      .singleWhere((e) => e.value.identifier.name == 'books')
+      .key;
+  final rules = project.backend.ensureFirestore().ensureRules().collectionRules;
+  rules[id] = (rules[id]?.deepCopy() ?? CollectionRules())..isExcluded = true;
+});
+```
+
+- `isExcluded` is the setting **exclude from rule generation** in the editor. From then on you keep the rule for this collection yourself.
+- The dry run lists only the page. It does not mention the rule setting, so tell the user about it.
+- After the push, look at `generated_code/firebase/firestore.rules`. There must be no `match /books` with `if true` in it. We have not tested what the Deploy button does after this.
+
 ## The rule that protects the data
 
 The query in the app is not protection. Anyone can send their own request, so the rule has to refuse it:
@@ -137,5 +167,7 @@ service cloud.firestore {
 1. First push the pages without sign-in and without Firestore.
 2. The user sets up Firebase in FlutterFlow.
 3. Add sign-in and Firestore with a second script.
+4. Close the page and the open rule with a third script.
+5. Deploy the rule and the index, wait until the index is ready, then test with two made-up users.
 
 Until step 2 is done, the check stops with `... but Firebase config files are not uploaded`. The workspace sample `references/auth_shell_dsl.dart` hides this message with a filter called `_keepValidationError`. You may use that filter for a dry run, to check the rest of the script. Never use it for a push. A check that passes with it does not mean that Firebase is ready, so say this to the user.
