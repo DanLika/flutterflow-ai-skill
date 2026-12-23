@@ -1,6 +1,6 @@
 # Pages, layout and components
 
-The page and component snippets come from complete scripts that passed the FlutterFlow validator with SDK 0.0.41+1. The edits to existing pages were applied to a project on our own computer, and two of them also to a live test project. To find a widget, run `flutterflow ai docs search "progress bar"`. For its arguments, run `flutterflow ai docs symbol ProgressBar.linear`. Calls on the app need `app.` in front, such as `flutterflow ai docs symbol app.themeColor`.
+The page and component snippets come from complete scripts that passed the FlutterFlow validator with SDK 0.0.41+1. The edits to existing pages were applied to a project on our own computer, and two of them also to a live test project. To find a widget, run `flutterflow ai docs search "progress bar"`. For its arguments, run `flutterflow ai docs symbol ProgressBar.linear`. Calls on the app need `app.` in front, such as `flutterflow ai docs symbol app.themeColor`. Calls on a page edit need `EditWidgetEditor.`, such as `flutterflow ai docs symbol EditWidgetEditor.ensureInsertedBefore`.
 
 ## Before you add anything
 
@@ -42,14 +42,16 @@ Button(
 
 - **A list inside a Column needs a limit on its height.** Wrap it: `Expanded(ListView(...))`.
 - **Text beside an icon or checkbox in a Row** needs `Expanded(Text(...))`. Without it, long text can run off the screen.
+- **Do not use a Checkbox to change its own item in a list of your own data type.** In the exported app, with a list in app state, it showed a tick after the second tap, although the saved value was *not finished* (tested 2026-12-23). The exported code remembers the tick by the content of the item, so expect the same in page state. Use two icon buttons with `visible:`, as in the [example app](../examples/reading_list.dart).
+- **Give a page its own Back button.** In light mode the automatic arrow of `AppBar` was white on an almost white bar in our exported app. Add a Back button to the page, or set the colour of the arrow in FlutterFlow.
 - **Use `spacing:`** on a Column, Row or ListView for the gaps. You do not need empty boxes between items.
-- **Do not set a fixed width for a full-width button.** Use `width: double.infinity`.
+- **Do not set a fixed width for a full-width button.** Use `width: double.infinity`. Not directly inside a Row: there, wrap the button in `Expanded`. The dry run accepts the wrong version, but the page breaks when it runs.
 
 A dry run does not measure the screen. Look at the page in FlutterFlow at a small and a large phone size, with long text.
 
 ## The usual parts of a first app
 
-This example has light and dark colours, a list with an empty text, a form with a required field, a Save button below the scrolling part and a bottom navigation. It compiles on our computer with SDK 0.0.41+1. We have not run it on a phone.
+This example has light and dark colours, a list with an empty text, a form with a required field, a Save button below the scrolling part and a bottom navigation. The script passes the check on our computer with SDK 0.0.41+1. We have not built or run this app.
 
 ```dart
 app.themeColor('primary', 0xFF2E7D5B, dark: 0xFF7BD3AC);
@@ -63,7 +65,7 @@ final countFinished = app.customFunction(
   args: {'books': listOf(book)},
   returns: int_,
   description: 'Counts the finished books.',
-  code: 'return books.where((b) => b.finished).length;',
+  code: 'return (books ?? []).where((b) => b.finished).length;',
 );
 
 final shelf = app.page(
@@ -108,6 +110,7 @@ final add = app.page(
       Button(
         'Save',
         name: 'SaveButton',
+        textColor: Colors.primaryBackground,
         onTap: [
           ValidateForm('BookForm'),
           UpdateAppState.addToList(
@@ -117,6 +120,7 @@ final add = app.page(
               'finished': false,
             }),
           ),
+          ClearTextField('TitleField'),
           Snackbar('Saved'),
         ],
       ),
@@ -131,9 +135,10 @@ app.bottomNav(items: [
 ```
 
 - **Empty list:** `empty:` and `loading:` on a ListView work only with `query:` (a database list). For a list from app state, show a text with `visible:` as above.
-- **Form:** `ValidateForm` comes first, so the other actions run only when the form is valid. `required: true` accepts a name made of spaces only, because the generated check looks only for an empty text.
+- **Form:** `ValidateForm` comes first, so the other actions run only when the form is valid. `ClearTextField` empties the field after saving. Without it, a second tap on Save adds the same book again. `required: true` accepts a name made of spaces only, because the generated check looks only for an empty text.
 - **Typed text:** read it from the field with `WidgetState('TitleField', WidgetStateProperty.text)`, as above. Do not save it with `onChanged: SetState(...)` for a button. In the exported code `onChanged` waits 2 seconds after the last key, so a quick tap on the button uses old or empty text (seen 2026-12-23).
-- **Dark mode:** give buttons a theme colour for their text (`textColor:`). The default is one fixed colour.
+- **Saved message:** look at it in light mode after the first push. In our test app, the message from the first push was white on a transparent background. If yours is too, set its background colour in FlutterFlow.
+- **Dark mode:** give buttons a theme colour for their text, as the Save button above does with `textColor:`. The default is one fixed colour.
 
 ## A component
 
@@ -171,7 +176,7 @@ When a workspace is linked to a project, it has generated names for the pages in
 import 'package:my_app_workspace/flutterflow_project.dart' as ff;
 ```
 
-First find the widget. `single` stops the script if there is no match or more than one, so you cannot change the wrong widget by accident:
+First find the widget. `single` stops the script if there is no match or more than one, so the script does not have to guess:
 
 ```dart
 final addButton = ff.Pages.booksPage.widgets.byText('Add a book').single;
@@ -196,11 +201,42 @@ app.editPage(ff.Pages.booksPage, (page) {
 });
 ```
 
-- `ensureActions` sets the whole list of actions for that tap. Read the current actions first and include the ones you want to keep.
-- A widget you insert needs a `name:`. Without it, the script stops.
-- App state and data types need the generated names too: `UpdateAppState.addToList(ff.AppState.books, Struct(ff.Structs.book, {...}))`. With a plain name the script stops with `Use ff.AppState.books instead of a raw app-state name`.
-- Do not use `page.findByName('...')` or a page name as plain text for things that already exist. The script stops with `Typed SDK authoring validation failed`.
-- **Do not run an insert script twice.** In our tests, a second run of `ensureInsertedBefore` or `ensureInsertedAfter` added the widget again, even with the same `name:`.
+- `ensureActions` sets the whole list of actions for that tap. Read the current actions first with `flutterflow ai inspect <project-id> --node <key>` and include the ones you want to keep.
+- A widget you insert needs a `name:` that no other widget on the page has. Without a name, the script stops. If the widget next to that place has the same type and the same name, the script **replaces** it. In our test an existing button lost its text and its tap action this way, and the dry run still passed (2026-12-23).
+- App state and data types need the generated names too: `UpdateAppState.addToList(ff.AppState.books, Struct(ff.Structs.book, {...}))`. With a plain name, an action that changes app state usually stops with `Use ff.AppState.books instead of a raw app-state name`. In a widget that you insert, and when you only read a value, a plain name can pass. So do not rely on this check: use the generated name everywhere.
+- Do not use `page.findByName('...')` or a page name as plain text for things that already exist. The script usually stops with a message that starts with `Use ff.Pages.` or `Use Navigate(ff.Pages.`. A page name inside a widget that you insert can pass, but use the generated name there too.
+- **After an insert, a removal or a move, find the widget again by its key.** `addButton` above remembers a place on the page, not the button itself. If the same script first puts something in front of it, the next change goes to the wrong widget, and the dry run still passes (tested 2026-12-23). `page.findByKey(addButton.key)` always finds the right one. For the same reason, run `refresh-context` before you write the script.
+- **Do not run an insert script twice.** The result depends on what is next to that place. If the copy from the first run is still there, the second run replaces it, and later changes to that widget are lost. If something else is there now, you get a second copy. We saw both in our tests.
+
+### Move existing widgets
+
+A moved widget keeps its key, its look and its actions. Do not build it again. This puts two buttons side by side, equally wide. It needs one more import:
+
+```text
+import 'package:flutterflow_ai/src/helpers/widget_helpers.dart'
+    show setExpanded;
+```
+
+```dart
+final aboutButton = ff.Pages.booksPage.widgets.byText('About').single;
+
+app.editPage(ff.Pages.booksPage, (page) {
+  final add = page.findByKey(addButton.key);
+  final about = page.findByKey(aboutButton.key);
+  page.ensureInsertedBefore(
+    add,
+    Row(name: 'ButtonRow', spacing: 12, children: []),
+  );
+  page.ensureMovedTo(add, page.findByName('ButtonRow'));
+  page.ensureMovedTo(about, page.findByName('ButtonRow'));
+  page.mutateNode(add, (node) => setExpanded(node, flex: 1));
+  page.mutateNode(about, (node) => setExpanded(node, flex: 1));
+});
+```
+
+`findByName` works here because the same script made the row. `setExpanded` does the job of `Expanded` for a widget that already exists. We ran this as a dry run on a live test project and read the resulting page (2026-12-23). We did not push it.
+
+### More about edits
 
 The [edit example](../examples/edit_reading_list.dart) is a complete script that adds a page and a button that opens it.
 

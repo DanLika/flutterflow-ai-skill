@@ -34,18 +34,25 @@ void buildReadingList(App app) {
                   spacing: 8,
                   crossAxis: CrossAxis.center,
                   children: [
-                    Checkbox(
-                      value: item['finished'],
-                      onChanged: [
-                        UpdateAppState.updateItemAtIndex(
-                          'books',
-                          item.index,
-                          Struct(book, {
-                            'title': item['title'],
-                            'finished': Not(item['finished']),
-                          }),
-                        ),
-                      ],
+                    // Two icons, not a Checkbox. A Checkbox keeps its own tick
+                    // and can show the wrong one after the second tap.
+                    IconButton(
+                      'check_box',
+                      visible: item['finished'],
+                      onTap: UpdateAppState.updateItemAtIndex(
+                        'books',
+                        item.index,
+                        Struct(book, {'title': item['title'], 'finished': false}),
+                      ),
+                    ),
+                    IconButton(
+                      'check_box_outline_blank',
+                      visible: Not(item['finished']),
+                      onTap: UpdateAppState.updateItemAtIndex(
+                        'books',
+                        item.index,
+                        Struct(book, {'title': item['title'], 'finished': true}),
+                      ),
                     ),
                     Expanded(Text(item['title'], style: Styles.bodyLarge)),
                   ],
@@ -74,28 +81,34 @@ void buildReadingList(App app) {
         child: Column(
           spacing: 12,
           children: [
-            TextField(name: 'titleInput', hint: 'Book title'),
+            // The form shows its own message under the field when it is empty.
+            Form(
+              name: 'BookForm',
+              child: TextField(name: 'titleInput', hint: 'Book title', required: true),
+            ),
             Button(
               'Save',
               name: 'SaveBookButton',
               width: double.infinity,
               onTap: [
-                If(
-                  Not(Equals(WidgetState('titleInput', WidgetStateProperty.text), '')),
-                  then: [
-                    UpdateAppState.addToList(
-                      'books',
-                      Struct(book, {
-                        'title': WidgetState('titleInput', WidgetStateProperty.text),
-                        'finished': false,
-                      }),
-                    ),
-                    ClearTextField('titleInput'),
-                    NavigateBack(),
-                  ],
-                  orElse: Snackbar('Enter a title first.'),
+                ValidateForm('BookForm'),
+                UpdateAppState.addToList(
+                  'books',
+                  Struct(book, {
+                    'title': WidgetState('titleInput', WidgetStateProperty.text),
+                    'finished': false,
+                  }),
                 ),
+                ClearTextField('titleInput'),
+                NavigateBack(navigateToRootPageOnFailure: true),
               ],
+            ),
+            // The arrow in the app bar is hard to see in light mode.
+            Button(
+              'Back',
+              name: 'BackButton',
+              width: double.infinity,
+              onTap: NavigateBack(navigateToRootPageOnFailure: true),
             ),
           ],
         ),
@@ -110,10 +123,25 @@ Future<void> main(List<String> args) async {
     return i >= 0 && i + 1 < args.length ? args[i + 1] : null;
   }
 
-  const known = {'--project-id', '--project-name', '--commit-message', '--dry-run'};
-  final unknown = args.where((a) => a.startsWith('--') && !known.contains(a));
-  if (unknown.isNotEmpty) {
-    stderr.writeln('Unknown option: ${unknown.join(', ')}');
+  // Stops at every word it does not know. Without this, a mistyped --dry-run
+  // would be ignored and the script would push.
+  const withValue = {'--project-id', '--project-name', '--commit-message'};
+  for (var i = 0; i < args.length; i++) {
+    if (withValue.contains(args[i])) {
+      i++;
+    } else if (args[i] != '--dry-run') {
+      stderr.writeln('Unknown option: ${args[i]}');
+      exit(64);
+    }
+  }
+
+  // A workspace that has this file already belongs to a project, and the script
+  // could change that project. This check does not catch every such workspace,
+  // so the dry run must also say "Resolved target mode: create".
+  if (value('--project-id') == null &&
+      File('lib/flutterflow_project.dart').existsSync()) {
+    stderr.writeln('This workspace already belongs to a project. '
+        'Make a new workspace for a new app.');
     exit(64);
   }
 

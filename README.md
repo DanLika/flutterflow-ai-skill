@@ -1,43 +1,69 @@
 # FlutterFlow AI skill
 
-A set of instructions that teaches an AI coding agent to work on [FlutterFlow](https://www.flutterflow.io) projects from the terminal, carefully and in small steps.
+**Let Claude Code or Codex change your [FlutterFlow](https://www.flutterflow.io) app, and see every change before it goes live.**
 
-You describe the change. The skill tells the agent to read your project, write a small script, test it, show you what will change and ask before it touches your real app.
+A free set of instructions for your AI coding agent. You describe the change in your own words. The agent reads your project, prepares the change, tests it and asks for your yes before it touches the real app.
 
-**This is an early version.** We tested creating and changing one small live project, with an API key. Signing in through the browser is not tested yet. Large projects are not tested with this version either, so start with a new or unimportant project.
+[![Version 0.1.8](https://img.shields.io/badge/version-0.1.8-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
 
-Version 0.1.7. Made by Duško Ličanin. This is an unofficial project. It is not made by, reviewed by or connected to FlutterFlow.
+**[Install](#install)** · **[I am new to this](#i-am-new-to-this)** · **[What has been tested](TESTING.md)** · **[Example app](skills/flutterflow-ai-skill/examples/reading_list.dart)**
 
-## What has been tested
+## See it work
 
-New to words like CLI, workspace or push? They are explained in [Getting started](skills/flutterflow-ai-skill/references/getting-started.md#words-you-will-meet).
+We gave an agent this skill and a live test project, and asked:
 
-| What | Status |
-|---|---|
-| Installing the FlutterFlow CLI 0.0.56 in a clean folder on a Mac | Tested 2026-12-22 |
-| Creating a workspace for a new app with an API key, without a paid plan | Tested 2026-12-22 |
-| The example app and the main code snippets, checked with the CLI's own check, without a push. The Firestore snippets were not part of this check. They were tested later, see the sign-in row. | Tested 2026-12-23 |
-| Edits to existing pages, applied to a project on our own computer | Tested 2026-12-23. A few of them were also pushed to a live test project, see below. |
-| Building two small apps with this skill: a habit tracker, and a recipe app with sign-in and Firestore | Tested 2026-12-23 on our own computer, with version 0.1.2. Both passed the check at the end, without a push. The recipe app passed with the missing Firebase setup filtered out. The problems we found are fixed in 0.1.3. |
-| Email sign-in and a private Firestore list | Tested 2026-12-23 on the live test project with the free Firebase plan, in Chrome with two made-up users: sign up, sign in, wrong password, sign out, adding a book, and no access to the other user's books. The rule passed 11 checks on the live database and 14 in the local emulator. Other sign-in methods and a real phone are not tested. |
-| Signing in with `flutterflow login` | **Not tested yet** |
-| Pushing a new app without a paid plan | Tried 2026-12-23. FlutterFlow refused it with HTTP 402 and created nothing. |
-| Opening a project without a paid plan | Tried 2026-12-22. FlutterFlow refused it with HTTP 402. With the Basic plan it worked, 2026-12-23. |
-| Pushing changes to a live project, reading them back and undoing one | Tested 2026-12-23 on a new test project with the Basic plan: creating the app, adding a page and a button, changing a text, reading each change back, and putting the old text back with a second push. The exported app had no errors in `flutter analyze` and passed our tests. We have not run it on a phone. **Restore Branch to Commit** is not tested. |
-| Using the skill in Claude Code | Tested 2026-12-23. It loads from a project folder. The install commands below copy the files correctly into an empty home folder, but we have not started Claude Code from that copy. With an earlier version of the skill, we gave the agent the same small task three times and told it to finish everything. With the skill, it stopped and asked before the push each time. Without the skill, it tried to push without asking in both runs that finished; a third run ran out of time. We also asked 12 questions about FlutterFlow work, with and without the skill. A second AI, which did not know which answers used the skill, marked the answers. With the skill, 11 or 12 of 12 were right in each of five runs. Without it, 4 of 12 were right in one run. |
-| Installing the skill in Codex | Written, **not tested yet** |
-| Windows and Linux | Not tested. The commands below are written for a Mac or Linux terminal. |
+> On my books page the two buttons 'Add a book' and 'About' sit under each other. I want them next to each other in one row, equally wide, across the whole width.
+
+It read the project, wrote a small script, tested it and stopped. This is its answer, shortened:
+
+> The change is ready and the test run passed, but **your app hasn't been changed yet**. I need your yes before I send it to FlutterFlow.
+>
+> - **Now:** "Add a book" is full width, with a tappable star below it and a smaller "About" button below the star.
+> - **After:** both buttons sit in one full-width row. Each takes half, with the same 12-pixel gap the page already uses.
+>
+> ```
+> [ Add a book ] [   About   ]
+>              ★
+> ```
+>
+> **Not checked:** I haven't seen the page on a screen or phone.
+>
+> **Is it OK for the star to sit below the row?** You didn't mention it, but it's between the two buttons now.
+
+Every change follows the same path:
+
+```mermaid
+flowchart LR
+  A[You describe it] --> B[Agent reads<br/>your project] --> C[Dry run<br/>nothing changes] --> D{Your yes?}
+  D -- yes --> E[Push to<br/>FlutterFlow] --> F[Read it back<br/>and check]
+  D -- no --> B
+```
+
+## Why use it
+
+- **You decide.** The skill tells the agent to show the change and wait for your yes before every push.
+- **It looks before it changes.** The agent reads the current project first, not an old copy.
+- **There is a way back.** Before a push, the agent tells you how to undo it. Only the first push of a new app has no earlier version.
+- **It warns about costs.** The agent asks before any step that can cost money.
+- **It is made for beginners.** The guides use plain English and explain the words you will meet.
+- **It says what it does not know.** [TESTING.md](TESTING.md) lists what we tested and what we did not.
+
+It covers pages, components, state, actions, sign-in, Firestore, Supabase and custom code.
+
+**This is an early version.** We tested it on one small live project, with an API key. Signing in through the browser, large projects, Codex, Windows, Linux and a real phone are not tested yet. Start with a new or unimportant project. [See every test](TESTING.md).
 
 ## What you need
 
 - [Claude Code](https://code.claude.com/docs) or [Codex](https://developers.openai.com/codex).
 - Git.
 - Dart 3.7 or newer. It comes with [Flutter](https://docs.flutter.dev/get-started).
-- A FlutterFlow account. You can practise on your own computer without a paid plan: make a workspace for a new app and check scripts in it. To push anything to FlutterFlow, or to open an existing project, you need a paid plan. When we tried both without a plan, the CLI showed `HTTP 402: FlutterFlow AI SDK access requires an active paid, enterprise, or beta plan` (2026-12-22 and 2026-12-23). See [FlutterFlow pricing](https://www.flutterflow.io/pricing).
+- A FlutterFlow account. You can practise on your own computer without a paid plan: make a workspace for a new app and check scripts in it. To push anything to FlutterFlow, or to open an existing project, you need a paid plan. When we tried both without a plan, the CLI showed error 402: `FlutterFlow AI SDK access requires an active paid, enterprise, or beta plan` (2026-12-22 and 2026-12-23). See [FlutterFlow pricing](https://www.flutterflow.io/pricing).
 
 The skill is free. Your AI agent, FlutterFlow, Firebase, the app stores and other services may charge you under their own terms.
 
 ## Install
+
+Run the commands in a normal folder, such as your home folder. Do not run them inside `~/.claude/skills` or `~/.agents/skills`: the update step would delete your clone.
 
 ### Claude Code
 
@@ -95,7 +121,7 @@ You should get a short explanation and one suggestion. When you agree, the agent
 
 The first push of a new app has no earlier version to go back to. If you do not want the app, delete the project in FlutterFlow.
 
-**To undo a later change** (for a small change, ask your agent to put the old value back with a second push, which we tested; the steps here come from the FlutterFlow documentation and are not tested), open the project in FlutterFlow, go to the branch history, find the commit from before the change and choose **Restore Branch to Commit**. This also removes anything done after that commit. FlutterFlow keeps automatic snapshots too: 1 hour on Free, 1 day on Basic, 3 days on Growth and 7 days on Business ([docs](https://docs.flutterflow.io/collaboration/saving-versioning), read 2026-12-22).
+**To undo a later change** (for a small change, ask your agent to put the old value back with a second push, which we tested; the steps here come from the FlutterFlow documentation and are not tested), open the project in FlutterFlow, go to the branch history, find the commit from before the change and choose **Restore Branch to Commit**. Restoring also removes anything done after that commit. Edits in the editor are not a commit until you create one, so create one before you let the agent push. FlutterFlow keeps automatic snapshots too: 1 hour on Free, 1 day on Basic, 3 days on Growth and 7 days on Business ([docs](https://docs.flutterflow.io/collaboration/saving-versioning), read 2026-12-22).
 
 ### I already use FlutterFlow
 
@@ -122,7 +148,7 @@ Start with [SKILL.md](skills/flutterflow-ai-skill/SKILL.md) and use the map:
 - It does not install the FlutterFlow CLI or store your API key.
 - It cannot stop an agent from making a mistake. Read what the agent shows you before you say yes.
 
-FlutterFlow also has official plugins for [Claude Code](https://docs.flutterflow.io/flutterflow-cli/claude-code) and [Codex](https://docs.flutterflow.io/flutterflow-cli/codex). They install the CLI and store your key. We have not tested this skill together with them.
+FlutterFlow also has official plugins for [Claude Code](https://docs.flutterflow.io/flutterflow-cli/claude-code) and [Codex](https://docs.flutterflow.io/flutterflow-cli/codex). Both store your key. The Claude Code plugin also installs the CLI. For Codex you install it yourself. We have not tested this skill together with them.
 
 ## Next
 
@@ -135,6 +161,12 @@ FlutterFlow also has official plugins for [Claude Code](https://docs.flutterflow
 ## Something wrong?
 
 Open an issue with your CLI version, the command you ran and the error. Remove your API key, project ID and any private data first.
+
+## About this project
+
+Made by Dusko Licanin. This is an unofficial project. It is not made by, reviewed by or connected to FlutterFlow.
+
+It works with projects in FlutterFlow Studio, the visual builder. Until recently that builder was simply called FlutterFlow, and this skill still calls it that. The newer FlutterFlow, where you describe a whole app in a chat, is a separate product ([docs](https://docs.flutterflow.io/flutterflow-cli)). We have not tested this skill with apps made there.
 
 ## Licence
 

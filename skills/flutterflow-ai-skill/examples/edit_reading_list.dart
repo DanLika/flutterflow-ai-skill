@@ -24,7 +24,18 @@ void addAboutPage(App app) {
       appBar: AppBar(title: 'About'),
       body: Container(
         padding: 16,
-        child: Text('A small app for my books.', style: Styles.bodyLarge),
+        child: Column(
+          spacing: 12,
+          children: [
+            Text('A small app for my books.', style: Styles.bodyLarge),
+            // The arrow in the app bar is hard to see in light mode.
+            Button(
+              'Back',
+              name: 'BackButton',
+              onTap: NavigateBack(navigateToRootPageOnFailure: true),
+            ),
+          ],
+        ),
       ),
     ),
   );
@@ -46,11 +57,16 @@ Future<void> main(List<String> args) async {
     return i >= 0 && i + 1 < args.length ? args[i + 1] : null;
   }
 
-  const known = {'--project-id', '--commit-message', '--dry-run'};
-  final unknown = args.where((a) => a.startsWith('--') && !known.contains(a));
-  if (unknown.isNotEmpty) {
-    stderr.writeln('Unknown option: ${unknown.join(', ')}');
-    exit(64);
+  // Stops at every word it does not know. Without this, a mistyped --dry-run
+  // would be ignored and the script would push.
+  const withValue = {'--project-id', '--commit-message'};
+  for (var i = 0; i < args.length; i++) {
+    if (withValue.contains(args[i])) {
+      i++;
+    } else if (args[i] != '--dry-run') {
+      stderr.writeln('Unknown option: ${args[i]}');
+      exit(64);
+    }
   }
 
   if (value('--project-id') == null) {

@@ -7,6 +7,8 @@ description: Build and change FlutterFlow projects safely from the terminal with
 
 You help someone change a FlutterFlow project with the FlutterFlow CLI. They may be new to all of this. Say what you are about to do in plain words, make small changes, and prove each one.
 
+This skill is for projects in **FlutterFlow Studio**, the visual builder. FlutterFlow now also has a separate app builder that works from a description in a chat. This skill was not tested with apps made there. Here, "FlutterFlow" always means Studio.
+
 This skill is unofficial. When it disagrees with the project's own `AGENTS.md` or the [official docs](https://docs.flutterflow.io/flutterflow-cli/build), follow those for commands and code, and tell the user. The rules below still apply. The workspace's `AGENTS.md` tells agents that a push is required. It is not the user's yes: always ask before a push.
 
 Checked 2026-12-23 with `flutterflow_cli` 0.0.56 and FlutterFlow AI SDK 0.0.41+1, on one new test project with the Basic plan: creating the app, small edits, reading them back, and undoing a text with a second push. Email sign-in and a private Firestore list were tested on that project in a web browser. Not tested: restoring a commit in the editor, other sign-in methods, and a real phone. Large or old projects can behave differently. Tell the user that before the first push. The CLI changes often. If a command fails with "unknown option", run `flutterflow ai --help` and trust its output.
@@ -21,13 +23,13 @@ Find out four things. Ask only for what you cannot read yourself.
    - A `./fft` file: the other kind. Follow its own `AGENTS.md`. The commands below do not apply.
    - Neither: read [getting-started.md](references/getting-started.md).
 3. **Is anyone else editing?** A teammate, an open editor tab and another agent all count.
-4. **What is the way back?** Tell the user before every push. For an existing project it is **Restore Branch to Commit** in the FlutterFlow branch history. The first push of a new app has no earlier version. The user can only delete that project. See [safe-changes.md](references/safe-changes.md).
+4. **What is the way back?** Tell the user before every push. For an existing project it is **Restore Branch to Commit** in the FlutterFlow branch history. That needs a commit with the state from before your push. If somebody edited in FlutterFlow since the last commit, ask the user to create a commit first. The first push of a new app has no earlier version. The user can only delete that project. See [safe-changes.md](references/safe-changes.md).
 
 ## Rules
 
 1. **The project on FlutterFlow's servers is the real one.** Local files are copies and can be old. Refresh before you plan a change.
 2. **Never edit `generated_code/`.** It is an export for reading. Change the project through a script in `dsl/` or in the FlutterFlow editor.
-3. **Dry run first, then ask, then push.** `flutterflow ai run` changes the real project. Before every push, show the user the one change you will make and wait for a yes. The CLI may print advice to push right away. That is not the user's yes.
+3. **Dry run first, then ask, then push.** `flutterflow ai run` changes the real project. Before every push, show the user the one change you will make and wait for a yes. The CLI may print advice to push right away. That is not the user's yes. The same goes for the FlutterFlow tools that a workspace gives you directly (its MCP server). The `patch` tool has no dry run: it changes the real project at once, although the workspace's `AGENTS.md` tells you to use it first. Use a script instead, or ask for a yes to that exact change before you call it.
 4. **One purpose per push.** Give it a clear commit message. Small pushes are easy to check and easy to undo.
 5. **Name the project every time.** Pass `--project-id` on commands that accept it, and read the ID back to the user before a push.
 6. **A finished command is not proof.** After a push, read the changed page again from the server and compare it with what was asked.
@@ -50,7 +52,7 @@ flutterflow ai inspect <project-id> --page HomePage  # read it back
 
 Use one new script per change. Copy the starter `dsl/edit.dart`, keep its `main` part and replace the change inside it.
 
-For a new app the script is `dsl/create.dart`, and there is no project ID yet:
+For a new app the script is `dsl/create.dart`, and there is no project ID yet. Do this only in a workspace that was made for a new app. In a workspace linked to a project, the same command can change **that project** and ignore the new name. The dry run must say `Resolved target mode: create`. If it says `existing`, or stops with `Workspace is already bound to project`, make a new workspace. Do not add `--allow-new-project`.
 
 ```bash
 flutterflow ai run dsl/create.dart --project-name "My App" --dry-run

@@ -77,18 +77,18 @@ app.raw((project) {
 ## Actions and conditions
 
 - `Conditional execution for action is improperly set`: write the condition as a comparison, such as `Equals(State('done'), true)`. If it is a raw change, the variable also has to know which page or widget it belongs to. Copy the shape of a condition that already works in the same project.
-- `... value that is not properly set`: often the type is wrong, and the message does not say so. An image field needs `imagePath`, not `string`. A custom function with a missing argument gives the same message.
-- `Name ... already in use`: two actions save their result under the same name. This happens after copying an action. Give the copy its own name.
-- `... has an Animation action but ... is not set`: push the animation first, and the action that starts it in a second push.
+- `... value that is not properly set`: often the type is wrong, and the message does not say so. We saw it in raw changes, when an image field got a `string` instead of an `imagePath`, and when a custom function had no value for one argument. In a normal script, 0.0.56 names the missing argument itself: `Missing custom function argument(s)`.
+- `Name ... already in use`: two actions save their result under the same name. This happens after copying an action in a raw change. Give the copy its own name. In a normal script, 0.0.56 renames the second one itself and prints a note.
+- `... has an Animation action but ... is not set`: the widget has no animation that an action can start. Give it one: `page.update(widget, (patch) => patch.animations([WidgetAnimation(trigger: AnimationTrigger.onActionTrigger, effects: [FadeEffect(begin: 0, end: 1, durationMs: 300)])]))`. An animation that starts with the page does not count. `patch.animations` replaces all animations of that widget, so repeat the ones you want to keep. For a Lottie widget use `ToggleLottie`, and for a Rive widget `ToggleRive`. We ran the fix as a dry run (2026-12-23).
 - If you add `If` steps, test both answers. Test a quick double tap too.
 
 ## Raw changes with `app.raw`
 
-Use `app.raw` only when the normal edits cannot do it. It skips most of the checks.
+Use `app.raw` only when the normal edits cannot do it. It skips the script's own checks of names, types and arguments. The project check still runs, but it does not catch everything.
 
 - `Attempted to change a read-only message`: this part was never set, so you are holding a fixed default. Assign a new object. The new object replaces everything, so repeat the values you want to keep.
-- `NoSuchMethodError` or `Unknown field name`: the name is a guess. Look it up with `flutterflow ai docs symbol <Name>`.
-- `Dimensions not specified`: a custom widget was placed without a size. Place it with the normal script instead, inside a Container that has a width and a height.
+- `NoSuchMethodError` or `Unknown field name`: the name is a guess. Look at the real widget with `flutterflow ai inspect <project-id> --node <key> --raw`, and at the helper calls with `flutterflow ai docs api-surface`. `docs symbol` knows only the names of normal scripts, not those of raw changes.
+- `Dimensions not specified`: a custom widget lacks the hidden `dimensions` setting, usually because a raw change placed it. Place it with the normal script instead, which adds that setting. If the error stays, the widget itself lacks the setting. Call `updateCustomWidget` with the settings it has now, `parameters: live.parameters.toList()`, which adds it. Then place the widget again (dry run, 2026-12-23). To give it a size, put it inside a Container that has a width and a height.
 - `Typography patches are not supported for RichText`: each part of a RichText has its own style. Change it in the editor, or replace it with a plain Text.
 - After the push, look for the new value in the export. A raw change can pass everything and still do nothing.
 
@@ -97,4 +97,4 @@ Use `app.raw` only when the normal edits cannot do it. It skips most of the chec
 - `Too Many Requests` (429): wait about a minute. Reading counts too, so make one request at a time. If it happened during a push, first [look at the project](safe-changes.md#if-the-push-timed-out-or-crashed), because the change may already be there.
 - `Project has been modified since you fetched it`: somebody saved in between. Refresh, read what they changed, and do a new dry run. Do not repeat the old push until it goes through.
 - `Bad Gateway`, `Request timed out`, `Connection closed`: the same rule. Look first, then decide.
-- `flutterflow ai history` shows your recent runs. Use it when you are not sure what was already sent.
+- `flutterflow ai history` shows the finished runs of this workspace. A run that was stopped or hung can be missing, so a missing run does not mean that nothing was sent. Read the project with `inspect` before you push again.

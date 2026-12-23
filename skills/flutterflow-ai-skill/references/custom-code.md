@@ -21,7 +21,7 @@ final progressLabel = app.customFunction(
   'progressLabel',
   args: {'finished': int_, 'total': int_},
   returns: string,
-  code: r"return '$finished of $total finished';",
+  code: r"return '${finished ?? 0} of ${total ?? 0} finished';",
   description: 'Text for the reading progress line.',
 );
 ```
@@ -31,6 +31,8 @@ Use the result where a value goes: `Text(CustomFunction(progressLabel, args: {'f
 A function cannot have imports and cannot read app state by itself. Pass the value in as an argument ([docs](https://docs.flutterflow.io/concepts/custom-code/custom-functions)).
 
 If you write a full function here, the dry run still passes, so nothing warns you.
+
+**Every argument can be empty (`null`), also a list.** FlutterFlow writes the function as `int? countFinished(List<BookStruct>? books)`. So write `(books ?? [])` or `(total ?? 0)` before you use a value. Without it, a call such as `books.where(...)` does not build (tested with the code exported from a live project, 2026-12-23), and a text can show the word `null`. The dry run does not warn you about either.
 
 The `r` before the quote stops your script from filling in `$finished` too early. Without it, Dart looks for `finished` in the script and fails.
 
@@ -135,7 +137,45 @@ The CLI does not choose a package or a version for you. Check that the package s
 
 `app.customFunction`, `app.customAction` and `app.customWidget` create new items. In a later script, the same declaration does nothing. The same name with different code stops with an error (tested with a function, 2026-12-23).
 
-To change an existing item, read its current code first, save a copy of it, and keep the parts you were not asked to change. Then use the matching update call. `flutterflow ai docs custom-code` lists them for your version. Do a dry run, ask the user before the push, and read the code back afterwards. To go back, push the saved copy the same way.
+To change an existing item, read its current code first, save a copy of it, and keep the parts you were not asked to change. Then use the matching update call: `updateCustomFunction`, `updateCustomAction` or `updateCustomWidget`. This prints the current code of every custom function and stops without a push:
+
+```dart
+app.raw((project) {
+  for (final f in listCustomFunctions(project)) {
+    print('${f.identifier.name}\n${f.code}');
+  }
+  throw StateError('READ_DONE: nothing was pushed');
+});
+```
+
+For actions and widgets, use `listCustomActions` and `listCustomWidgets`. This changes one function, in a second script:
+
+```dart
+app.raw((project) {
+  // The code that you read and saved.
+  const oldCode = r"return '${finished ?? 0} of ${total ?? 0} finished';";
+  final live = listCustomFunctions(project)
+      .singleWhere((f) => f.identifier.name == 'progressLabel');
+  if (live.code.trim() != oldCode) {
+    throw StateError('progressLabel is not the code you read. Nothing was pushed.');
+  }
+  updateCustomFunction(
+    project,
+    name: 'progressLabel',
+    code: r"return '${finished ?? 0} of ${total ?? 0} done';",
+  );
+});
+```
+
+The comparison is needed because FlutterFlow does not warn you when someone else has changed the code since you read it. The rest of the item stays as it is. So if the new code of a widget has a new setting, FlutterFlow does not know about it yet. Add the setting with `app.editCustomWidget(ff.CustomWidgets.progressDots, (widget) => widget.ensureParam('total', int_, defaultValue: 0));`. We ran both shapes as dry runs on a live test project (2026-12-23). Do a dry run, ask the user before the push, and read the code back afterwards. To go back, push the saved copy the same way.
+
+The old code alone does not remove a setting that you added. First remove its value from every place that uses the widget. Then, together with the old code, pass the live list without that one setting. Here `live` is the widget from `listCustomWidgets(project)`:
+
+```text
+parameters: live.parameters.where((p) => p.identifier.name != 'total').toList()
+```
+
+Do not write the list again by hand. Each setting has a hidden key, and the places that use the widget find their values by that key.
 
 Do not copy a file out of `generated_code/` and send it back as the new code. FlutterFlow adds its own lines at the top of that file, and they would be added twice.
 
@@ -143,7 +183,7 @@ Do not copy a file out of `generated_code/` and send it back as the new code. Fl
 
 The CLI checks the format, the names and the shape of custom code. It does not check that the code fits the rest of your project. A wrong field name or a missing import can pass a dry run. In our test, a widget with a misspelled setting name in its code passed too.
 
-1. The workspace has a scratch folder called `.ffai_staging`. Put the code in a file under `.ffai_staging/lib/`. For a widget, add `import 'package:flutter/material.dart';` at the top of this test file only. For a custom function, wrap the body in a complete function in this test file, such as `String progressLabel(int finished, int total) { ... }`.
+1. The workspace has a scratch folder called `.ffai_staging`. Put the code in a file under `.ffai_staging/lib/`. For a widget, add `import 'package:flutter/material.dart';` at the top of this test file only. For a custom function, wrap the body in a complete function in this test file, such as `String? progressLabel(int? finished, int? total) { ... }`. Keep the question marks, because FlutterFlow writes them too.
 2. Prepare the folder once, then run `dart analyze .ffai_staging/` and fix the errors. You need Flutter for this, and a fresh `generated_code/` (run `flutterflow ai refresh-context <project-id>` first). So it only works for a project that already exists. For a new app, skip steps 1 and 2 until after the first push.
    - Open `.ffai_staging/pubspec.yaml`. Under `dependencies:` it says `generated_code:`. Replace that one word with the `name:` from `generated_code/pubspec.yaml`. Leave the `path:` line as it is. Without this, the next command stops with `"name" field doesn't match expected name`.
    - Run `flutter pub get` inside `.ffai_staging`.
