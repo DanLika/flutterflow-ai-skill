@@ -1,6 +1,6 @@
 # Pages, layout and components
 
-The page and component snippets come from complete scripts that passed the FlutterFlow validator with SDK 0.0.41+1. The edits to existing pages were applied to a project on our own computer, not to a live one. For the full list of widgets and arguments, run `flutterflow ai docs ui`.
+The page and component snippets come from complete scripts that passed the FlutterFlow validator with SDK 0.0.41+1. The edits to existing pages were applied to a project on our own computer, not to a live one. To find a widget, run `flutterflow ai docs search "progress bar"`. For its arguments, run `flutterflow ai docs symbol ProgressBar.linear`. Calls on the app need `app.` in front, such as `flutterflow ai docs symbol app.themeColor`.
 
 ## Before you add anything
 
@@ -25,7 +25,7 @@ app.page(
 );
 ```
 
-A new FlutterFlow project already has a page called `HomePage`. Creating another one fails with `A page or component named "HomePage" already exists`. Pick another name for your first page and mark it `isInitial: true`.
+A new FlutterFlow project already has a page called `HomePage`. Creating another one fails with `A page or component named "HomePage" already exists`. Pick another name for your first page and mark it `isInitial: true`. When your script marks another page with `isInitial: true`, the dry run can list `HomePage` as removed. That is normal for a new app: it is the empty starter page.
 
 `app.page` is for new apps. In an existing project, use `app.ensurePage` to add a page and `app.editPage` to change one. `ensurePage` does nothing when the page already exists, so it will not update that page.
 
@@ -46,6 +46,94 @@ Button(
 - **Do not set a fixed width for a full-width button.** Use `width: double.infinity`.
 
 A dry run does not measure the screen. Look at the page in FlutterFlow at a small and a large phone size, with long text.
+
+## The usual parts of a first app
+
+This example has light and dark colours, a list with an empty text, a form with a required field, a Save button below the scrolling part and a bottom navigation. It compiles on our computer with SDK 0.0.41+1. We have not run it on a phone.
+
+```dart
+app.themeColor('primary', 0xFF2E7D5B, dark: 0xFF7BD3AC);
+app.darkMode(enabled: true);
+
+final book = app.struct('Book', {'title': string, 'finished': bool_});
+app.state('books', listOf(book), persisted: true);
+
+final countFinished = app.customFunction(
+  'countFinished',
+  args: {'books': listOf(book)},
+  returns: int_,
+  description: 'Counts the finished books.',
+  code: 'return books.where((b) => b.finished).length;',
+);
+
+final shelf = app.page(
+  'ShelfPage',
+  route: '/shelf',
+  isInitial: true,
+  body: Scaffold(
+    body: Column(children: [
+      Text(
+        'No books yet',
+        name: 'EmptyText',
+        visible: Equals(Count(AppState('books')), 0),
+      ),
+      Expanded(
+        ListView(
+          source: AppState('books'),
+          itemBuilder: (book) => Text(book['title']),
+        ),
+      ),
+      Text(CustomFunction(countFinished, args: {'books': AppState('books')})),
+    ]),
+  ),
+);
+
+final add = app.page(
+  'AddBookPage',
+  route: '/add',
+  body: Scaffold(
+    body: Column(children: [
+      Expanded(
+        Column(scrollable: true, children: [
+          Form(
+            name: 'BookForm',
+            child: TextField(
+              name: 'TitleField',
+              label: 'Title',
+              required: true,
+            ),
+          ),
+        ]),
+      ),
+      Button(
+        'Save',
+        name: 'SaveButton',
+        onTap: [
+          ValidateForm('BookForm'),
+          UpdateAppState.addToList(
+            'books',
+            Struct(book, {
+              'title': WidgetState('TitleField', WidgetStateProperty.text),
+              'finished': false,
+            }),
+          ),
+          Snackbar('Saved'),
+        ],
+      ),
+    ]),
+  ),
+);
+
+app.bottomNav(items: [
+  BottomNavItem(shelf, icon: 'home'),
+  BottomNavItem(add, icon: 'add'),
+]);
+```
+
+- **Empty list:** `empty:` and `loading:` on a ListView work only with `query:` (a database list). For a list from app state, show a text with `visible:` as above.
+- **Form:** `ValidateForm` comes first, so the other actions run only when the form is valid. `required: true` may accept a name made of spaces only. Test that.
+- **Typed text:** read it from the field with `WidgetState('TitleField', WidgetStateProperty.text)`, as above. Do not save it with `onChanged: SetState(...)` for a button. In the exported code `onChanged` waits 2 seconds after the last key, so a quick tap on the button uses old or empty text (seen 2026-12-23).
+- **Dark mode:** give buttons a theme colour for their text (`textColor:`). The default is one fixed colour.
 
 ## A component
 
@@ -110,12 +198,13 @@ app.editPage(ff.Pages.booksPage, (page) {
 
 - `ensureActions` sets the whole list of actions for that tap. Read the current actions first and include the ones you want to keep.
 - A widget you insert needs a `name:`. Without it, the script stops.
+- App state and data types need the generated names too: `UpdateAppState.addToList(ff.AppState.books, Struct(ff.Structs.book, {...}))`. With a plain name the script stops with `Use ff.AppState.books instead of a raw app-state name`.
 - Do not use `page.findByName('...')` or a page name as plain text for things that already exist. The script stops with `Typed SDK authoring validation failed`.
 - **Do not run an insert script twice.** In our test, a second run of `ensureInsertedBefore` added the widget again.
 
 The [edit example](../examples/edit_reading_list.dart) is a complete script that adds a page and a button that opens it.
 
-We tested these edits on a project built on our own computer. We have not sent them to a live project, because that needs a paid plan.
+We tested these edits on a project built on our own computer. Changing a text and the edit example were also pushed to a live test project (2026-12-23).
 
 - To point an agent at one widget, right-click it in the FlutterFlow editor and choose **Copy AI Selector**, then paste the result into the chat ([docs](https://docs.flutterflow.io/flutterflow-cli/build)).
 - Every widget has a hidden ID, called a key. Keys can change when a page is rebuilt. Read them again after a push that changes the structure.

@@ -54,7 +54,7 @@ onTap: [
 - Give the text field a `name:`. `WidgetState` and `ClearTextField` find it by that name.
 - Put a delete or other permanent action in the `onConfirm:` of a `ConfirmDialog`.
 - An action that fetches something needs an `outputAs:` name. Later steps read it with `ActionOutput('thatName')`. Use a different name for every action.
-- Plan for failure. An API call has `onSuccess:` and `onFailure:`. If you show a loading state, turn it off in both.
+- Plan for failure. An API call has `onSuccess:` and `onFailure:`. If you show a loading state, turn it off in both. Do not repeat a failed call in an endless loop. Try at most two more times, with a pause, then show an error. Do not start a paid call every time the page redraws.
 
 ## Firebase (Firestore)
 
@@ -66,7 +66,7 @@ final books = app.collection(
 );
 ```
 
-This part of the script compiles. The full check stops with `Project uses Firestore but Firebase config files are not uploaded` until Firebase is set up in the project.
+This part of the script compiles. The full check stops with `Project uses Firestore but Firebase config files are not uploaded` until Firebase is set up in the project. For sign-in, a private list and a tested rule, see [sign-in and private data](sign-in-and-private-data.md).
 
 Create a document with `FirestoreCreate(books, fields: {...})`. Load documents with `FirestoreQuery(books, limit: 20, outputAs: 'loadedBooks')`. Always set a limit.
 
@@ -74,7 +74,7 @@ Create a document with `FirestoreCreate(books, fields: {...})`. Load documents w
 
 > Rules work only after they are deployed to Firebase. Pushing the project does not deploy them. First find out where this project's rules live.
 > - **Only in FlutterFlow:** show the user the rules, make sure no private collection is open to everyone, read the changes in the Deploy dialog, and let the user press Deploy.
-> - **Written by hand (Firebase console, a file or a repository):** do not press Deploy in FlutterFlow. It can remove the hand-written blocks of collections that FlutterFlow knows, and a Storage deploy can replace the whole file. For each of those, and for Storage, turn on **exclude from rule generation**. Deploy from the place where the rules live.
+> - **Written by hand (Firebase console, a file or a repository):** do not press Deploy in FlutterFlow. It can remove the hand-written blocks of collections that FlutterFlow knows, and a Storage deploy can replace the whole file. For each of those, and for Storage, turn on **exclude from rule generation**. Ask the user, then deploy only the rules from the place where they live, for example `firebase deploy --only firestore:rules`. Never run a plain `firebase deploy`, because it can also send functions.
 > - **Not sure:** save a copy of the live rules first, then ask the user.
 >
 > After every deploy, read the live rules back and test them signed out and as a second user.
@@ -91,6 +91,6 @@ Hiding a button is not security. Anyone can call the database without your app, 
 
 Everything inside an app can be read by someone who has the app. Keep private keys on a server.
 
-A FlutterFlow API call marked *private* runs in a Cloud Function, which is code on a server, but the key is only safe if the app never sends it. A key that comes from app state, a page or Remote Config (settings that Firebase sends to the app) is still exposed ([docs](https://docs.flutterflow.io/troubleshooting/api/securing-your-api-keys-in-private-api-calls)).
+A FlutterFlow API call marked *private* runs in a Cloud Function, which is code on a server, but the key is only safe if the app never sends it. A key that comes from app state, a page or Remote Config (settings that Firebase sends to the app) is still exposed ([docs](https://docs.flutterflow.io/troubleshooting/api/securing-your-api-keys-in-private-api-calls)). Cloud Functions need Firebase's Blaze plan, which charges by use. Do not turn on Blaze or deploy a function yourself. Tell the user first, and suggest a budget alert. An alert warns, it does not stop the charges.
 
-For integrations such as Stripe or RevenueCat, a script can name a stored secret with `secretRef('MY_KEY')`, so the key itself is not in the file. `flutterflow ai docs integrations` explains how to store one.
+For integrations such as Stripe or RevenueCat, a script can name a stored secret with `secretRef('MY_KEY')`, so the key itself is not in the file. `flutterflow ai docs integrations` explains how to store one. Use test keys and test cards while you build. Never make a live payment, refund or subscription, and never repeat a payment automatically. Switching to live keys is the user's own step.

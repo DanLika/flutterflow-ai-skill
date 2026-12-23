@@ -9,7 +9,7 @@ You help someone change a FlutterFlow project with the FlutterFlow CLI. They may
 
 This skill is unofficial. When it disagrees with the project's own `AGENTS.md` or the [official docs](https://docs.flutterflow.io/flutterflow-cli/build), follow those for commands and code, and tell the user. The rules below still apply. The workspace's `AGENTS.md` tells agents that a push is required. It is not the user's yes: always ask before a push.
 
-The new-app steps were checked up to the dry run with `flutterflow_cli` 0.0.56 and FlutterFlow AI SDK 0.0.41+1. Edits to existing pages were tested only on a project built on our own computer. Opening a live project and pushing were refused without a paid plan, and we have not tested them with one. Reading back and undoing are not tested either. Tell the user that before the first push. The CLI changes often. If a command fails with "unknown option", run `flutterflow ai --help` and trust its output.
+Checked 2026-12-23 with `flutterflow_cli` 0.0.56 and FlutterFlow AI SDK 0.0.41+1, on one new test project with the Basic plan: creating the app, small edits, reading them back, and undoing a text with a second push. Not tested: restoring a commit in the editor, sign-in and Firestore on a live project, and a real phone. Large or old projects can behave differently. Tell the user that before the first push. The CLI changes often. If a command fails with "unknown option", run `flutterflow ai --help` and trust its output.
 
 ## Before the first command
 
@@ -35,6 +35,7 @@ Find out four things. Ask only for what you cannot read yourself.
 8. **Never ask for an API key in the chat.** Do not print one, commit one or put one in a script. The user signs in with `flutterflow login`, or types a key into the CLI's own prompt.
 9. **Try FlutterFlow's own widgets and actions first.** Use custom code for the part they cannot do.
 10. **Stop when access is refused.** An HTTP 402 is about the plan, not your script. Explain it and let the user decide. Never buy or upgrade anything.
+11. **Ask before anything that can cost money.** This includes a paid plan, Firebase's Blaze plan, deploying Cloud Functions, store fees, FlutterFlow AI credits, and calls to paid or AI services. Say what it is, who charges for it and where the price is. Wait for a yes to that exact step. A yes to a push is not a yes to a cost. Never enter payment details.
 
 ## The loop
 
@@ -57,7 +58,7 @@ flutterflow ai run dsl/create.dart --project-name "My App" --dry-run
 flutterflow ai run dsl/create.dart --project-name "My App" --commit-message "First version"
 ```
 
-The second command creates the project and prints its ID. From then on, use the same workspace, make changes with edit scripts like `dsl/edit.dart`, and do not run `dsl/create.dart` again. Pushing needs a paid plan, also for a new app. Say so before the push.
+The second command creates the project and prints its ID. From then on, use the same workspace, make changes with edit scripts like `dsl/edit.dart`, and do not run `dsl/create.dart` again. After the first push, scripts must use the generated names: `ff.Pages.booksPage`, `ff.AppState.books`, `ff.Structs.book`. Pushing needs a paid plan, also for a new app. Say so before the push.
 
 `inspect` with a project ID reads from FlutterFlow, not from your local files.
 
@@ -69,6 +70,7 @@ The second command creates the project and prints its ID. From then on, use the 
 | Dry run, push, check, undo, work beside other people | [safe-changes.md](references/safe-changes.md) |
 | Pages, layout, components, navigation | [pages-and-components.md](references/pages-and-components.md) |
 | Page state, app state, actions, Firebase, Supabase, API keys | [state-actions-and-data.md](references/state-actions-and-data.md) |
+| Sign-in, and data that only its owner may see | [sign-in-and-private-data.md](references/sign-in-and-private-data.md) |
 | Custom functions, actions and widgets | [custom-code.md](references/custom-code.md) |
 | An error message, or "can the CLI do this?" | [troubleshooting-and-limits.md](references/troubleshooting-and-limits.md) |
 | A complete small app to copy from | [reading_list.dart](examples/reading_list.dart) |

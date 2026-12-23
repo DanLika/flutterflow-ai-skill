@@ -66,8 +66,10 @@ cd my-app-workspace
 **For a new app.** This does not create anything on FlutterFlow yet. The first push does, and it needs a paid plan.
 
 ```bash
-flutterflow ai init reading_list --interface sdk
+flutterflow ai init reading_list --interface sdk --yes
 ```
+
+With a plan, the same command without `--yes` first shows a list of all your projects. Picking one of them links the workspace to that real project. `--yes` skips the list (tested 2026-12-23). It needs a saved sign-in, or the key in `FF_API_KEY`. If you do see the list, choose **Create a new project**.
 
 ### Why `--interface sdk`?
 
@@ -75,12 +77,15 @@ The CLI has two kinds of workspace. For an existing project it picks the newer k
 
 ## Your first check
 
-In a new-app workspace, check the starter script. This does not change anything on FlutterFlow. The first check downloads about 50 MB and can take a few minutes:
+In a new-app workspace, check the starter script. This does not change anything on FlutterFlow. Download the validator first. This is needed once for each SDK version, and it can take a few minutes:
 
 ```bash
 cd reading_list
+flutterflow ai precache
 flutterflow ai validate dsl/create.dart
 ```
+
+Do not skip `precache` on a slow connection. A check stops after 30 seconds, and the download counts. The next check then starts the download from zero.
 
 `validate` and `run --dry-run` do the same kind of check: they build the change and test it, and push nothing. Both need a browser sign-in or an API key. We tested with an API key. For a new app, the check worked without a paid plan. For an existing project you need the plan too, because the CLI first has to read the project.
 
@@ -94,7 +99,8 @@ You should get a short description of one starter page. Nothing on FlutterFlow h
 
 - Read [Safe changes](safe-changes.md) before your first push.
 - Open the [example app](../examples/reading_list.dart) to see a complete script.
-- When you push a new app, the CLI creates the project and prints its ID. Keep that ID. You need it for every later change. Stay in the same workspace: it already has `dsl/edit.dart` for later changes.
+- When you push a new app, the CLI creates the project and prints its ID. Keep that ID. You need it for every later change. Stay in the same workspace: it already has `dsl/edit.dart` for later changes. That script does not compile until the first push, because the push creates `lib/flutterflow_project.dart` with the names it needs.
+- The workspace has a starter test in `test/app_test.dart`. When you replace the starter app, change the function and page names there too. `flutterflow ai test` runs it.
 
 ## Sign out
 

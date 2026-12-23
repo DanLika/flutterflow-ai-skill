@@ -57,13 +57,13 @@ Some changes are not safe to repeat. Changing a label twice gives the same label
 
 ## Undo
 
-Every push appears as a commit in FlutterFlow ([docs](https://docs.flutterflow.io/flutterflow-cli/build)). The first push of a new app has nothing before it to go back to. If you do not want that app, delete the project in FlutterFlow. For every later push, follow these steps. They come from the FlutterFlow documentation. We have not tested them with this version.
+Every push appears as a commit in FlutterFlow ([docs](https://docs.flutterflow.io/flutterflow-cli/build)). The first push of a new app has nothing before it to go back to. If you do not want that app, delete the project in FlutterFlow. For every later push, follow these steps. They come from the FlutterFlow documentation. We have not tested them.
 
 1. Open the project in FlutterFlow and go to the branch history.
 2. Find the commit from before your push.
 3. Choose **Restore Branch to Commit**. This makes a new commit with the old state ([docs](https://docs.flutterflow.io/collaboration/branching)).
 
-Restoring also removes everything that was done after that commit, including other people's work. For one small change, a second push that puts the old value back is often better.
+Restoring also removes everything that was done after that commit, including other people's work. For one small change, a second push that puts the old value back is often better. We tested that on a live project (2026-12-23).
 
 Automatic snapshots are another way back, but they do not last long ([docs](https://docs.flutterflow.io/collaboration/saving-versioning), read 2026-12-22):
 
@@ -76,6 +76,8 @@ Automatic snapshots are another way back, but they do not last long ([docs](http
 | Enterprise | Set per customer |
 
 Before a risky change, create a commit in the editor and write down its ID, or work on a branch.
+
+Restoring the project does not bring back data deleted from Firebase or Supabase, and does not change rules that were already deployed there.
 
 ## Working beside other people
 

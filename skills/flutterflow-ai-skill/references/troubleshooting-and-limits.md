@@ -12,7 +12,9 @@ Read the first error, not the last one. Later messages are often a result of the
 | `HTTP 402 ... requires an active paid, enterprise, or beta plan` | The account behind the key has no suitable plan | Stop. The user decides about the plan. Changing the script will not help. This also happens on the first push of a new app. |
 | `Not signed in`, `No FlutterFlow credential`, HTTP 401 or a rejected key | No sign-in, or the key is wrong or was deleted | The user signs in again with `flutterflow login`. If an old key was saved, first follow [Sign out](getting-started.md#sign-out). |
 | `A page or component named "HomePage" already exists` | A new project already has that page | Use another name, or edit the existing page |
-| `Project uses Firestore but Firebase config files are not uploaded` | The script uses Firestore, but Firebase is not set up in the project | Set up Firebase in FlutterFlow first. For a new app, make the first push without Firestore, set up Firebase, then add Firestore in a second script. |
+| `... but Firebase config files are not uploaded` (the start of the line names what you used, such as `Project uses Firestore` or `Project uses Firebase Auth`) | The script uses Firebase, but Firebase is not set up in the project | The user sets up Firebase in FlutterFlow and stays on the free Spark plan, unless they choose Blaze. For a new app, first push the pages without sign-in and without Firestore, then add both in a second script. See [the order](sign-in-and-private-data.md#the-order-for-a-new-app). |
+| `TYPED_SDK_STALE` or `Refusing to install build ... Pass --allow-rollback` | FlutterFlow released a newer SDK build, and another workspace on this computer already uses it | Finish or note the current change. Then run `flutterflow ai upgrade` in this workspace and repeat the check (tested 2026-12-23). Do not pass `--allow-rollback`, even though the message suggests it. |
+| `DSL execution exceeded its wall budget`, exit code 124, in the stage `download-validator` | The download took longer than the 30 seconds a script may run | Run `flutterflow ai precache` and wait until it says that the validator is cached. Then repeat the check. In another stage, look for an endless loop in your script. If it happened during a push, first [look at the project](safe-changes.md#if-the-push-timed-out-or-crashed). |
 | `Typed SDK authoring validation failed` | The script names an existing page or widget as plain text | Use the generated names, such as `ff.Pages.homePage`. See [change an existing page](pages-and-components.md#change-an-existing-page). |
 | `expected exactly one widget, found ...` | The text matches no widget, or several | Use a longer text or the widget's key |
 | A widget cannot be found | The page changed, or the name is wrong | `inspect` the page again and use the current name |
@@ -36,7 +38,7 @@ If the error stays, check which Dart your terminal uses with `which -a dart` and
 
 ### The first check is slow
 
-The first `validate` or `run` compiles the SDK and downloads a validator of about 50 MB. On a busy Mac this took about two minutes. It is not stuck while it still prints lines. Run one command at a time in a workspace, because they wait for each other.
+The first `validate` or `run` compiles the SDK and downloads a validator. `flutterflow ai precache` does the download separately, so use it first. A check that stops with exit code 124 while downloading will not get further by repeating it. Run one command at a time in a workspace, because they wait for each other.
 
 ### The output says "apply and push now"
 
@@ -73,4 +75,4 @@ The [official guide](https://docs.flutterflow.io/flutterflow-cli/build) lists th
 - Unlocking or locking a native file such as `Info.plist`. Locking throws away your own version of the file. An agent must not add `--yes` to get past the question.
 - Publishing a website. `flutterflow ai web-publish start` asks for approval, and publishing replaces the live site.
 
-Before you say that something is impossible, check `flutterflow ai docs <topic>` for the installed version. New features arrive often.
+Before you say that something is impossible, check `flutterflow ai docs <topic>` for the installed version. New features arrive often. `flutterflow ai docs` alone lists the topics. There is no topic for data, sign-in or API calls. For one name use `flutterflow ai docs symbol FirestoreQuery`, and to search use `flutterflow ai docs search "delete a document"`.

@@ -17,7 +17,7 @@ Before you write one, check the widgets and actions FlutterFlow already has. The
 FlutterFlow writes the first line from `args` and `returns`. Give it just the inside:
 
 ```dart
-app.customFunction(
+final progressLabel = app.customFunction(
   'progressLabel',
   args: {'finished': int_, 'total': int_},
   returns: string,
@@ -25,6 +25,8 @@ app.customFunction(
   description: 'Text for the reading progress line.',
 );
 ```
+
+Use the result where a value goes: `Text(CustomFunction(progressLabel, args: {'finished': 2, 'total': 5}))`. For a list of your own data type, write `args: {'books': listOf(book)}` and read the fields in the body with `b.finished`.
 
 A function cannot have imports and cannot read app state by itself. Pass the value in as an argument ([docs](https://docs.flutterflow.io/concepts/custom-code/custom-functions)).
 
@@ -144,4 +146,4 @@ The CLI checks the format, the names and the shape of custom code. It does not c
 1. The workspace has a scratch folder called `.ffai_staging`. Put the code in a file under `.ffai_staging/lib/`. For a widget, add `import 'package:flutter/material.dart';` at the top of this test file only. For a custom function, wrap the body in a complete function in this test file, such as `String progressLabel(int finished, int total) { ... }`.
 2. Run `dart analyze .ffai_staging/` and fix the errors. We have not tested this step with this version. It needs a fresh `generated_code/` (run `flutterflow ai refresh-context <project-id>` first), so it only works for a project that already exists. For a new app, skip steps 1 and 2 until after the first push.
 3. Copy the code into your script without the added import, and do a dry run. For a custom function, copy only the body.
-4. After the push, run the app from FlutterFlow and use the feature ([ways to run it](https://docs.flutterflow.io/testing/run-your-app)). Only that shows that the code works.
+4. After the push, run the app from FlutterFlow and use the feature ([ways to run it](https://docs.flutterflow.io/testing/run-your-app)). Only that shows that the code works. If the code calls a paid or AI service, ask before the first real call and say how many calls you will make. Test with a fixed sample answer first.
