@@ -56,10 +56,11 @@ You can also use an API key from your [account page](https://app.flutterflow.io/
 
 ## Make a workspace
 
-**For an existing project.** The project ID is the part after `/project/` in the editor's address.
+**For an existing project.** The project ID is the part after `/project/` in the editor's address. Put it in place of `<project-id>`, without the angle brackets.
 
 ```bash
 flutterflow ai init my-app-workspace --interface sdk --project <project-id>
+cd my-app-workspace
 ```
 
 **For a new app.** This does not create anything on FlutterFlow yet. The first push does, and it needs a paid plan.

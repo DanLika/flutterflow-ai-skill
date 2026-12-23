@@ -19,9 +19,9 @@ New to words like CLI, workspace or push? They are explained in [Getting started
 | The example app and the main code snippets, checked with the CLI's own check, without a push. Not included: the Firestore and existing-page snippets. | Tested 2026-12-23 |
 | Signing in with `flutterflow login` | **Not tested yet** |
 | Pushing a new app without a paid plan | Tried 2026-12-23. FlutterFlow refused it with HTTP 402 and created nothing. |
-| Opening and editing an existing project with this version | **Not tested yet** |
+| Opening and editing an existing project with this version | Opening was refused with HTTP 402 without a paid plan. Editing is **not tested yet**. |
 | Pushing a change to a live project with this version, reading it back and undoing it | **Not tested yet** |
-| Using the skill in Claude Code | Tested 2026-12-23. It loads from a project folder. The install commands below copy the files correctly into an empty home folder, but we have not started Claude Code from that copy. In one practice task the agent made two pages, did a dry run, then stopped and asked before the push. We also asked 12 questions about FlutterFlow work, with and without the skill. A second AI, which did not know which answers used the skill, marked the answers. With the skill, 11, 11 and 12 of 12 were right in three runs. Without it, 4 of 12 were right in one run. |
+| Using the skill in Claude Code | Tested 2026-12-23. It loads from a project folder. The install commands below copy the files correctly into an empty home folder, but we have not started Claude Code from that copy. In one practice task the agent made two pages, did a dry run, then stopped and asked before the push. We also asked 12 questions about FlutterFlow work, with and without the skill. A second AI, which did not know which answers used the skill, marked the answers. With the skill, 11 or 12 of 12 were right in each of four runs. Without it, 4 of 12 were right in one run. |
 | Installing the skill in Codex | Written, **not tested yet** |
 | Windows and Linux | Not tested. The commands below are written for a Mac or Linux terminal. |
 
