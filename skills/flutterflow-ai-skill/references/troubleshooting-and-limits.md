@@ -19,6 +19,8 @@ Read the first error, not the last one. Later messages are often a result of the
 | `expected exactly one widget, found ...` | The text matches no widget, or several | Use a longer text or the widget's key |
 | A widget cannot be found | The page changed, or the name is wrong | `inspect` the page again and use the current name |
 | The push is refused because the project changed | Someone else saved first | Refresh, read the change, adjust the script |
+| `Too Many Requests` (429) | Too many requests in a short time, reading included | Wait about a minute, then one request at a time. During a push, look at the project first |
+| `Attempted to change a read-only message`, `Conditional execution for action is improperly set`, `Dimensions not specified`, `declared but not referenced`, `No element` | A problem inside the script | See [lessons from real use](lessons-from-real-use.md) |
 | `Invalid kernel binary format version` | A compiled file was made by a different Dart version | See below |
 | An error that names a pinned FlutterFlow version | The project is fixed to an older version. The CLI needs the latest stable one | The user decides whether to change the pin ([docs](https://docs.flutterflow.io/flutterflow-cli/build)) |
 

@@ -72,6 +72,7 @@ The second command creates the project and prints its ID. From then on, use the 
 | Page state, app state, actions, Firebase, Supabase, API keys | [state-actions-and-data.md](references/state-actions-and-data.md) |
 | Sign-in, and data that only its owner may see | [sign-in-and-private-data.md](references/sign-in-and-private-data.md) |
 | Custom functions, actions and widgets | [custom-code.md](references/custom-code.md) |
+| A change in a project that already has pages, shared components or custom code | [lessons-from-real-use.md](references/lessons-from-real-use.md) |
 | An error message, or "can the CLI do this?" | [troubleshooting-and-limits.md](references/troubleshooting-and-limits.md) |
 | A complete small app to copy from | [reading_list.dart](examples/reading_list.dart) |
 | A complete change to an existing app | [edit_reading_list.dart](examples/edit_reading_list.dart) |
