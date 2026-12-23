@@ -18,9 +18,9 @@
 
 - **Git**, to download the skill.
 - **Dart 3.7 or newer.** It comes with Flutter. Check with `dart --version`. ([package page](https://pub.dev/packages/flutterflow_cli))
-- **A FlutterFlow account.** You need a paid plan to work on an existing project. On an account without one, opening an existing project failed with `HTTP 402: FlutterFlow AI SDK access requires an active paid, enterprise, or beta plan` (measured 2026-12-22). See [current plans](https://www.flutterflow.io/pricing).
+- **A FlutterFlow account.** You need a paid plan to push anything or to open an existing project. On an account without one, both failed with `HTTP 402: FlutterFlow AI SDK access requires an active paid, enterprise, or beta plan` (measured 2026-12-22 and 2026-12-23). See [current plans](https://www.flutterflow.io/pricing).
 
-Without a paid plan you can still use an API key to create a local workspace for a new app and check scripts in it (tested 2026-12-22 and 2026-12-23). You cannot open an existing project. We have not tested whether the first push of a new app needs a plan. After that push the app counts as an existing project, so reading it back or changing it from the CLI may need a paid plan.
+Without a paid plan you can still use an API key to create a local workspace for a new app and check scripts in it (tested 2026-12-22 and 2026-12-23). You cannot push that app to FlutterFlow or open an existing project.
 
 ## Install the CLI
 
@@ -60,7 +60,7 @@ You can also use an API key from your [account page](https://app.flutterflow.io/
 flutterflow ai init my-app-workspace --interface sdk --project <project-id>
 ```
 
-**For a new app.** This does not create anything on FlutterFlow yet. The first push does.
+**For a new app.** This does not create anything on FlutterFlow yet. The first push does, and it needs a paid plan.
 
 ```bash
 flutterflow ai init reading_list --interface sdk

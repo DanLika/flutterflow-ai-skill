@@ -57,7 +57,7 @@ flutterflow ai run dsl/create.dart --project-name "My App" --dry-run
 flutterflow ai run dsl/create.dart --project-name "My App" --commit-message "First version"
 ```
 
-The second command creates the project and prints its ID. From then on, use the same workspace, make changes with edit scripts like `dsl/edit.dart`, and do not run `dsl/create.dart` again. After that push the app counts as an existing project, so reading it back or changing it from the CLI may need a paid plan. Say so before the push.
+The second command creates the project and prints its ID. From then on, use the same workspace, make changes with edit scripts like `dsl/edit.dart`, and do not run `dsl/create.dart` again. Pushing needs a paid plan, also for a new app. Say so before the push.
 
 `inspect` with a project ID reads from FlutterFlow, not from your local files.
 

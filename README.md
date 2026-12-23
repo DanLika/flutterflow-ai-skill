@@ -18,6 +18,7 @@ New to words like CLI, workspace or push? They are explained in [Getting started
 | Creating a workspace for a new app with an API key, without a paid plan | Tested 2026-12-22 |
 | The example app and the main code snippets, checked with the CLI's own check, without a push. Not included: the Firestore and existing-page snippets. | Tested 2026-12-23 |
 | Signing in with `flutterflow login` | **Not tested yet** |
+| Pushing a new app without a paid plan | Tried 2026-12-23. FlutterFlow refused it with HTTP 402 and created nothing. |
 | Opening and editing an existing project with this version | **Not tested yet** |
 | Pushing a change to a live project with this version, reading it back and undoing it | **Not tested yet** |
 | Using the skill in Claude Code | Tested 2026-12-23. It loads from a project folder. The install commands below copy the files correctly into an empty home folder, but we have not started Claude Code from that copy. In one practice task the agent made two pages, did a dry run, then stopped and asked before the push. We also asked 12 questions about FlutterFlow work, with and without the skill. A second AI, which did not know which answers used the skill, marked the answers. With the skill, 11, 11 and 12 of 12 were right in three runs. Without it, 4 of 12 were right in one run. |
@@ -29,7 +30,7 @@ New to words like CLI, workspace or push? They are explained in [Getting started
 - [Claude Code](https://code.claude.com/docs) or [Codex](https://developers.openai.com/codex).
 - Git.
 - Dart 3.7 or newer. It comes with [Flutter](https://docs.flutter.dev/get-started).
-- A FlutterFlow account. You can practise on your own computer without a paid plan: make a workspace for a new app and check scripts in it. To open or change an existing project you need a paid plan. We have not tested whether the first push of a new app needs one too. After that push the app counts as an existing project, so reading it back or changing it from the CLI may need a paid plan. When we tried to open an existing project without a plan, the CLI showed `HTTP 402: FlutterFlow AI SDK access requires an active paid, enterprise, or beta plan` (2026-12-22). See [FlutterFlow pricing](https://www.flutterflow.io/pricing).
+- A FlutterFlow account. You can practise on your own computer without a paid plan: make a workspace for a new app and check scripts in it. To push anything to FlutterFlow, or to open an existing project, you need a paid plan. When we tried both without a plan, the CLI showed `HTTP 402: FlutterFlow AI SDK access requires an active paid, enterprise, or beta plan` (2026-12-22 and 2026-12-23). See [FlutterFlow pricing](https://www.flutterflow.io/pricing).
 
 ## Install
 
@@ -85,7 +86,7 @@ rm -rf ~/.agents/skills/flutterflow-ai-skill
 
    > Use the flutterflow-ai-skill skill. I am a beginner. Read this workspace and explain what is in it. Then suggest one small change to the first page. Do not push anything until I say yes.
 
-You should get a short explanation and one suggestion. When you agree, the agent does a dry run and shows you the result. It should then ask again before the first push, which creates the app in your FlutterFlow account.
+You should get a short explanation and one suggestion. When you agree, the agent does a dry run and shows you the result. It should then ask again before the first push, which creates the app in your FlutterFlow account. That push needs a paid plan. Without one, you can stop after the dry run.
 
 The first push of a new app has no earlier version to go back to. If you do not want the app, delete the project in FlutterFlow.
 

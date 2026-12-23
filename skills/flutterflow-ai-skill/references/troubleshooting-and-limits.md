@@ -9,10 +9,10 @@ Read the first error, not the last one. Later messages are often a result of the
 | `command not found: flutterflow` | The CLI is not on your path | See [install](getting-started.md#install-the-cli) |
 | `Unknown option for ...` | The command changed, or it has no such option | Run `flutterflow ai --help` |
 | `No FlutterFlow AI workspace found` | You are in the wrong folder | `cd` into the workspace, or create one |
-| `HTTP 402 ... requires an active paid, enterprise, or beta plan` | The account behind the key has no suitable plan | Stop. The user decides about the plan. Changing the script will not help. |
+| `HTTP 402 ... requires an active paid, enterprise, or beta plan` | The account behind the key has no suitable plan | Stop. The user decides about the plan. Changing the script will not help. This also happens on the first push of a new app. |
 | `Not signed in`, `No FlutterFlow credential`, HTTP 401 or a rejected key | No sign-in, or the key is wrong or was deleted | The user runs `flutterflow login`, or types a new key into the CLI prompt |
 | `A page or component named "HomePage" already exists` | A new project already has that page | Use another name, or edit the existing page |
-| `Project uses Firestore but Firebase config files are not uploaded` | The script uses Firestore, but Firebase is not set up in the project | Set up Firebase in FlutterFlow first. For a new app, make the first push without Firestore, set up Firebase, then add Firestore in a second script. That second step may need a paid plan. |
+| `Project uses Firestore but Firebase config files are not uploaded` | The script uses Firestore, but Firebase is not set up in the project | Set up Firebase in FlutterFlow first. For a new app, make the first push without Firestore, set up Firebase, then add Firestore in a second script. |
 | A widget cannot be found | The page changed, or the name is wrong | `inspect` the page again and use the current name |
 | The push is refused because the project changed | Someone else saved first | Refresh, read the change, adjust the script |
 | `Invalid kernel binary format version` | A compiled file was made by a different Dart version | See below |
