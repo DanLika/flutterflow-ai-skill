@@ -53,7 +53,7 @@ Do not run it again yet. The push can finish even when your terminal does not. I
 
 **If it was the first push of a new app,** you may not have a project ID yet. Look for the app in your project list on FlutterFlow. If it is there, open it and take the ID from the address. Pushing again could create a second app.
 
-Some changes are not safe to repeat. Changing a label twice gives the same label. Adding a button twice gives two buttons.
+Some changes are not safe to repeat. Changing a label twice gives the same label. Adding a button twice can give two buttons, even with a command whose name starts with `ensure`.
 
 ## Undo
 

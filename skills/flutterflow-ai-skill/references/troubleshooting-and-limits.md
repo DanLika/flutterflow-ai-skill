@@ -13,6 +13,8 @@ Read the first error, not the last one. Later messages are often a result of the
 | `Not signed in`, `No FlutterFlow credential`, HTTP 401 or a rejected key | No sign-in, or the key is wrong or was deleted | The user signs in again with `flutterflow login`. If an old key was saved, first follow [Sign out](getting-started.md#sign-out). |
 | `A page or component named "HomePage" already exists` | A new project already has that page | Use another name, or edit the existing page |
 | `Project uses Firestore but Firebase config files are not uploaded` | The script uses Firestore, but Firebase is not set up in the project | Set up Firebase in FlutterFlow first. For a new app, make the first push without Firestore, set up Firebase, then add Firestore in a second script. |
+| `Typed SDK authoring validation failed` | The script names an existing page or widget as plain text | Use the generated names, such as `ff.Pages.homePage`. See [change an existing page](pages-and-components.md#change-an-existing-page). |
+| `expected exactly one widget, found ...` | The text matches no widget, or several | Use a longer text or the widget's key |
 | A widget cannot be found | The page changed, or the name is wrong | `inspect` the page again and use the current name |
 | The push is refused because the project changed | Someone else saved first | Refresh, read the change, adjust the script |
 | `Invalid kernel binary format version` | A compiled file was made by a different Dart version | See below |

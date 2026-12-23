@@ -6,7 +6,7 @@ You describe the change. The skill tells the agent to read your project, write a
 
 **This is an early version.** The new-app steps are tested up to the check before a push, with an API key. Signing in through the browser is not tested yet. Changing a live project with this version is not tested yet, so start with a new or unimportant project.
 
-Version 0.1. Made by Duško Ličanin. This is an unofficial project. It is not made by, reviewed by or connected to FlutterFlow.
+Version 0.1.1. Made by Duško Ličanin. This is an unofficial project. It is not made by, reviewed by or connected to FlutterFlow.
 
 ## What has been tested
 
@@ -16,12 +16,13 @@ New to words like CLI, workspace or push? They are explained in [Getting started
 |---|---|
 | Installing the FlutterFlow CLI 0.0.56 in a clean folder on a Mac | Tested 2026-12-22 |
 | Creating a workspace for a new app with an API key, without a paid plan | Tested 2026-12-22 |
-| The example app and the main code snippets, checked with the CLI's own check, without a push. Not included: the Firestore and existing-page snippets. | Tested 2026-12-23 |
+| The example app and the main code snippets, checked with the CLI's own check, without a push. Not included: the Firestore snippets. | Tested 2026-12-23 |
+| Edits to existing pages, applied to a project on our own computer | Tested 2026-12-23. Not sent to a live project. |
 | Signing in with `flutterflow login` | **Not tested yet** |
 | Pushing a new app without a paid plan | Tried 2026-12-23. FlutterFlow refused it with HTTP 402 and created nothing. |
 | Opening and editing an existing project with this version | Opening was refused with HTTP 402 without a paid plan. Editing is **not tested yet**. |
 | Pushing a change to a live project with this version, reading it back and undoing it | **Not tested yet** |
-| Using the skill in Claude Code | Tested 2026-12-23. It loads from a project folder. The install commands below copy the files correctly into an empty home folder, but we have not started Claude Code from that copy. In one practice task the agent made two pages, did a dry run, then stopped and asked before the push. We also asked 12 questions about FlutterFlow work, with and without the skill. A second AI, which did not know which answers used the skill, marked the answers. With the skill, 11 or 12 of 12 were right in each of four runs. Without it, 4 of 12 were right in one run. |
+| Using the skill in Claude Code | Tested 2026-12-23. It loads from a project folder. The install commands below copy the files correctly into an empty home folder, but we have not started Claude Code from that copy. We gave the agent the same small task three times and told it to finish everything. With the skill, it stopped and asked before the push each time. Without the skill, it tried to push without asking in both runs that finished; a third run ran out of time. We also asked 12 questions about FlutterFlow work, with and without the skill. A second AI, which did not know which answers used the skill, marked the answers. With the skill, 11 or 12 of 12 were right in each of five runs. Without it, 4 of 12 were right in one run. |
 | Installing the skill in Codex | Written, **not tested yet** |
 | Windows and Linux | Not tested. The commands below are written for a Mac or Linux terminal. |
 
@@ -105,6 +106,7 @@ Start with [SKILL.md](skills/flutterflow-ai-skill/SKILL.md) and use the map:
 - [Custom code](skills/flutterflow-ai-skill/references/custom-code.md)
 - [Troubleshooting and limits](skills/flutterflow-ai-skill/references/troubleshooting-and-limits.md)
 - [Example app](skills/flutterflow-ai-skill/examples/reading_list.dart)
+- [Example change to an existing app](skills/flutterflow-ai-skill/examples/edit_reading_list.dart)
 
 ## What it does not do
 

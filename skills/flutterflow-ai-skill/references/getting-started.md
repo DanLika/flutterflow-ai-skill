@@ -8,7 +8,7 @@
 | Dart | The programming language that FlutterFlow scripts and Flutter apps use |
 | Path | The list of folders where your terminal looks for programs |
 | SDK | The FlutterFlow toolkit that the CLI downloads. It lets a Dart file describe your app. |
-| Workspace | A folder on your computer that is linked to one FlutterFlow project |
+| Workspace | A folder on your computer for one FlutterFlow project. For a new app, the link is made by the first push. |
 | `dsl/` | The folder in the workspace that holds your change scripts |
 | Dry run | A test of a script that does not change your project |
 | Push | Sending the change to your real FlutterFlow project |

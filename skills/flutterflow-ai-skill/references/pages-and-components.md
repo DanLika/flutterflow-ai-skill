@@ -1,6 +1,6 @@
 # Pages, layout and components
 
-The page and component snippets come from complete scripts that passed the FlutterFlow validator with SDK 0.0.41+1. The last section, about existing pages, was not run. For the full list of widgets and arguments, run `flutterflow ai docs ui`.
+The page and component snippets come from complete scripts that passed the FlutterFlow validator with SDK 0.0.41+1. The edits to existing pages were applied to a project on our own computer, not to a live one. For the full list of widgets and arguments, run `flutterflow ai docs ui`.
 
 ## Before you add anything
 
@@ -75,21 +75,47 @@ Place it like any other widget: `bookCard(title: 'The Lighthouse', author: 'A. E
 
 `name` and `visible` are reserved. Do not use them as your own parameter names.
 
-## Change one widget on an existing page
+## Change an existing page
 
-The workspace has generated names for the pages in your project. Import them and point at the exact widget. Replace `my_app_workspace` with the `name:` from the workspace's `pubspec.yaml`:
+When a workspace is linked to a project, it has generated names for the pages in that project. Import them as `ff`. Replace `my_app_workspace` with the `name:` from the workspace's `pubspec.yaml`:
 
 ```dart
 import 'package:my_app_workspace/flutterflow_project.dart' as ff;
+```
 
-app.editPage(ff.Pages.homePage, (page) {
-  page.update(page.findByName('SaveButton'), (patch) {
-    patch.text('Save changes');
-  });
+First find the widget. `single` stops the script if there is no match or more than one, so you cannot change the wrong widget by accident:
+
+```dart
+final addButton = ff.Pages.booksPage.widgets.byText('Add a book').single;
+```
+
+`byText` also finds parts of a text. If it finds several widgets, use a longer text, or `byKey('...')` with a key from `inspect`.
+
+Then make one change:
+
+```dart
+app.editPage(ff.Pages.booksPage, (page) {
+  // Pick one of these.
+  page.update(addButton, (patch) => patch.text('Add a new book'));
+  page.update(addButton, (patch) => patch.color(Colors.secondary));
+  page.ensureInsertedAfter(addButton, Text('Tap a box when you finish.', name: 'HintText'));
+  page.ensureRemoved(addButton);
+  page.ensureActions(
+    addButton,
+    triggerType: FFActionTriggerType.ON_TAP,
+    actions: [Navigate(ff.Pages.addBookPage)],
+  );
 });
 ```
 
-This snippet follows the SDK's own guide (`flutterflow ai docs edit-apis`). We could not run it for this release, because opening an existing project needs a paid plan.
+- `ensureActions` sets the whole list of actions for that tap. Read the current actions first and include the ones you want to keep.
+- A widget you insert needs a `name:`. Without it, the script stops.
+- Do not use `page.findByName('...')` or a page name as plain text for things that already exist. The script stops with `Typed SDK authoring validation failed`.
+- **Do not run an insert script twice.** In our test, a second run of `ensureInsertedBefore` added the widget again.
+
+The [edit example](../examples/edit_reading_list.dart) is a complete script that adds a page and a button that opens it.
+
+We tested these edits on a project built on our own computer. We have not sent them to a live project, because that needs a paid plan.
 
 - To point an agent at one widget, right-click it in the FlutterFlow editor and choose **Copy AI Selector**, then paste the result into the chat ([docs](https://docs.flutterflow.io/flutterflow-cli/build)).
 - Every widget has a hidden ID, called a key. Keys can change when a page is rebuilt. Read them again after a push that changes the structure.

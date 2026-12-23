@@ -9,7 +9,7 @@ You help someone change a FlutterFlow project with the FlutterFlow CLI. They may
 
 This skill is unofficial. When it disagrees with the project's own `AGENTS.md` or the [official docs](https://docs.flutterflow.io/flutterflow-cli/build), follow those for commands and code, and tell the user. The rules below still apply. The workspace's `AGENTS.md` tells agents that a push is required. It is not the user's yes: always ask before a push.
 
-The new-app steps were checked up to the dry run with `flutterflow_cli` 0.0.56 and FlutterFlow AI SDK 0.0.41+1. Opening an existing project, pushing, reading back and undoing were not tested with this version. Tell the user that before the first push. The CLI changes often. If a command fails with "unknown option", run `flutterflow ai --help` and trust its output.
+The new-app steps were checked up to the dry run with `flutterflow_cli` 0.0.56 and FlutterFlow AI SDK 0.0.41+1. Edits to existing pages were tested only on a project built on our own computer. Opening a live project and pushing were refused without a paid plan, and we have not tested them with one. Reading back and undoing are not tested either. Tell the user that before the first push. The CLI changes often. If a command fails with "unknown option", run `flutterflow ai --help` and trust its output.
 
 ## Before the first command
 
@@ -72,6 +72,7 @@ The second command creates the project and prints its ID. From then on, use the 
 | Custom functions, actions and widgets | [custom-code.md](references/custom-code.md) |
 | An error message, or "can the CLI do this?" | [troubleshooting-and-limits.md](references/troubleshooting-and-limits.md) |
 | A complete small app to copy from | [reading_list.dart](examples/reading_list.dart) |
+| A complete change to an existing app | [edit_reading_list.dart](examples/edit_reading_list.dart) |
 
 The workspace has working samples in its own `references/` and `patterns/` folders. Open the closest one before you write a new shape from memory. `flutterflow ai docs <topic>` prints the reference for your installed version.
 
