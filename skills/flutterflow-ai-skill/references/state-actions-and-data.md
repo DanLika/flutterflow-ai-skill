@@ -70,7 +70,7 @@ This part of the script compiles. The full check stops with `Project uses Firest
 
 Create a document with `FirestoreCreate(books, fields: {...})`. Load documents with `FirestoreQuery(books, limit: 20, outputAs: 'loadedBooks')`. Always set a limit.
 
-**Check the rules before real users arrive.** In FlutterFlow, a new collection starts with *create* and *read* open to everyone ([docs](https://docs.flutterflow.io/integrations/database/cloud-firestore/firestore-rules)). That includes people who are not signed in. For private data, set the rule so that only the person who created a document can read it.
+**Check the rules before real users arrive.** In FlutterFlow, a new collection starts with *create* and *read* open to everyone ([docs](https://docs.flutterflow.io/integrations/database/cloud-firestore/firestore-rules)). That includes people who are not signed in. On our live test project, the generated rules for a collection made by a script were open for *update* and *delete* too (2026-12-23). For private data, set the rule so that only the person who created a document can read it.
 
 > Rules work only after they are deployed to Firebase. Pushing the project does not deploy them. First find out where this project's rules live.
 > - **Only in FlutterFlow:** show the user the rules, make sure no private collection is open to everyone, read the changes in the Deploy dialog, and let the user press Deploy.

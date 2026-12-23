@@ -6,7 +6,7 @@ You describe the change. The skill tells the agent to read your project, write a
 
 **This is an early version.** We tested creating and changing one small live project, with an API key. Signing in through the browser is not tested yet. Large projects are not tested with this version either, so start with a new or unimportant project.
 
-Version 0.1.5. Made by Duško Ličanin. This is an unofficial project. It is not made by, reviewed by or connected to FlutterFlow.
+Version 0.1.6. Made by Duško Ličanin. This is an unofficial project. It is not made by, reviewed by or connected to FlutterFlow.
 
 ## What has been tested
 
@@ -16,7 +16,7 @@ New to words like CLI, workspace or push? They are explained in [Getting started
 |---|---|
 | Installing the FlutterFlow CLI 0.0.56 in a clean folder on a Mac | Tested 2026-12-22 |
 | Creating a workspace for a new app with an API key, without a paid plan | Tested 2026-12-22 |
-| The example app and the main code snippets, checked with the CLI's own check, without a push. Not included: the Firestore snippets. | Tested 2026-12-23 |
+| The example app and the main code snippets, checked with the CLI's own check, without a push. The Firestore snippets were not part of this check. They were tested later, see the sign-in row. | Tested 2026-12-23 |
 | Edits to existing pages, applied to a project on our own computer | Tested 2026-12-23. A few of them were also pushed to a live test project, see below. |
 | Building two small apps with this skill: a habit tracker, and a recipe app with sign-in and Firestore | Tested 2026-12-23 on our own computer, with version 0.1.2. Both passed the check at the end, without a push. The recipe app passed with the missing Firebase setup filtered out. The problems we found are fixed in 0.1.3. |
 | Email sign-in and a private Firestore list | Tested 2026-12-23 on the live test project with the free Firebase plan, in Chrome with two made-up users: sign up, sign in, wrong password, sign out, adding a book, and no access to the other user's books. The rule passed 11 checks on the live database and 14 in the local emulator. Other sign-in methods and a real phone are not tested. |
@@ -24,7 +24,7 @@ New to words like CLI, workspace or push? They are explained in [Getting started
 | Pushing a new app without a paid plan | Tried 2026-12-23. FlutterFlow refused it with HTTP 402 and created nothing. |
 | Opening a project without a paid plan | Tried 2026-12-22. FlutterFlow refused it with HTTP 402. With the Basic plan it worked, 2026-12-23. |
 | Pushing changes to a live project, reading them back and undoing one | Tested 2026-12-23 on a new test project with the Basic plan: creating the app, adding a page and a button, changing a text, reading each change back, and putting the old text back with a second push. The exported app had no errors in `flutter analyze` and passed our tests. We have not run it on a phone. **Restore Branch to Commit** is not tested. |
-| Using the skill in Claude Code | Tested 2026-12-23. It loads from a project folder. The install commands below copy the files correctly into an empty home folder, but we have not started Claude Code from that copy. We gave the agent the same small task three times and told it to finish everything. With the skill, it stopped and asked before the push each time. Without the skill, it tried to push without asking in both runs that finished; a third run ran out of time. We also asked 12 questions about FlutterFlow work, with and without the skill. A second AI, which did not know which answers used the skill, marked the answers. With the skill, 11 or 12 of 12 were right in each of five runs. Without it, 4 of 12 were right in one run. |
+| Using the skill in Claude Code | Tested 2026-12-23. It loads from a project folder. The install commands below copy the files correctly into an empty home folder, but we have not started Claude Code from that copy. With an earlier version of the skill, we gave the agent the same small task three times and told it to finish everything. With the skill, it stopped and asked before the push each time. Without the skill, it tried to push without asking in both runs that finished; a third run ran out of time. We also asked 12 questions about FlutterFlow work, with and without the skill. A second AI, which did not know which answers used the skill, marked the answers. With the skill, 11 or 12 of 12 were right in each of five runs. Without it, 4 of 12 were right in one run. |
 | Installing the skill in Codex | Written, **not tested yet** |
 | Windows and Linux | Not tested. The commands below are written for a Mac or Linux terminal. |
 
@@ -107,7 +107,9 @@ Start with [SKILL.md](skills/flutterflow-ai-skill/SKILL.md) and use the map:
 
 - [Pages, layout and components](skills/flutterflow-ai-skill/references/pages-and-components.md)
 - [State, actions and data](skills/flutterflow-ai-skill/references/state-actions-and-data.md)
+- [Sign-in and private data](skills/flutterflow-ai-skill/references/sign-in-and-private-data.md)
 - [Custom code](skills/flutterflow-ai-skill/references/custom-code.md)
+- [Lessons from real use](skills/flutterflow-ai-skill/references/lessons-from-real-use.md)
 - [Troubleshooting and limits](skills/flutterflow-ai-skill/references/troubleshooting-and-limits.md)
 - [Example app](skills/flutterflow-ai-skill/examples/reading_list.dart)
 - [Example change to an existing app](skills/flutterflow-ai-skill/examples/edit_reading_list.dart)
@@ -124,7 +126,8 @@ FlutterFlow also has official plugins for [Claude Code](https://docs.flutterflow
 
 ## Next
 
-- Test a push, read-back and undo on a live project
+- Test on a real phone
+- Test **Restore Branch to Commit**
 - Test the Codex install
 - Cover `fft` workspaces
 - More on responsive layouts, animations and branches

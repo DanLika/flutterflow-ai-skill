@@ -70,7 +70,7 @@ The [official guide](https://docs.flutterflow.io/flutterflow-cli/build) lists th
 
 **It can change:** pages, components, app state, theme, navigation, actions, custom code, API calls, data types, dependencies and native config files.
 
-**It cannot:** run your app, create a Firebase project, store your secrets for you (a script can only name one that you stored) or submit to the app stores.
+**The CLI commands alone cannot:** run your app, create a Firebase project, store your secrets for you (a script can only name one that you stored) or submit to the app stores.
 
 **It needs a person:**
 

@@ -1,6 +1,6 @@
 # Pages, layout and components
 
-The page and component snippets come from complete scripts that passed the FlutterFlow validator with SDK 0.0.41+1. The edits to existing pages were applied to a project on our own computer, not to a live one. To find a widget, run `flutterflow ai docs search "progress bar"`. For its arguments, run `flutterflow ai docs symbol ProgressBar.linear`. Calls on the app need `app.` in front, such as `flutterflow ai docs symbol app.themeColor`.
+The page and component snippets come from complete scripts that passed the FlutterFlow validator with SDK 0.0.41+1. The edits to existing pages were applied to a project on our own computer, and two of them also to a live test project. To find a widget, run `flutterflow ai docs search "progress bar"`. For its arguments, run `flutterflow ai docs symbol ProgressBar.linear`. Calls on the app need `app.` in front, such as `flutterflow ai docs symbol app.themeColor`.
 
 ## Before you add anything
 
@@ -27,7 +27,7 @@ app.page(
 
 A new FlutterFlow project already has a page called `HomePage`. Creating another one fails with `A page or component named "HomePage" already exists`. Pick another name for your first page and mark it `isInitial: true`. When your script marks another page with `isInitial: true`, the dry run can list `HomePage` as removed. That is normal for a new app: it is the empty starter page.
 
-`app.page` is for new apps. In an existing project, use `app.ensurePage` to add a page and `app.editPage` to change one. `ensurePage` does nothing when the page already exists, so it will not update that page.
+`app.page` creates a page and stops with an error when the name already exists. In an existing project, `app.ensurePage` is safer for adding a page: it does nothing when the page is already there, so it will not update that page either. Use `app.editPage` to change one.
 
 Open a page and pass its parameter:
 

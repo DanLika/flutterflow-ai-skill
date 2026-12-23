@@ -52,7 +52,7 @@ Your browser opens and you sign in as usual. You do not have to copy a key. This
 
 We read about this command in the changelog and its help text. We did not complete a browser sign-in for this release.
 
-You can also use an API key from your [account page](https://app.flutterflow.io/account). FlutterFlow sometimes calls it an API token. If you are not signed in, `flutterflow ai init` asks for it. The input is hidden. Do not paste it into the chat with your AI agent, and do not use `--api-key`: other programs can read command arguments ([docs](https://docs.flutterflow.io/flutterflow-cli/codex)).
+You can also use an API key from your [account page](https://app.flutterflow.io/account). FlutterFlow sometimes calls it an API token. If you are not signed in, `flutterflow ai init` asks for it, but not when you add `--yes`. The input is hidden. Do not paste it into the chat with your AI agent, and do not use `--api-key`: other programs can read command arguments ([docs](https://docs.flutterflow.io/flutterflow-cli/codex)).
 
 ## Make a workspace
 
