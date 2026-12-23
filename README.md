@@ -6,7 +6,7 @@ You describe the change. The skill tells the agent to read your project, write a
 
 **This is an early version.** We tested creating and changing one small live project, with an API key. Signing in through the browser is not tested yet. Large projects are not tested with this version either, so start with a new or unimportant project.
 
-Version 0.1.6. Made by Duško Ličanin. This is an unofficial project. It is not made by, reviewed by or connected to FlutterFlow.
+Version 0.1.7. Made by Duško Ličanin. This is an unofficial project. It is not made by, reviewed by or connected to FlutterFlow.
 
 ## What has been tested
 

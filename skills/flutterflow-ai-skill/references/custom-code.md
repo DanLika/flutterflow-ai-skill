@@ -116,7 +116,7 @@ final dynamic dots = app.customWidget(
 Container(width: 200, height: 24, child: dots(total: 5)),
 ```
 
-- **Keep `width` and `height` in the class.** FlutterFlow needs both to size the widget ([docs](https://docs.flutterflow.io/concepts/custom-code/custom-widgets)). Do not list them under `parameters:`, and do not pass them in the script. The CLI refuses them there with `Unknown parameter(s)`. You can set them in the editor.
+- **Keep `width` and `height` in the class.** FlutterFlow needs both to size the widget ([docs](https://docs.flutterflow.io/concepts/custom-code/custom-widgets)). Do not list them under `parameters:` (the CLI answers that the names are reserved), and do not pass them in the script (it answers `Unknown parameter(s)`). You can set them in the editor.
 - **Use a `StatefulWidget`.** In an earlier test, the FlutterFlow editor refused to save a `StatelessWidget` that the CLI had accepted.
 - **Let your own settings be empty.** Write `final int? total;` and use `widget.total ?? 0`. Someone can place the widget in the editor without filling in every field.
 - **Leave out the `material.dart` import.** FlutterFlow adds it.
@@ -133,7 +133,7 @@ The CLI does not choose a package or a version for you. Check that the package s
 
 ## Changing code that already exists
 
-`app.customFunction`, `app.customAction` and `app.customWidget` create new items. Running the same declaration again does nothing. Using the same name with different code stops with an error.
+`app.customFunction`, `app.customAction` and `app.customWidget` create new items. In a later script, the same declaration does nothing. The same name with different code stops with an error (tested with a function, 2026-12-23).
 
 To change an existing item, read its current code first, save a copy of it, and keep the parts you were not asked to change. Then use the matching update call. `flutterflow ai docs custom-code` lists them for your version. Do a dry run, ask the user before the push, and read the code back afterwards. To go back, push the saved copy the same way.
 
@@ -144,6 +144,9 @@ Do not copy a file out of `generated_code/` and send it back as the new code. Fl
 The CLI checks the format, the names and the shape of custom code. It does not check that the code fits the rest of your project. A wrong field name or a missing import can pass a dry run. In our test, a widget with a misspelled setting name in its code passed too.
 
 1. The workspace has a scratch folder called `.ffai_staging`. Put the code in a file under `.ffai_staging/lib/`. For a widget, add `import 'package:flutter/material.dart';` at the top of this test file only. For a custom function, wrap the body in a complete function in this test file, such as `String progressLabel(int finished, int total) { ... }`.
-2. Run `dart analyze .ffai_staging/` and fix the errors. We have not tested this step with this version. It needs a fresh `generated_code/` (run `flutterflow ai refresh-context <project-id>` first), so it only works for a project that already exists. For a new app, skip steps 1 and 2 until after the first push.
+2. Prepare the folder once, then run `dart analyze .ffai_staging/` and fix the errors. You need Flutter for this, and a fresh `generated_code/` (run `flutterflow ai refresh-context <project-id>` first). So it only works for a project that already exists. For a new app, skip steps 1 and 2 until after the first push.
+   - Open `.ffai_staging/pubspec.yaml`. Under `dependencies:` it says `generated_code:`. Replace that one word with the `name:` from `generated_code/pubspec.yaml`. Leave the `path:` line as it is. Without this, the next command stops with `"name" field doesn't match expected name`.
+   - Run `flutter pub get` inside `.ffai_staging`.
+   - We tested this on 2026-12-23. It found a misspelled setting name that a dry run lets through. A warning about `flutter_lints` in `analysis_options.yaml` is harmless. If you see `Undefined class 'Widget'`, the preparation did not work.
 3. Copy the code into your script without the added import, and do a dry run. For a custom function, copy only the body.
 4. After the push, run the app from FlutterFlow and use the feature ([ways to run it](https://docs.flutterflow.io/testing/run-your-app)). Only that shows that the code works. If the code calls a paid or AI service, ask before the first real call and say how many calls you will make. Test with a fixed sample answer first.

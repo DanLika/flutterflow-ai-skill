@@ -135,7 +135,7 @@ app.raw((project) {
 });
 ```
 
-- `isExcluded` is the setting **exclude from rule generation** in the editor. From then on you keep the rule for this collection yourself.
+- `isExcluded` is the **Exclude** option in the FlutterFlow Firestore rules. From then on you keep the rule for this collection yourself.
 - The dry run lists only the page. It does not mention the rule setting, so tell the user about it.
 - After the push, look at `generated_code/firebase/firestore.rules`. There must be no `match /books` with `if true` in it. We have not tested what the Deploy button does after this.
 

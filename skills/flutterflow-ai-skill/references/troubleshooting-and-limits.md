@@ -30,7 +30,7 @@ These lines describe an earlier run, not the one you just started. Look at the r
 
 ### `Invalid kernel binary format version`
 
-This happens when more than one Dart is installed and they disagree. Since version 0.0.46 the CLI can rebuild such a file by itself, so update once the current change is finished:
+This happens when more than one Dart is installed and they disagree. Since version 0.0.46 the CLI removes such a file by itself and goes on ([changelog](https://pub.dev/packages/flutterflow_cli/changelog)), so update once the current change is finished:
 
 ```bash
 dart pub global activate flutterflow_cli

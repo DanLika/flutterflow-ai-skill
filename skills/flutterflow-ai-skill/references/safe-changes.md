@@ -86,4 +86,4 @@ If someone changed the project after you last read it, FlutterFlow refuses the p
 - Use one script at a time on one project.
 - Keep a person's newer edits, even if your older script says something else.
 - Prefer a small change to an existing page over rebuilding the page. A rebuilt page loses edits that were not in your script.
-- For bigger work, use a branch. A branch has its own project ID ([docs](https://docs.flutterflow.io/flutterflow-cli/build)), so check which one you are about to change with `flutterflow ai branch current`.
+- For bigger work, use a branch. A branch has its own project ID ([docs](https://docs.flutterflow.io/flutterflow-cli/build)), so check which one you are about to change. `flutterflow ai branch current` can answer `unknown`. Then open the branch in the editor and compare the ID in its address with your `--project-id`.

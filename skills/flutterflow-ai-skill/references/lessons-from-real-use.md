@@ -65,7 +65,7 @@ app.raw((project) {
 - **List every place that uses it.** Search the export, for example `grep -rn "ProgressDots(" generated_code/lib`. Show the list to the user before the push. Test every place afterwards, not only the screen you fixed.
 - **A new setting must not change old screens.** Let it be empty, and let empty mean "as before".
 - **An update replaces the whole code.** Read the live code right before the change and compare it with the copy you started from. If they differ, somebody else changed it, so stop.
-- **An update is not compiled.** After the push, refresh and run `flutter analyze` on the export. A broken widget can stop the whole app from building.
+- **An update is not compiled.** After the push, refresh, then run `flutter pub get` and `flutter analyze` inside `generated_code`. A broken widget can stop the whole app from building.
 - **Fonts:** a font name in custom code must be exactly the name in `pubspec.yaml`. A wrong name gives no error, only a different font.
 - **Pictures:** a file that only custom code mentions may not be included in the app. Use it in an Image widget too, or load it from an address.
 

@@ -131,7 +131,7 @@ app.bottomNav(items: [
 ```
 
 - **Empty list:** `empty:` and `loading:` on a ListView work only with `query:` (a database list). For a list from app state, show a text with `visible:` as above.
-- **Form:** `ValidateForm` comes first, so the other actions run only when the form is valid. `required: true` may accept a name made of spaces only. Test that.
+- **Form:** `ValidateForm` comes first, so the other actions run only when the form is valid. `required: true` accepts a name made of spaces only, because the generated check looks only for an empty text.
 - **Typed text:** read it from the field with `WidgetState('TitleField', WidgetStateProperty.text)`, as above. Do not save it with `onChanged: SetState(...)` for a button. In the exported code `onChanged` waits 2 seconds after the last key, so a quick tap on the button uses old or empty text (seen 2026-12-23).
 - **Dark mode:** give buttons a theme colour for their text (`textColor:`). The default is one fixed colour.
 
@@ -200,7 +200,7 @@ app.editPage(ff.Pages.booksPage, (page) {
 - A widget you insert needs a `name:`. Without it, the script stops.
 - App state and data types need the generated names too: `UpdateAppState.addToList(ff.AppState.books, Struct(ff.Structs.book, {...}))`. With a plain name the script stops with `Use ff.AppState.books instead of a raw app-state name`.
 - Do not use `page.findByName('...')` or a page name as plain text for things that already exist. The script stops with `Typed SDK authoring validation failed`.
-- **Do not run an insert script twice.** In our test, a second run of `ensureInsertedBefore` added the widget again.
+- **Do not run an insert script twice.** In our tests, a second run of `ensureInsertedBefore` or `ensureInsertedAfter` added the widget again, even with the same `name:`.
 
 The [edit example](../examples/edit_reading_list.dart) is a complete script that adds a page and a button that opens it.
 
