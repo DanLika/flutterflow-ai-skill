@@ -133,7 +133,7 @@ The CLI does not choose a package or a version for you. Check that the package s
 
 `app.customFunction`, `app.customAction` and `app.customWidget` create new items. Running the same declaration again does nothing. Using the same name with different code stops with an error.
 
-To change an existing item, read its current code first and keep the parts you were not asked to change. Then use the matching update call. `flutterflow ai docs custom-code` lists them for your version.
+To change an existing item, read its current code first, save a copy of it, and keep the parts you were not asked to change. Then use the matching update call. `flutterflow ai docs custom-code` lists them for your version. Do a dry run, ask the user before the push, and read the code back afterwards. To go back, push the saved copy the same way.
 
 Do not copy a file out of `generated_code/` and send it back as the new code. FlutterFlow adds its own lines at the top of that file, and they would be added twice.
 

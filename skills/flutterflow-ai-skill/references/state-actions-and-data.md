@@ -72,7 +72,12 @@ Create a document with `FirestoreCreate(books, fields: {...})`. Load documents w
 
 **Check the rules before real users arrive.** In FlutterFlow, a new collection starts with *create* and *read* open to everyone ([docs](https://docs.flutterflow.io/integrations/database/cloud-firestore/firestore-rules)). That includes people who are not signed in. For private data, set the rule so that only the person who created a document can read it.
 
-Rules only work after you deploy them (send them to Firebase) from FlutterFlow. Pushing the project does not deploy them. Show the user the rules and let them deploy.
+> Rules work only after they are deployed to Firebase. Pushing the project does not deploy them. First find out where this project's rules live.
+> - **Only in FlutterFlow:** show the user the rules, make sure no private collection is open to everyone, read the changes in the Deploy dialog, and let the user press Deploy.
+> - **Written by hand (Firebase console, a file or a repository):** do not press Deploy in FlutterFlow. It can remove the hand-written blocks of collections that FlutterFlow knows, and a Storage deploy can replace the whole file. For each of those, and for Storage, turn on **exclude from rule generation**. Deploy from the place where the rules live.
+> - **Not sure:** save a copy of the live rules first, then ask the user.
+>
+> After every deploy, read the live rules back and test them signed out and as a second user.
 
 ## Supabase
 

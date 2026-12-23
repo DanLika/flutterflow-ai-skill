@@ -49,7 +49,7 @@ Do not run it again yet. The push can finish even when your terminal does not. I
 
 1. Read the page from the server with `inspect`.
 2. If the change is there, refresh your local copy. You are done.
-3. If it is not there, find the reason, then try again.
+3. If it is not there, find the reason. Wait a moment and look once more. Then do a new dry run, ask the user again, and push once.
 
 **If it was the first push of a new app,** you may not have a project ID yet. Look for the app in your project list on FlutterFlow. If it is there, open it and take the ID from the address. Pushing again could create a second app.
 
@@ -79,7 +79,7 @@ Before a risky change, create a commit in the editor and write down its ID, or w
 
 ## Working beside other people
 
-If someone changed the project after you last read it, FlutterFlow refuses the push ([docs](https://docs.flutterflow.io/flutterflow-cli/build)). That is protection, not a fault. Refresh, read what they changed, and adjust your script. Do not look for a way to force it.
+If someone changed the project after you last read it, FlutterFlow refuses the push ([docs](https://docs.flutterflow.io/flutterflow-cli/build)). That is protection, not a fault. Refresh, read what they changed, and adjust your script. Do not look for a way to force it. Do not rely on the refusal alone either: after every push, read the page back and check that both your change and theirs are there.
 
 - Use one script at a time on one project.
 - Keep a person's newer edits, even if your older script says something else.
