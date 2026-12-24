@@ -4,7 +4,7 @@
 
 A free set of instructions for your AI coding agent. You describe the change in your own words. The agent reads your project, prepares the change, tests it and asks for your yes before it touches the real app.
 
-[![Version 0.1.12](https://img.shields.io/badge/version-0.1.12-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
+[![Version 0.1.13](https://img.shields.io/badge/version-0.1.13-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
 
 **[Install](#install)** · **[I am new to this](#i-am-new-to-this)** · **[What has been tested](TESTING.md)** · **[Example app](skills/flutterflow-ai-skill/examples/reading_list.dart)**
 
@@ -50,7 +50,7 @@ flowchart LR
 
 It covers pages, components, state, actions, sign-in, Firestore, Supabase and custom code.
 
-**This is an early version.** We tested it on two small live projects, with an API key. Signing in through the browser, large projects, Codex, Windows, Linux and a real phone are not tested yet. Start with a new or unimportant project. [See every test](TESTING.md).
+**This is an early version.** We tested it on two small live projects, with an API key. Signing in through the browser, large projects, working with Codex, Windows and a real phone are not tested yet. On Linux we tested only the installation. Start with a new or unimportant project. [See every test](TESTING.md).
 
 ## What you need
 
@@ -77,7 +77,7 @@ Start a new Claude Code session and type `/flutterflow-ai-skill`. If it appears 
 
 ### Codex
 
-Not tested yet. These steps follow the [Codex documentation](https://developers.openai.com/codex/skills).
+These steps follow the [Codex documentation](https://developers.openai.com/codex/skills). Codex found the skill after them (2026-12-24). We have not tested a task with it yet.
 
 ```bash
 git clone https://github.com/DanLika/flutterflow-ai-skill.git
@@ -121,7 +121,7 @@ You should get a short explanation and one suggestion. When you agree, the agent
 
 The first push of a new app has no earlier version to go back to. If you do not want the app, delete the project in FlutterFlow.
 
-**To undo a later change** (for a small change, ask your agent to put the old value back with a second push, which we tested; the steps here come from the FlutterFlow documentation and are not tested), open the project in FlutterFlow, go to the branch history, find the commit from before the change and choose **Restore Branch to Commit**. Restoring also removes anything done after that commit. Edits in the editor are not a commit until you create one, so create one before you let the agent push. FlutterFlow keeps automatic snapshots too: 1 hour on Free, 1 day on Basic, 3 days on Growth and 7 days on Business ([docs](https://docs.flutterflow.io/collaboration/saving-versioning), read 2026-12-22).
+**To undo a later change,** ask your agent to put the old value back with a second push. For a bigger change, open the project in FlutterFlow, click the branch name at the bottom left and choose **Branch history**. Find the push, open its three dots and choose **Revert commit**. This keeps the work done after it. We tested both ways. See [Undo](skills/flutterflow-ai-skill/references/safe-changes.md#undo) for the details. Edits in the editor are not a commit until you create one, so create one before you let the agent push. FlutterFlow keeps automatic snapshots too: 1 hour on Free, 1 day on Basic, 3 days on Growth and 7 days on Business ([docs](https://docs.flutterflow.io/collaboration/saving-versioning), read 2026-12-22).
 
 ### I already use FlutterFlow
 
@@ -153,8 +153,7 @@ FlutterFlow also has official plugins for [Claude Code](https://docs.flutterflow
 ## Next
 
 - Test on a real phone
-- Test **Restore Branch to Commit**
-- Test the Codex install
+- Test a task with Codex
 - Cover `fft` workspaces
 - More on responsive layouts, animations and branches
 

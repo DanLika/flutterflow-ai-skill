@@ -95,7 +95,7 @@ Automatic snapshots are another way back, but they do not last long ([docs](http
 
 The [pricing page](https://www.flutterflow.io/pricing) also uses newer names: Growth is Pro there, and Business is Max (read 2026-12-23).
 
-You find the snapshots in the editor, next to **Branch history**. We have not gone back to a snapshot.
+You find the snapshots in the editor, next to **Branch history**. **Preview** is next to each one. **Revert** asks once more and then puts the whole project back to that moment. In our test (2026-12-24) this worked, but it did not make a commit, and the dialog says that it cannot be undone. So create a commit first.
 
 Before a risky change, create a commit in the editor and write down its ID, or work on a branch. A new branch needs the Growth plan or higher. Commits work on every plan ([docs](https://docs.flutterflow.io/collaboration/branching)).
 

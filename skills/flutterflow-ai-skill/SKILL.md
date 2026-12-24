@@ -23,7 +23,7 @@ Find out four things. Ask only for what you cannot read yourself.
    - A `./fft` file: the other kind. Follow its own `AGENTS.md`. The commands below do not apply.
    - Neither: read [getting-started.md](references/getting-started.md).
 3. **Is anyone else editing?** A teammate, an open editor tab and another agent all count.
-4. **What is the way back?** Tell the user before every push. For an existing project it is **Restore Branch to Commit** in the FlutterFlow branch history. That needs a commit with the state from before your push. If somebody edited in FlutterFlow since the last commit, ask the user to create a commit first. The first push of a new app has no earlier version. The user can only delete that project. See [safe-changes.md](references/safe-changes.md).
+4. **What is the way back?** Tell the user before every push. For an existing project it is **Revert commit** on your push in the FlutterFlow **Branch history**, which keeps later work. **Restore branch to commit** puts back the whole project and removes everything done after that commit. Both need a commit with the state from before your push. If somebody edited in FlutterFlow since the last commit, ask the user to create a commit first. The first push of a new app has no earlier version. The user can only delete that project. See [safe-changes.md](references/safe-changes.md).
 
 ## Rules
 
