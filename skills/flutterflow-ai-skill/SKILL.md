@@ -1,6 +1,6 @@
 ---
 name: flutterflow-ai-skill
-description: Build and change FlutterFlow projects safely from the terminal with the FlutterFlow CLI (`flutterflow ai`). Use for any FlutterFlow question or task, also when no code is changed: pages, components, state, layout, animations, actions, API calls, custom code, running the exported app, Firestore or Supabase data and its security rules, undo, plans, errors, a FlutterFlow project ID, a `dsl/` script or `generated_code/`. Not for plain Flutter apps that have no FlutterFlow project.
+description: Build and change FlutterFlow projects safely from the terminal with the FlutterFlow CLI (`flutterflow ai`). Use for any FlutterFlow question or task, also when no code is changed: pages, components, state, layout, animations, actions, API calls, custom code, a page from a picture, running the exported app, Firestore or Supabase data and its security rules, undo, plans, errors, a FlutterFlow project ID, a `dsl/` script or `generated_code/`. Not for plain Flutter apps that have no FlutterFlow project.
 ---
 
 # FlutterFlow from the terminal
@@ -73,6 +73,8 @@ The second command creates the project and prints its ID. From then on, use the 
 | Dry run, push, check, undo, work beside other people | [safe-changes.md](references/safe-changes.md) |
 | Pages, layout, components, navigation | [pages-and-components.md](references/pages-and-components.md) |
 | Something does not fit: rows, scrolling, long text, small screens | [layout-that-fits.md](references/layout-that-fits.md) |
+| A page from a picture, a screenshot or a Figma design | [from-a-picture-to-a-page.md](references/from-a-picture-to-a-page.md) |
+| Tablet, browser, screen readers, contrast | [wide-screens-and-accessibility.md](references/wide-screens-and-accessibility.md) |
 | Text fields, checks, and a button above the keyboard | [keyboard-and-forms.md](references/keyboard-and-forms.md) |
 | Bottom sheets, dialogs, "are you sure?" | [sheets-and-dialogs.md](references/sheets-and-dialogs.md) |
 | Lists with add and delete, empty lists, images | [lists-and-images.md](references/lists-and-images.md) |

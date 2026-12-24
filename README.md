@@ -4,7 +4,7 @@
 
 A free set of instructions for your AI coding agent. You describe the change in your own words. The agent reads your project, prepares the change, tests it and asks for your yes before it touches the real app.
 
-[![Version 0.3.0](https://img.shields.io/badge/version-0.3.0-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
+[![Version 0.4.0](https://img.shields.io/badge/version-0.4.0-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
 
 **[Install](#install)** · **[I am new to this](#i-am-new-to-this)** · **[What has been tested](TESTING.md)** · **[Example app](skills/flutterflow-ai-skill/examples/reading_list.dart)**
 
@@ -74,11 +74,12 @@ It covers pages, layout, forms, sheets, lists, images, tabs, animations, state, 
 | Email sign-in and a private Firestore list | Tested in Chrome |
 | Supabase and Cloud Functions | Tested only on our own computer |
 | Publishing to the app stores | Written from the official pages, not tested |
-| A real iPhone, Windows, large projects, signing in to the CLI through the browser, a task with Codex | Not tested yet |
+| A page from a picture, and wide screens | Tested in Chrome |
+| A real iPhone, a tablet, a screen reader, a real Figma file, Windows, large projects, signing in to the CLI through the browser, a task with Codex | Not tested yet |
 
 On Linux we tested only the installation. [TESTING.md](TESTING.md) has every test with its date.
 
-**New in 0.3.0:** how to run the app on your own computer and phone, data from an API, tabs, an introduction that is shown once, and search. **New in 0.2.2:** safer advice on roles, webhooks and Firebase access, after a full safety review.
+**New in 0.4.0:** from a picture to a page with a comparison at the end, and wide screens and accessibility. **New in 0.3.0:** how to run the app on your own computer and phone, data from an API, tabs, an introduction that is shown once, and search.
 
 ## What you need
 
@@ -175,6 +176,8 @@ Start with [SKILL.md](skills/flutterflow-ai-skill/SKILL.md) and use the map:
 - [Keyboard and forms](skills/flutterflow-ai-skill/references/keyboard-and-forms.md)
 - [Sheets and dialogs](skills/flutterflow-ai-skill/references/sheets-and-dialogs.md)
 - [Lists and images](skills/flutterflow-ai-skill/references/lists-and-images.md)
+- [From a picture or Figma to a page](skills/flutterflow-ai-skill/references/from-a-picture-to-a-page.md)
+- [Wide screens and accessibility](skills/flutterflow-ai-skill/references/wide-screens-and-accessibility.md)
 - [Tabs, an introduction and search](skills/flutterflow-ai-skill/references/tabs-intro-and-search.md)
 - [Animations](skills/flutterflow-ai-skill/references/animations.md)
 - [State, actions and data](skills/flutterflow-ai-skill/references/state-actions-and-data.md)
@@ -203,7 +206,6 @@ FlutterFlow also has official plugins for [Claude Code](https://docs.flutterflow
 ## Next
 
 - Test on a real iPhone
-- From a picture or a Figma design to a page
 - Test a task with Codex
 - Cover `fft` workspaces
 - Test the Supabase script with a real Supabase project
