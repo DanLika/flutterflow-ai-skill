@@ -25,7 +25,7 @@ app.state('books', listOf(book), persisted: true);
 
 Here `book` is a data type that the script declares first. See the [example app](../examples/reading_list.dart).
 
-Read them with `State('showTip')` and `AppState('books')`. Change page state with `SetState('showTip', false)`, and app state with `UpdateAppState.set`, `addToList`, `updateItemAtIndex` or `removeAtIndex`.
+Read them with `State('showTip')` and `AppState('books')`. Actions run one after another, so an action that reads `State('showTip')` after a `SetState` in the same list gets the new value. Change page state with `SetState('showTip', false)`, and app state with `UpdateAppState.set`, `addToList`, `updateItemAtIndex` or `removeAtIndex`.
 
 ## Actions
 

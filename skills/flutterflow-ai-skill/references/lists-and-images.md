@@ -1,6 +1,6 @@
 # Lists and images
 
-How this page was checked: the snippets were pushed to a test project with SDK 0.0.41+1, and the exported app was used in Chrome in light and dark mode (2026-12-24). It was not tried on a real phone.
+How this page was checked: the snippets were pushed to a test project with SDK 0.0.41+1, and the exported app was used in Chrome in light and dark mode (2026-12-24). It was also used on an iPhone 16 simulator with iOS 26.4, but not on Android or a real phone.
 
 ## A list with add, delete and an empty text
 
@@ -59,7 +59,7 @@ app.ensurePage(
 - **Delete by position** with `item.index`, as above. We deleted the middle one of three rows, and the right one disappeared. Deleting by value can hit the wrong row when two rows are equal.
 - **Page state is gone when the page closes.** To keep the list, use app state with `persisted: true` and `UpdateAppState.removeAtIndex(...)`, or a database.
 - **Ask first** when the user cannot get the row back. See [sheets and dialogs](sheets-and-dialogs.md#ask-before-you-delete).
-- **An empty name can be added here.** Put the field in a `Form` with `required: true`, as in [keyboard and forms](keyboard-and-forms.md).
+- **An empty name can be added here.** Put the field in a `Form` with `required: true`, as in [keyboard and forms](keyboard-and-forms.md). That page also has [a full example](keyboard-and-forms.md#a-field-that-may-stay-empty-with-a-list-on-the-same-page) with two fields, a list and a delete button that asks first.
 - The delete button in our export was 40 x 40 pixels and had no name for a screen reader (a program that reads the screen aloud). Add a label in the editor under **Accessibility** ([docs](https://docs.flutterflow.io/concepts/accessibility)).
 
 ## Four states of every list
@@ -102,7 +102,7 @@ Image(
 
 ### When a picture does not load
 
-In our test a wrong address left an empty gap, without a message. Put something behind the picture:
+In the web version of our test app a wrong address left an empty gap, without a message. A debug build on the iPhone simulator showed a red cross in the box instead. Put something behind the picture:
 
 ```dart
 Stack(

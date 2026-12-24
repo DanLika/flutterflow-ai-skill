@@ -11,7 +11,7 @@ This skill is for projects in **FlutterFlow Studio**, the visual builder. Flutte
 
 This skill is unofficial. When it disagrees with the project's own `AGENTS.md` or the [official docs](https://docs.flutterflow.io/flutterflow-cli/build), follow those for commands and code, and tell the user. The rules below still apply. The workspace's `AGENTS.md` tells agents that a push is required. It is not the user's yes: always ask before a push.
 
-Checked 2026-12-23 with `flutterflow_cli` 0.0.56 and FlutterFlow AI SDK 0.0.41+1, on one new test project with the Basic plan: creating the app, small edits, reading them back, and undoing a text with a second push. Email sign-in and a private Firestore list were tested on that project in a web browser. The example app and the layout, form, sheet, list and animation pages were tested in a web browser on a second new project (2026-12-24). The Supabase script passed only a dry run, and no Cloud Function was deployed and no app was published to a store. Taking back a push in the editor was tested there too. Not tested: other sign-in methods and a real phone. Large or old projects can behave differently. Tell the user that before the first push. The CLI changes often. If a command fails with "unknown option", run `flutterflow ai --help` and trust its output.
+Checked 2026-12-23 with `flutterflow_cli` 0.0.56 and FlutterFlow AI SDK 0.0.41+1, on one new test project with the Basic plan: creating the app, small edits, reading them back, and undoing a text with a second push. Email sign-in and a private Firestore list were tested on that project in a web browser. The example app and the layout, form, sheet, list and animation pages were tested in a web browser on a second new project, and those pages also on an iPhone simulator (2026-12-24). The Supabase script passed only a dry run, and no Cloud Function was deployed and no app was published to a store. Taking back a push in the editor was tested there too. Not tested: other sign-in methods, Android and a real phone. Large or old projects can behave differently. Tell the user that before the first push. The CLI changes often. If a command fails with "unknown option", run `flutterflow ai --help` and trust its output.
 
 ## Before the first command
 
@@ -62,7 +62,7 @@ flutterflow ai run dsl/create.dart --project-name "My App" --commit-message "Fir
 
 The second command creates the project and prints its ID. From then on, use the same workspace, make changes with edit scripts like `dsl/edit.dart`, and do not run `dsl/create.dart` again. After the first push, scripts must use the generated names: `ff.Pages.booksPage`, `ff.AppState.books`, `ff.Structs.book`. Pushing needs a paid plan, also for a new app. Say so before the push.
 
-`inspect` with a project ID reads from FlutterFlow, not from your local files.
+`refresh-context` changes no scripts in `dsl/`, but it writes the downloaded project files in the workspace again. `inspect` with a project ID reads from FlutterFlow, not from your local files.
 
 ## Read the file that matches the task
 

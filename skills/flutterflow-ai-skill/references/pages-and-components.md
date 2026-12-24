@@ -156,7 +156,9 @@ app.bottomNav(items: [
 - **Typed text:** read it from the field with `WidgetState('TitleField', WidgetStateProperty.text)`, as above. Do not save it with `onChanged: SetState(...)` for a button. In the exported code `onChanged` waits 2 seconds after the last key, so a quick tap on the button uses old or empty text (seen 2026-12-23).
 - **Bottom navigation:** put your start page first in `app.bottomNav`. In our exported app, the app opened the first item of the bar, although another page in the bar had `isInitial: true`. A second script with `app.bottomNav` added its items to the bar and did not remove the old ones. Removing a page also removed its item from the bar (all three seen 2026-12-24).
 - **Saved message:** look at it in light mode after the first push. In our test app, the message from the first push was white on a transparent background. In a later test project it was easy to read (2026-12-24). If yours is hard to read, set its background colour in FlutterFlow.
-- **Dark mode:** give buttons a theme colour for their text, as the Save button above does with `textColor:`. The default is one fixed colour.
+- **Dark mode:** without `textColor:`, the text of a filled button is always white. When `primary` is a light colour in dark mode, nobody can read it: white on our light green has a contrast of 1.8 to 1, and small text needs at least 4.5 to 1. What to do depends on your `primary` colour:
+  - Dark in light mode and light in dark mode, as in this example: `textColor: Colors.primaryBackground` on every filled button. The contrast is then 4.5 and 8.8.
+  - The same dark colour in both modes, as in a new FlutterFlow project: leave `textColor:` out. White has a contrast of 6.7 there, and `primaryBackground` would only have 2.3 in dark mode.
 
 ## A component
 

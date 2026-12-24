@@ -2,11 +2,13 @@
 
 Use movement to show what changed, not as decoration. Short is better: 150 to 400 milliseconds.
 
-How this page was checked: the snippets were pushed to a test project with SDK 0.0.41+1, and the exported app was used in Chrome in light and dark mode (2026-12-24). It was not tried on a real phone.
+How this page was checked: the snippets were pushed to a test project with SDK 0.0.41+1, and the exported app was used in Chrome in light and dark mode (2026-12-24). On an iPhone 16 simulator with iOS 26.4 we only checked the still copy for Reduce Motion. It was not tried on Android or a real phone.
 
 ## Fade in and move up when the page opens
 
 An animation is added to a widget that **already exists in the project**. So it takes two scripts: the first one makes the page, the second one adds the animation. In one script it fails with `Expected a generated FlutterFlow project handle`.
+
+Plan this with the user from the start, because it means **two pushes and two questions**. The second script cannot even do a dry run before the first push: the new page has no generated name yet, so it stops with `Member not found: 'guestsPage'`. The title stays still until the second push.
 
 ```dart
 final title = ff.Pages.booksPage.widgets.byText('My books').single;
@@ -76,7 +78,7 @@ We recorded this in Chrome: after the tap the box went from 80 to 64 pixels at o
 
 ## People who asked for less motion
 
-Phones have a setting for less motion, because movement makes some people feel sick. There are two kinds. When the phone or browser says *no animations*, Flutter makes them almost instant: in Chrome with "reduced motion" on, our 400-millisecond fade was over in two pictures of a video instead of about ten. The iPhone's **Reduce Motion** is a separate value in Flutter ([docs](https://api.flutter.dev/flutter/dart-ui/AccessibilityFeatures/reduceMotion.html)), and we did not test what happens there. To be sure, read both and show a still copy:
+Phones have a setting for less motion, because movement makes some people feel sick. There are two kinds. When the phone or browser says *no animations*, Flutter makes them almost instant: in Chrome with "reduced motion" on, our 400-millisecond fade was over in two pictures of a video instead of about ten. The iPhone's **Reduce Motion** is a separate value in Flutter ([docs](https://api.flutter.dev/flutter/dart-ui/AccessibilityFeatures/reduceMotion.html)), and we did not measure what Flutter does with it by itself. To be sure, read both and show a still copy:
 
 ```dart
 final reduceMotion = app.customFunction(
@@ -100,7 +102,7 @@ Text('My books', name: 'StillTitle',
     visible: CustomFunction(reduceMotion, args: const {})),
 ```
 
-Then add the animation to `MovingTitle` only. In Chrome with "reduced motion" switched on, our test page showed the still copy, and without it the moving one. For small fades this is not needed. Use it for things that slide, bounce, turn or repeat.
+Then add the animation to `MovingTitle` only. In Chrome with "reduced motion" on, and on the iPhone simulator with **Reduce Motion** on, our test page showed the still copy. With the setting off it showed the moving one. For small fades this is not needed. Use it for things that slide, bounce, turn or repeat.
 
 ## Rules of thumb
 

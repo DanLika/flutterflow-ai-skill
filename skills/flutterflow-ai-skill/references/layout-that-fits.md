@@ -2,7 +2,7 @@
 
 Most layout problems come from one question: **who decides how high or wide this part may be?** This page has shapes that work, and the mistakes they prevent.
 
-How this page was checked: the snippets with SDK 0.0.41+1 were pushed to a test project, and the exported app was used in Chrome at 390 x 844 in light and dark mode, and at 320 x 420 in dark mode (2026-12-24). It was not tried on a real phone.
+How this page was checked: the snippets with SDK 0.0.41+1 were pushed to a test project, and the exported app was used in Chrome at 390 x 844 in light and dark mode, and at 320 x 420 in dark mode (2026-12-24). It was also used on an iPhone 16 simulator with iOS 26.4, but not on Android or a real phone.
 
 ## A page with a part that scrolls and a button that stays
 
@@ -102,6 +102,6 @@ Look at every changed page like this:
 
 1. A small phone (320 x 640), a normal one (390 x 844) and a wide window.
 2. The longest text you expect, and an empty list.
-3. Light and dark mode.
+3. Light and dark mode. Look at the text on the buttons too, because it stays white in both. See [dark mode](pages-and-components.md#the-usual-parts-of-a-first-app).
 4. Large letters in the phone's settings.
 5. With the keyboard open, if there is a text field. See [keyboard and forms](keyboard-and-forms.md).
