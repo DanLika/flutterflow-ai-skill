@@ -97,6 +97,7 @@ final checks = <DslAction>[
 ];
 ```
 
+- **There is no `And` or `Or`.** For "and", put one `If` inside the other. For anything longer, let a custom function return the answer and check that with `Equals`.
 - **Older scripts can behave differently.** Before SDK 0.0.41+1, the steps after an `If` without `orElse:` ran only when the answer was yes. A project pushed by an older version keeps the old shape until that list of actions is written again. In such a project, test the "no" answer too.
 - **A later `If` sees changes made by an earlier one.** If the first sets a value and the second checks it, both can run. When only one may run, use `orElse:`, or `Switch` with a list of `SwitchCase`. The first match wins.
 

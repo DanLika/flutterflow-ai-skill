@@ -155,7 +155,7 @@ final reminder = SwitchListTile(
 ```
 
 - **Progress goes from 0 to 1, not to 100.** A value above 1 is an error in the running app, so the function never returns more. **Do not use `Count(..., divisor: ...)` for this.** The dry run accepts it, but with SDK 0.0.41+1 the exported code had an error and the app could not be built. Write the numbers beside the bar too, such as "3 of 12".
-- **A rating is not saved in your data by itself** ([docs](https://docs.flutterflow.io/resources/ui/widgets/built-in-widgets/ratingbar)). To only show stars, use `allowInteraction: false`. Then `WidgetState` cannot read it.
+- **A rating is not saved in your data by itself** ([docs](https://docs.flutterflow.io/resources/ui/widgets/built-in-widgets/ratingbar)). To only show stars, use `allowInteraction: false`. Then `WidgetState` cannot read it. In a row of a list, the dry run refuses stars that people can tap. Show them there with `allowInteraction: false`, and let people change the rating on the [page of that item](from-a-list-to-one-item.md).
 - **The plain switch is called `Toggle`.** In the SDK, `Switch` is an action that chooses between several cases.
 - For a checkbox in a list, read [this warning](pages-and-components.md#layout-that-does-not-break) first.
 

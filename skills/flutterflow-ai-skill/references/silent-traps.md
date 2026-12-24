@@ -188,7 +188,7 @@ final badge = Container(
 
 ### A text field keeps the old text
 
-**Initial Value** is what the field contains when it is made. When the value behind it changes later, the field keeps its text (from experience, not tested again). Change it with an action: `SetFormField('NameField', State('name'))`.
+**Initial Value** is what the field contains when it is made. When the value behind it changes later, the field keeps its text (from experience, not tested again). Change it with an action: `SetFormField('NameField', State('name'))`. The `TextField` of a script has no start value. Fill it with the same action in the `onLoad:` of the page.
 
 **Check:** close the page and open it again. If the new text is there, this is the cause.
 

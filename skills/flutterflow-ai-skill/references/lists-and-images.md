@@ -56,7 +56,7 @@ app.ensurePage(
 );
 ```
 
-- **Delete by position** with `item.index`, as above. We deleted the middle one of three rows, and the right one disappeared. Deleting by value can hit the wrong row when two rows are equal.
+- **Delete by position** with `item.index`, as above. This is right only when the list shows everything in the saved order. With a search, a filter or another order, [use an ID](from-a-list-to-one-item.md). We deleted the middle one of three rows, and the right one disappeared. Deleting by value can hit the wrong row when two rows are equal.
 - **Page state is gone when the page closes.** To keep the list, use app state with `persisted: true` and `UpdateAppState.removeAtIndex(...)`, or a database.
 - **Ask first** when the user cannot get the row back. See [sheets and dialogs](sheets-and-dialogs.md#ask-before-you-delete).
 - **An empty name can be added here.** Put the field in a `Form` with `required: true`, as in [keyboard and forms](keyboard-and-forms.md). That page also has [a full example](keyboard-and-forms.md#a-field-that-may-stay-empty-with-a-list-on-the-same-page) with two fields, a list and a delete button that asks first.

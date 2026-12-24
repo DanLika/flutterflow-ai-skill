@@ -58,16 +58,18 @@ app.ensurePage(
 );
 ```
 
-- **A maximum width.** `Container` has no maximum width when you create it. Set it with a second script, after the first push:
+- **A maximum width.** `Container` has no maximum width when you create it. Set it in the same script, after `ensurePage`:
 
 ```dart
-final content = ff.Pages.widePage.widgets.all
-    .where((w) => w.name == 'WideContent')
-    .single;
-app.editPage(ff.Pages.widePage, (page) {
-  page.update(content, (patch) => patch.maxSize(width: 600));
+app.editPage('WidePage', (page) {
+  page.update(
+    page.findByName('WideContent'),
+    (patch) => patch.maxSize(width: 600),
+  );
 });
 ```
+
+  For a page that was there before this script, use the generated names: `ff.Pages.widePage` and the key of the widget.
 
 - **The outer `Container`** is as wide as the window, and `alignment: Alignment.topCenter` puts the content in the middle. In our first try, only the column was centred with `CrossAxis.center`. That did nothing: the page stood at the left side of a wide window.
 - **`Wrap` for cards.** The cards stand next to each other when there is room, and go to the next line when there is not.

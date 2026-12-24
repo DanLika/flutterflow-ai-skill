@@ -132,6 +132,8 @@ app.firebaseAuth(
 );
 ```
 
+The list listens for changes while it is on the screen, and Firebase counts every changed document that it receives as a read. To load it only once, add `singleTimeQuery: true` to `FirestoreQuery(...)`. Then a new row does not appear by itself.
+
 - Every document stores the user ID of its owner. The query asks only for documents of the signed-in user.
 - `loading:` and `empty:` must be components, not plain widgets.
 - The buttons read the text straight from the fields. Do not use `onChanged: SetState(...)` for this. It waits 2 seconds after the last key, so a quick tap would send an old or empty password.

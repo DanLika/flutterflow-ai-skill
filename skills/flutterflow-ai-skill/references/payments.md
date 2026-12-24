@@ -9,7 +9,7 @@
 | Something digital inside the app: premium, subscription, coins, a course | The payment system of the store. *RevenueCat* makes that easier | Apple and Google generally want it ([Apple 3.1.1](https://developer.apple.com/app-store/review/guidelines/#in-app-purchase), [Google](https://support.google.com/googleplay/android-developer/answer/9858738)) |
 | Real things, or a service outside the app: clothes, a haircut, a ride | *Stripe*, or a similar service | The stores do not allow their own system for this |
 
-There are exceptions, and they differ between countries. In the United States, for example, both stores now allow more ways ([Google](https://support.google.com/googleplay/android-developer/answer/15582165)). This changes often. Read the linked rules for your case on the day you build.
+There are exceptions, and they differ between countries. In the United States, for example, both stores now allow more ways ([Apple](https://developer.apple.com/app-store/review/guidelines/#in-app-purchase), [Google](https://support.google.com/googleplay/android-developer/answer/15582165)). This changes often. Read the linked rules for your case on the day you build.
 
 ## Rules for an agent
 

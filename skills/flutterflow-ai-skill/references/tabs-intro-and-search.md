@@ -170,6 +170,6 @@ app.ensurePage(
 );
 ```
 
-- The list changes about two seconds after the last letter. That is FlutterFlow's normal waiting time for `onChanged`. You can make it shorter in the editor, in the settings of the text field.
-- **Do not delete by position in a filtered list.** The first row on the screen can be the fourth name in the real list, so `removeAtIndex` with `item.index` would delete the wrong one. Delete by an ID. Delete by value only when two rows can never be equal.
+- The list changes about two seconds after the last letter. That is FlutterFlow's normal waiting time for `onChanged`. You can make it shorter in the editor, in the settings of the text field, or [with a script](silent-traps.md#typing-changes-something-after-two-seconds).
+- **Do not delete by position in a filtered list.** The first row on the screen can be the fourth name in the real list, so `removeAtIndex` with `item.index` would delete the wrong one. Delete by an ID, as in [from a list to one item](from-a-list-to-one-item.md). Delete by value only when two rows can never be equal.
 - A list in the state cannot get start values with `withDefault([...])`. The dry run stops with `Default values are not supported for type ListType`. Add them with actions when the page loads.

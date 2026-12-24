@@ -76,7 +76,7 @@ app.ensurePage(
 - **The words on the screen are separate from the saved choice.** You can change "Want to read" to "Next up" at any time, because only `wantToRead` is saved.
 - The `orElse` also catches a book with no status. Plan for that: after an update, old rows can have an empty field.
 - `updateItemAtIndex` replaces the whole row. Write every field in the `Struct`, also the ones that stay the same. A field you leave out becomes empty.
-- `app.enum_`, `app.struct` and `app.state` are for new things. If the project already has one with the same name but other content, the script stops. Add a choice to an existing enum with `app.ensureEnumValue(ff.Enums.bookStatus, 'reading')`. Change a data type or an app state field in the editor.
+- `app.enum_`, `app.struct` and `app.state` are for new things. If the project already has one with the same name but other content, the script stops. Add a choice to an existing enum with `app.ensureEnumValue(ff.Enums.bookStatus, 'reading')`. To add a field to an existing data type, see [below](#add-a-field-to-a-data-type). Change an app state field in the editor.
 
 ## What an update does to saved data
 
@@ -93,6 +93,33 @@ The new version finds the values under their old names. The table and the note u
 | Remove an app state field | The app no longer uses it, but the old value can stay on the phone |
 
 **After a renamed field or choice, the next save removes the old value from all rows,** also from rows that still look fine. One tap on **Add** is enough. **A row that could not be read is lost in the same way.** If the app then saves the list again, it saves it without that row. Restoring the old version does not bring it back.
+
+### Add a field to a data type
+
+A new field is the safe kind of change, and a script can make it. It needs two imports:
+
+```text
+import 'package:flutterflow_ai/src/helpers/data_schema_helpers.dart'
+    show addDataStructField;
+import 'package:flutterflow_ai/src/helpers/data_type_helpers.dart'
+    show intType;
+```
+
+```dart
+app.raw((project) => addDataStructField(
+  project,
+  structName: 'Plant',
+  fieldName: 'likes',
+  type: intType, // also stringType, doubleType, boolType
+  description: 'How many hearts this plant has.',
+));
+```
+
+- **Then look at every action that writes a whole row.** An old button does not know the new field. When it changes a row, it writes the row without the field, and the saved value is gone. Find these places in the exported code with `grep -rn "PlantStruct(" generated_code/lib`, and add the field to each of them.
+- The dry run does not list the new field. Tell the user about it yourself.
+- Push the field first, and use it on new pages in a second script. In the same script, a new page stops with `Field ... is not on struct ...`.
+- We tried this on 2026-12-25 in Chrome. A row saved without the field was still there. An old Save button, which did not know the new field, erased its value from the row that it saved.
+- Never remove or rename a field this way. See the table above.
 
 ### Examples in an empty list
 
@@ -155,7 +182,7 @@ A fresh install tests only new users. Do this as well, on a phone or simulator t
 
 - **iPhone:** in TestFlight, open the app's page and tap **Previous Builds**. The build you choose replaces the installed one ([docs](https://testflight.apple.com/)). Apple also describes [testing an update](https://developer.apple.com/library/archive/technotes/tn2285/_index.html).
 - **Android with a cable:** `adb install -r new.apk` installs over the old app and keeps its data ([docs](https://developer.android.com/tools/adb)). Both files need the same signing key, and the new one must not have a lower version code ([docs](https://developer.android.com/studio/publish/versioning)).
-- **Do not use `flutter install` for this.** It first removes the old app, and the saved data with it.
+- **Do not use `flutter install` or `flutter run` for this.** `flutter install` first removes the old app, and the saved data with it. `flutter run` does the same on Android when the new build cannot be installed over the old one.
 - **Android can bring old data back.** Android may save the app's data in the user's Google account and restore it after a new install ([docs](https://developer.android.com/identity/data/autobackup)). If a "fresh" install shows old values, clear the app's storage in the phone settings.
 
 If the test loses one row, fix it before you publish. The next steps are in [publishing](publishing-to-stores.md).

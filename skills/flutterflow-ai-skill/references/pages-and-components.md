@@ -43,7 +43,18 @@ Button(
 - **A list inside a Column needs a limit on its height.** Wrap it: `Expanded(ListView(...))`.
 - **Text beside an icon or checkbox in a Row** needs `Expanded(Text(...))`. Without it, long text can run off the screen.
 - **Do not use a Checkbox to change its own item in a list of your own data type.** In the exported app, with a list in app state, it showed a tick after the second tap, although the saved value was *not finished* (tested 2026-12-23). The exported code remembers the tick by the content of the item, so expect the same in page state. Use two icon buttons with `visible:`, as in the [example app](../examples/reading_list.dart).
-- **Give a page its own Back button.** In light mode the automatic arrow of `AppBar` was white on an almost white bar in our exported app. Add a Back button to the page, or set the colour of the arrow in FlutterFlow.
+- **Give a page its own Back button.** In light mode the automatic arrow of `AppBar` was white on an almost white bar in our exported app. Add a Back button to the page, or give the arrow the colour of the text. For that, give the `AppBar` a name, here `AppBar(title: 'Book', name: 'TopBar')`, and add this after the page (pushed 2026-12-25, and the exported code has the new colour):
+
+  ```dart
+  app.editPage('BookPage', (page) {
+    page.mutateNode(page.findByName('TopBar'), (node) {
+      node.props.appBar.backButtonColorValue = FFColorValue(
+        inputValue: FFColor(themeColor: FFColor_ThemeColor.PRIMARY_TEXT),
+      );
+    });
+  });
+  ```
+
 - **Use `spacing:`** on a Column, Row or ListView for the gaps. You do not need empty boxes between items.
 - **Do not set a fixed width for a full-width button.** Use `width: double.infinity`. Not directly inside a Row: there, wrap the button in `Expanded`. The dry run accepts the wrong version, but the page breaks when it runs: in our test, both buttons in the row disappeared (2026-12-24). So before you insert a button next to another one, look with `inspect` whether they are in a Row or a Column.
 - **Give a button a height.** Without one, the buttons of our example app were only 28 pixels high in a web browser, which is hard to hit with a finger (measured 2026-12-24). `height: 48` is a good size. Give it a width too, such as `width: double.infinity`. Without one, the button was only as wide as its text, and the text touched the edges.
@@ -226,6 +237,8 @@ app.editPage(ff.Pages.booksPage, (page) {
 - App state and data types need the generated names too: `UpdateAppState.addToList(ff.AppState.books, Struct(ff.Structs.book, {...}))`. With a plain name, an action that changes app state usually stops with `Use ff.AppState.books instead of a raw app-state name`. In a widget that you insert, and when you only read a value, a plain name can pass. So do not rely on this check: use the generated name everywhere.
 - Do not use `page.findByName('...')` or a page name as plain text for things that already exist. The script usually stops with a message that starts with `Use ff.Pages.` or `Use Navigate(ff.Pages.`. A page name inside a widget that you insert can pass, but use the generated name there too.
 - **After an insert, a removal or a move, find the widget again by its key.** `addButton` above remembers a place on the page, not the button itself. If the same script first puts something in front of it, the next change goes to the wrong widget, and the dry run still passes (tested 2026-12-23). `page.findByKey(addButton.key)` always finds the right one. For the same reason, run `refresh-context` before you write the script.
+- **`page.ensureReplaced(old, newWidget)` puts another widget in the same place, but it forgets `Expanded`.** A list that filled the rest of the page then has no height limit any more, and the dry run still passes. Give the new widget a `name:` and add `page.mutateNode(page.findByName('NewList'), (node) => setExpanded(node, flex: 1));` with the import from the next section.
+- **A page that exists has no `state:` in the script.** Add a value with `app.editPageState(ff.Pages.booksPage, (state) => state.ensureField('filter', string.withDefault('All')));`.
 - **Do not run an insert script twice.** The result depends on what is next to that place. If the copy from the first run is still there, the second run replaces it, and later changes to that widget are lost. If something else is there now, you get a second copy. We saw both in our tests.
 
 ### Move existing widgets

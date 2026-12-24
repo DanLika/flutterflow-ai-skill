@@ -219,7 +219,8 @@ app.ensurePage(
 ## Rules for fields
 
 - **Give every field a `label`.** A `hint` disappears when the user types.
-- **Choose the keyboard:** `Keyboard.text`, `Keyboard.number` or `Keyboard.email`. It only changes the keys. The user can still paste letters into a number field, so check the value.
+- **Choose the keyboard:** `Keyboard.text`, `Keyboard.number` or `Keyboard.email`. It only changes the keys. The user can still paste letters into a number field, so check the value. A function that checks for a whole number from 1 to 60 is in [small helpers](from-a-list-to-one-item.md#small-helpers).
+- **Save what you checked.** If the check ignores spaces around a text, the text field still has them. Remove them before you save, with `trimmed` from the same page.
 - **Say what is wrong and how to fix it.** "Enter your email" is better than "Invalid".
 - **Passwords:** `obscureText: true`.
 - **Read the typed text when the button is tapped,** with `WidgetState('EmailField', WidgetStateProperty.text)`. Do not save it with `onChanged`, because that waits 2 seconds after the last key. See [the first app](pages-and-components.md#the-usual-parts-of-a-first-app).

@@ -38,7 +38,7 @@ flutter build apk --release
 flutter install --release
 ```
 
-**`flutter install` first removes an app with the same ID from the phone, together with everything that is saved in it.** Do not use it on a phone that has your real app from the store. An agent asks before it runs this.
+**`flutter install` first removes an app with the same ID from the phone, together with everything that is saved in it.** On Android, `flutter run` does the same when the new build cannot be installed over the old one, for example because the app from the store has another signature. It does not ask first. Do not use either on a phone that has your real app from the store. An agent asks before it runs one of them on a phone.
 
 ## Put an Android phone on the cable
 

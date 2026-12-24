@@ -53,7 +53,7 @@ flutterflow ai inspect <project-id> --page HomePage  # read it back
 
 Use one new script per change. Copy the starter `dsl/edit.dart`, keep its `main` part and replace the change inside it.
 
-For a new app the script is `dsl/create.dart`, and there is no project ID yet. Do this only in a workspace that was made for a new app. In a workspace linked to a project, the same command can change **that project** and ignore the new name. The dry run must say `Resolved target mode: create`. If it says `existing`, or stops with `Workspace is already bound to project`, make a new workspace. Do not add `--allow-new-project`.
+For a new app the script is `dsl/create.dart`, or a file with your own name in `dsl/`, and there is no project ID yet. Do this only in a workspace that was made for a new app. In a workspace linked to a project, the same command can change **that project** and ignore the new name. The dry run must say `Resolved target mode: create`. If it says `existing`, or stops with `Workspace is already bound to project`, make a new workspace. Do not add `--allow-new-project`.
 
 ```bash
 flutterflow ai run dsl/create.dart --project-name "My App" --dry-run
@@ -80,6 +80,7 @@ The second command creates the project and prints its ID. From then on, use the 
 | Text fields, checks, and a button above the keyboard | [keyboard-and-forms.md](references/keyboard-and-forms.md) |
 | Bottom sheets, dialogs, "are you sure?" | [sheets-and-dialogs.md](references/sheets-and-dialogs.md) |
 | Lists with add and delete, empty lists, images | [lists-and-images.md](references/lists-and-images.md) |
+| Tap a row to open one item, then change or delete it | [from-a-list-to-one-item.md](references/from-a-list-to-one-item.md) |
 | Tabs, an introduction that is shown once, search in a list | [tabs-intro-and-search.md](references/tabs-intro-and-search.md) |
 | Movement when a page opens or after a tap | [animations.md](references/animations.md) |
 | Several actions in a row, opening pages and going back, double taps | [actions-and-navigation.md](references/actions-and-navigation.md) |
