@@ -49,7 +49,7 @@ final dayButton = Button(
 final dayText = Text(DateFormat(State('visitDay'), 'd MMM y'), name: 'VisitDayText');
 ```
 
-**Give it a `color`.** That is the colour of the chosen day. Without it, our test app showed a white number on a light background. We have not looked at the calendar with a colour yet. Read the calendar inside an action, as this button does. A `Text` cannot read it directly. The dry run stops with `Cannot access state variable from this context`.
+**Give it a `color`.** That is the colour of the chosen day. Without it, our test app showed a white number on a light background. With a colour, the day was easy to read. Read the calendar inside an action, as this button does. A `Text` cannot read it directly. The dry run stops with `Cannot access state variable from this context`.
 
 **Add a picker that opens after a tap in the editor,** with the action **Date/Time Picker** on a button, and choose its colours there ([docs](https://docs.flutterflow.io/resources/forms/date-time-picker)). A script can make this action too (`DatePicker`), but it cannot set the colours. In our export they were all transparent, so nobody could read the picker.
 

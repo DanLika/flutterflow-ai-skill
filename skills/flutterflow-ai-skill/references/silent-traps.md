@@ -4,7 +4,7 @@ The dry run was fine, the push worked, and the app still does not do what you ex
 
 For errors in the terminal, see [troubleshooting and limits](troubleshooting-and-limits.md). For problems while you change a project, see [lessons from real use](lessons-from-real-use.md).
 
-How this page was checked: on 2026-12-24 we saw the grey page and the empty row in a test app in Chrome, and read the search delay in its exported code. The rest comes from the FlutterFlow and Flutter documentation and from the source of the SDK. Where a fact has no public source, it says "from experience". The code examples passed a dry run.
+How this page was checked: on 2026-12-24 we saw the grey page and the empty row in a test app in Chrome, and read the search delay in its exported code. We also pressed an invisible button, and lost a message behind a bottom sheet. The rest comes from the FlutterFlow and Flutter documentation and from the source of the SDK. Where a fact has no public source, it says "from experience". The code examples passed a dry run.
 
 ## First: is the change in the app at all?
 
@@ -144,7 +144,7 @@ Put the query on the list that needs it, and hide that list with `visible:`. Tha
 
 ### A snackbar from inside a sheet
 
-A snackbar belongs to the page. A bottom sheet lies on top of the page, so the message can appear behind it and be gone before the sheet closes (from experience, not tested again).
+A snackbar belongs to the page. A bottom sheet lies on top of the page, so the message appears behind it and can be gone before the sheet closes. In our test it could not be seen at all.
 
 Close the sheet first. Then let the page show the message. Build it like [the sheet that gives an answer back](sheets-and-dialogs.md#your-own-sheet-that-gives-an-answer-back):
 

@@ -80,7 +80,7 @@ app.ensurePage(
 
 ## What an update does to saved data
 
-The new version finds the values under their old names. The table and the note under it come from reading the code that FlutterFlow made for our test app. We did not update a real app with saved data. Check your own case with the [test below](#test-an-update).
+The new version finds the values under their old names. The table and the note under it come from reading the code that FlutterFlow made for our test app. We also opened the app in Chrome and on an iPhone simulator with data as an older version would have left it. The copy step worked. A renamed choice, a renamed field and a damaged row behaved as described here. We did not update an app on a real phone. Check your own case with the [test below](#test-an-update).
 
 | You change | People who already have the app |
 |---|---|

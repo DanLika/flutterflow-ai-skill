@@ -67,7 +67,7 @@ app.firebaseAuth(
 ```
 
 - **`app.firebaseAuth(...)` replaces the settings that are there.** Write every sign-in method that must stay, also the old ones. In an earlier test, a list without email switched email sign-in off, and the dry run did not warn us.
-- If the project makes a document for each user, also write `autoCreateUserDocument: true` and `userCollectionName`, or that setting may be lost.
+- If the project makes a document for each user, also write `autoCreateUserDocument: true` and `userCollectionName` in the same call.
 - Without the new methods in `providers`, the dry run stops with `LoginWithGoogle() requires auth provider GOOGLE`.
 - The Apple button is visible only on an iPhone or iPad. FlutterFlow supports it only there, and it does not work in Run Mode. Everybody else needs another method.
 - Put the buttons on your real sign-in page, as in [change an existing page](pages-and-components.md#change-an-existing-page). Google and Apple have rules for how their buttons look ([Google](https://developers.google.com/identity/branding-guidelines), [Apple](https://developer.apple.com/design/human-interface-guidelines/sign-in-with-apple)).

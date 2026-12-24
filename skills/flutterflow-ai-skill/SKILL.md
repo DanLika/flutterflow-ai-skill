@@ -75,22 +75,26 @@ The second command creates the project and prints its ID. From then on, use the 
 | Something does not fit: rows, scrolling, long text, small screens | [layout-that-fits.md](references/layout-that-fits.md) |
 | A page from a picture, a screenshot or a Figma design | [from-a-picture-to-a-page.md](references/from-a-picture-to-a-page.md) |
 | Tablet, browser, screen readers, contrast | [wide-screens-and-accessibility.md](references/wide-screens-and-accessibility.md) |
+| The same part on several pages | [reusing-components.md](references/reusing-components.md) |
 | Calendar, rating, menus, carousel, badge, progress bar and other finished widgets | [ready-made-widgets.md](references/ready-made-widgets.md) |
 | Text fields, checks, and a button above the keyboard | [keyboard-and-forms.md](references/keyboard-and-forms.md) |
 | Bottom sheets, dialogs, "are you sure?" | [sheets-and-dialogs.md](references/sheets-and-dialogs.md) |
 | Lists with add and delete, empty lists, images | [lists-and-images.md](references/lists-and-images.md) |
 | Tabs, an introduction that is shown once, search in a list | [tabs-intro-and-search.md](references/tabs-intro-and-search.md) |
 | Movement when a page opens or after a tap | [animations.md](references/animations.md) |
+| Several actions in a row, opening pages and going back, double taps | [actions-and-navigation.md](references/actions-and-navigation.md) |
 | Page state, app state, actions, Firebase, API keys | [state-actions-and-data.md](references/state-actions-and-data.md) |
 | Data that stays on the phone, and what an update does to it | [saved-data-and-updates.md](references/saved-data-and-updates.md) |
 | Data from an API: loading, empty, error, try again | [data-from-an-api.md](references/data-from-an-api.md) |
 | Sign-in, and data that only its owner may see | [sign-in-and-private-data.md](references/sign-in-and-private-data.md) |
 | Sign-in with Google or Apple | [google-and-apple-sign-in.md](references/google-and-apple-sign-in.md) |
-| Choosing or saving a photo, notifications on the phone | [photos-and-notifications.md](references/photos-and-notifications.md) |
+| Choosing or saving a photo, notifications on the phone | [photos-and-notifications.md](references/photos-and-notifications.md). Photos that others can see: also [photo-privacy.md](references/photo-privacy.md) |
+| The place and other details hidden in a photo | [photo-privacy.md](references/photo-privacy.md) |
 | Subscriptions and payments: RevenueCat, Stripe, test mode only | [payments.md](references/payments.md) |
 | A Supabase table with rules, and a page that uses it | [supabase.md](references/supabase.md) |
 | Code on a server: private keys, webhooks, scheduled work | [cloud-functions.md](references/cloud-functions.md) |
 | See the app run: browser, simulator, Android phone, build errors | [run-on-your-computer.md](references/run-on-your-computer.md) |
+| Forgotten keys, test data and other checks before other people get the app | [before-you-release.md](references/before-you-release.md) |
 | App Store and Google Play | [publishing-to-stores.md](references/publishing-to-stores.md) |
 | Custom functions, actions and widgets | [custom-code.md](references/custom-code.md) |
 | A change in a project that already has pages, shared components or custom code | [lessons-from-real-use.md](references/lessons-from-real-use.md) |
