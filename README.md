@@ -216,6 +216,12 @@ FlutterFlow also has official plugins for [Claude Code](https://docs.flutterflow
 - Test the Supabase script with a real Supabase project
 - More on tablet layouts and branches
 
+## Contribute
+
+You can help to make this skill better, also as a beginner. Correct a mistake, explain something more clearly, or tell us what worked in your app. Open an issue, or change a file and send a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) shows how, step by step.
+
+Please keep keys, client data and project IDs out of it. Everything you send is public.
+
 ## Something wrong?
 
 Open an issue with your CLI version, the command you ran and the error. Remove your API key, project ID and any private data first.
