@@ -63,6 +63,7 @@ void buildReadingList(App app) {
               'Add a book',
               name: 'AddBookButton',
               width: double.infinity,
+              height: 48,
               onTap: Navigate('AddBookPage'),
             ),
           ],
@@ -90,6 +91,7 @@ void buildReadingList(App app) {
               'Save',
               name: 'SaveBookButton',
               width: double.infinity,
+              height: 48,
               onTap: [
                 ValidateForm('BookForm'),
                 UpdateAppState.addToList(
@@ -108,6 +110,7 @@ void buildReadingList(App app) {
               'Back',
               name: 'BackButton',
               width: double.infinity,
+              height: 48,
               onTap: NavigateBack(navigateToRootPageOnFailure: true),
             ),
           ],

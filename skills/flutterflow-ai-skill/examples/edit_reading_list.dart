@@ -32,6 +32,7 @@ void addAboutPage(App app) {
             Button(
               'Back',
               name: 'BackButton',
+              height: 48,
               onTap: NavigateBack(navigateToRootPageOnFailure: true),
             ),
           ],
@@ -46,7 +47,7 @@ void addAboutPage(App app) {
   app.editPage(ff.Pages.booksPage, (page) {
     page.ensureInsertedAfter(
       addButton,
-      Button('About', name: 'AboutButton', onTap: Navigate('AboutPage')),
+      Button('About', name: 'AboutButton', height: 48, onTap: Navigate('AboutPage')),
     );
   });
 }

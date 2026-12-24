@@ -25,7 +25,7 @@ app.page(
 );
 ```
 
-A new FlutterFlow project already has a page called `HomePage`. Creating another one fails with `A page or component named "HomePage" already exists`. Pick another name for your first page and mark it `isInitial: true`. When your script marks another page with `isInitial: true`, the dry run can list `HomePage` as removed. That is normal for a new app: it is the empty starter page.
+A new FlutterFlow project already has a page called `HomePage`. Creating another one fails with `A page or component named "HomePage" already exists`. Pick another name for your first page and mark it `isInitial: true`. When your script marks another page with `isInitial: true`, the dry run can list `HomePage` as removed. That is normal for a new app: it is the empty starter page. In a project that you made in the FlutterFlow editor, `HomePage` stays, and only the start page changes (tested 2026-12-24).
 
 `app.page` creates a page and stops with an error when the name already exists. In an existing project, `app.ensurePage` is safer for adding a page: it does nothing when the page is already there, so it will not update that page either. Use `app.editPage` to change one.
 
@@ -46,12 +46,13 @@ Button(
 - **Give a page its own Back button.** In light mode the automatic arrow of `AppBar` was white on an almost white bar in our exported app. Add a Back button to the page, or set the colour of the arrow in FlutterFlow.
 - **Use `spacing:`** on a Column, Row or ListView for the gaps. You do not need empty boxes between items.
 - **Do not set a fixed width for a full-width button.** Use `width: double.infinity`. Not directly inside a Row: there, wrap the button in `Expanded`. The dry run accepts the wrong version, but the page breaks when it runs.
+- **Give a button a height.** Without one, the buttons of our example app were only 28 pixels high in a web browser, which is hard to hit with a finger (measured 2026-12-24). `height: 48` is a good size.
 
 A dry run does not measure the screen. Look at the page in FlutterFlow at a small and a large phone size, with long text.
 
 ## The usual parts of a first app
 
-This example has light and dark colours, a list with an empty text, a form with a required field, a Save button below the scrolling part and a bottom navigation. The script passes the check on our computer with SDK 0.0.41+1. We have not built or run this app.
+This example has light and dark colours, a list with an empty text, a form with a required field, a Save button below the scrolling part and a bottom navigation. The script passes the check on our computer with SDK 0.0.41+1. We also pushed it to a new test project, with other page names, and used it in Chrome in light and dark mode (2026-12-24). We have not run it on a phone.
 
 ```dart
 app.themeColor('primary', 0xFF2E7D5B, dark: 0xFF7BD3AC);
@@ -73,20 +74,26 @@ final shelf = app.page(
   route: '/shelf',
   isInitial: true,
   body: Scaffold(
-    body: Column(children: [
-      Text(
-        'No books yet',
-        name: 'EmptyText',
-        visible: Equals(Count(AppState('books')), 0),
+    body: Container(
+      padding: 16,
+      child: Column(
+        spacing: 12,
+        children: [
+          Text(
+            'No books yet',
+            name: 'EmptyText',
+            visible: Equals(Count(AppState('books')), 0),
+          ),
+          Expanded(
+            ListView(
+              source: AppState('books'),
+              itemBuilder: (book) => Text(book['title']),
+            ),
+          ),
+          Text(CustomFunction(countFinished, args: {'books': AppState('books')})),
+        ],
       ),
-      Expanded(
-        ListView(
-          source: AppState('books'),
-          itemBuilder: (book) => Text(book['title']),
-        ),
-      ),
-      Text(CustomFunction(countFinished, args: {'books': AppState('books')})),
-    ]),
+    ),
   ),
 );
 
@@ -94,37 +101,45 @@ final add = app.page(
   'AddBookPage',
   route: '/add',
   body: Scaffold(
-    body: Column(children: [
-      Expanded(
-        Column(scrollable: true, children: [
-          Form(
-            name: 'BookForm',
-            child: TextField(
-              name: 'TitleField',
-              label: 'Title',
-              required: true,
-            ),
+    body: Container(
+      padding: 16,
+      child: Column(
+        spacing: 12,
+        children: [
+          Expanded(
+            Column(scrollable: true, children: [
+              Form(
+                name: 'BookForm',
+                child: TextField(
+                  name: 'TitleField',
+                  label: 'Title',
+                  required: true,
+                ),
+              ),
+            ]),
           ),
-        ]),
-      ),
-      Button(
-        'Save',
-        name: 'SaveButton',
-        textColor: Colors.primaryBackground,
-        onTap: [
-          ValidateForm('BookForm'),
-          UpdateAppState.addToList(
-            'books',
-            Struct(book, {
-              'title': WidgetState('TitleField', WidgetStateProperty.text),
-              'finished': false,
-            }),
+          Button(
+            'Save',
+            name: 'SaveButton',
+            width: double.infinity,
+            height: 48,
+            textColor: Colors.primaryBackground,
+            onTap: [
+              ValidateForm('BookForm'),
+              UpdateAppState.addToList(
+                'books',
+                Struct(book, {
+                  'title': WidgetState('TitleField', WidgetStateProperty.text),
+                  'finished': false,
+                }),
+              ),
+              ClearTextField('TitleField'),
+              Snackbar('Saved'),
+            ],
           ),
-          ClearTextField('TitleField'),
-          Snackbar('Saved'),
         ],
       ),
-    ]),
+    ),
   ),
 );
 
@@ -137,7 +152,8 @@ app.bottomNav(items: [
 - **Empty list:** `empty:` and `loading:` on a ListView work only with `query:` (a database list). For a list from app state, show a text with `visible:` as above.
 - **Form:** `ValidateForm` comes first, so the other actions run only when the form is valid. `ClearTextField` empties the field after saving. Without it, a second tap on Save adds the same book again. `required: true` accepts a name made of spaces only, because the generated check looks only for an empty text.
 - **Typed text:** read it from the field with `WidgetState('TitleField', WidgetStateProperty.text)`, as above. Do not save it with `onChanged: SetState(...)` for a button. In the exported code `onChanged` waits 2 seconds after the last key, so a quick tap on the button uses old or empty text (seen 2026-12-23).
-- **Saved message:** look at it in light mode after the first push. In our test app, the message from the first push was white on a transparent background. If yours is too, set its background colour in FlutterFlow.
+- **Bottom navigation:** put your start page first in `app.bottomNav`. In our exported app, the app opened the first item of the bar, although another page in the bar had `isInitial: true`. A second script with `app.bottomNav` added its items to the bar and did not remove the old ones (both seen 2026-12-24).
+- **Saved message:** look at it in light mode after the first push. In our test app, the message from the first push was white on a transparent background. In a later test project it was easy to read (2026-12-24). If yours is hard to read, set its background colour in FlutterFlow.
 - **Dark mode:** give buttons a theme colour for their text, as the Save button above does with `textColor:`. The default is one fixed colour.
 
 ## A component
