@@ -39,6 +39,18 @@ flowchart LR
   D -- no --> B
 ```
 
+## What you can ask for
+
+Write it the way you would tell a person. For example:
+
+- "I want a page where I can write down guests for my party: name and email, email doesn't have to be filled in. I see the list, I can delete a guest but it should ask me first if I am sure."
+- "The keyboard covers the Send button. Fix it."
+- "Let the title on my first page fade in."
+- "Let people sign in with email, and show each person only their own books."
+- "Is my app ready for the App Store? Give me a list of what is missing."
+
+We gave the first request to a fresh agent that could read only this skill. Its first script passed the test run. The page in the [forms guide](skills/flutterflow-ai-skill/references/keyboard-and-forms.md#a-field-that-may-stay-empty-with-a-list-on-the-same-page) comes from that test, and it worked on an iPhone simulator.
+
 ## Why use it
 
 - **You decide.** The skill tells the agent to show the change and wait for your yes before every push.
@@ -50,7 +62,22 @@ flowchart LR
 
 It covers pages, layout, forms, sheets, lists, images, animations, state, actions, sign-in, Firestore, Supabase, Cloud Functions, custom code and the way to the app stores.
 
-**This is an early version.** We tested it on two small live projects, with an API key. Signing in through the browser, large projects, working with Codex, Windows and a real phone are not tested yet. We used part of the test app on an iPhone simulator. On Linux we tested only the installation. Start with a new or unimportant project. [See every test](TESTING.md).
+## How well it is tested
+
+**This is an early version.** Start with a new or unimportant project.
+
+| Part | Status |
+|---|---|
+| Creating an app, changing it, reading it back and undoing a change | Tested on small live projects |
+| Pages, layout, forms, sheets, lists and animations | Tested in Chrome, and partly on an iPhone simulator |
+| Email sign-in and a private Firestore list | Tested in Chrome |
+| Supabase and Cloud Functions | Tested only on our own computer |
+| Publishing to the app stores | Written from the official pages, not tested |
+| A real phone, Android, Windows, large projects, signing in to the CLI through the browser, a task with Codex | Not tested yet |
+
+On Linux we tested only the installation. [TESTING.md](TESTING.md) has every test with its date.
+
+**New in 0.2.1:** a full example with a form, a list and a "delete?" question, and help with button text that is hard to read in dark mode. **New in 0.2.0:** guides for layout, forms, sheets, lists, animations, Supabase, Cloud Functions and the app stores.
 
 ## What you need
 
@@ -160,7 +187,7 @@ FlutterFlow also has official plugins for [Claude Code](https://docs.flutterflow
 
 ## Next
 
-- Test on a real phone
+- Test on a real phone and on Android
 - Test a task with Codex
 - Cover `fft` workspaces
 - Test the Supabase script with a real Supabase project
