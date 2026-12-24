@@ -1,6 +1,6 @@
 ---
 name: flutterflow-ai-skill
-description: Build and change FlutterFlow projects safely from the terminal with the FlutterFlow CLI (`flutterflow ai`). Use for any FlutterFlow question or task, also when no code is changed: pages, components, state, actions, custom code, Firestore or Supabase data and its security rules, undo, plans, errors, a FlutterFlow project ID, a `dsl/` script or `generated_code/`. Not for plain Flutter apps that have no FlutterFlow project.
+description: Build and change FlutterFlow projects safely from the terminal with the FlutterFlow CLI (`flutterflow ai`). Use for any FlutterFlow question or task, also when no code is changed: pages, components, state, layout, animations, actions, custom code, Firestore or Supabase data and its security rules, undo, plans, errors, a FlutterFlow project ID, a `dsl/` script or `generated_code/`. Not for plain Flutter apps that have no FlutterFlow project.
 ---
 
 # FlutterFlow from the terminal
@@ -11,7 +11,7 @@ This skill is for projects in **FlutterFlow Studio**, the visual builder. Flutte
 
 This skill is unofficial. When it disagrees with the project's own `AGENTS.md` or the [official docs](https://docs.flutterflow.io/flutterflow-cli/build), follow those for commands and code, and tell the user. The rules below still apply. The workspace's `AGENTS.md` tells agents that a push is required. It is not the user's yes: always ask before a push.
 
-Checked 2026-12-23 with `flutterflow_cli` 0.0.56 and FlutterFlow AI SDK 0.0.41+1, on one new test project with the Basic plan: creating the app, small edits, reading them back, and undoing a text with a second push. Email sign-in and a private Firestore list were tested on that project in a web browser. The example app was tested in a web browser on a second new project (2026-12-24). Taking back a push in the editor was tested there too. Not tested: other sign-in methods and a real phone. Large or old projects can behave differently. Tell the user that before the first push. The CLI changes often. If a command fails with "unknown option", run `flutterflow ai --help` and trust its output.
+Checked 2026-12-23 with `flutterflow_cli` 0.0.56 and FlutterFlow AI SDK 0.0.41+1, on one new test project with the Basic plan: creating the app, small edits, reading them back, and undoing a text with a second push. Email sign-in and a private Firestore list were tested on that project in a web browser. The example app and the layout, form, sheet, list and animation pages were tested in a web browser on a second new project (2026-12-24). The Supabase script passed only a dry run, and no Cloud Function was deployed and no app was published to a store. Taking back a push in the editor was tested there too. Not tested: other sign-in methods and a real phone. Large or old projects can behave differently. Tell the user that before the first push. The CLI changes often. If a command fails with "unknown option", run `flutterflow ai --help` and trust its output.
 
 ## Before the first command
 
@@ -37,7 +37,7 @@ Find out four things. Ask only for what you cannot read yourself.
 8. **Never ask for an API key in the chat.** Do not print one, commit one or put one in a script. The user signs in with `flutterflow login`, or types a key into the CLI's own prompt.
 9. **Try FlutterFlow's own widgets and actions first.** Use custom code for the part they cannot do.
 10. **Stop when access is refused.** An HTTP 402 is about the plan, not your script. Explain it and let the user decide. Never buy or upgrade anything.
-11. **Ask before anything that can cost money.** This includes a paid plan, Firebase's Blaze plan, deploying Cloud Functions, store fees, FlutterFlow AI credits, and calls to paid or AI services. Say what it is, who charges for it and where the price is. Wait for a yes to that exact step. A yes to a push is not a yes to a cost. Never enter payment details.
+11. **Ask before anything that can cost money.** This includes a paid plan, Firebase's Blaze plan, deploying Cloud Functions, store accounts, FlutterFlow AI credits, and calls to paid or AI services. Say what it is, who charges for it and where the price is. Wait for a yes to that exact step. A yes to a push is not a yes to a cost. Never enter payment details.
 
 ## The loop
 
@@ -71,8 +71,16 @@ The second command creates the project and prints its ID. From then on, use the 
 | Install, sign in, make a workspace, first app | [getting-started.md](references/getting-started.md) |
 | Dry run, push, check, undo, work beside other people | [safe-changes.md](references/safe-changes.md) |
 | Pages, layout, components, navigation | [pages-and-components.md](references/pages-and-components.md) |
-| Page state, app state, actions, Firebase, Supabase, API keys | [state-actions-and-data.md](references/state-actions-and-data.md) |
+| Something does not fit: rows, scrolling, long text, small screens | [layout-that-fits.md](references/layout-that-fits.md) |
+| Text fields, checks, and a button above the keyboard | [keyboard-and-forms.md](references/keyboard-and-forms.md) |
+| Bottom sheets, dialogs, "are you sure?" | [sheets-and-dialogs.md](references/sheets-and-dialogs.md) |
+| Lists with add and delete, empty lists, images | [lists-and-images.md](references/lists-and-images.md) |
+| Movement when a page opens or after a tap | [animations.md](references/animations.md) |
+| Page state, app state, actions, Firebase, API keys | [state-actions-and-data.md](references/state-actions-and-data.md) |
 | Sign-in, and data that only its owner may see | [sign-in-and-private-data.md](references/sign-in-and-private-data.md) |
+| A Supabase table with rules, and a page that uses it | [supabase.md](references/supabase.md) |
+| Code on a server: private keys, webhooks, scheduled work | [cloud-functions.md](references/cloud-functions.md) |
+| App Store and Google Play | [publishing-to-stores.md](references/publishing-to-stores.md) |
 | Custom functions, actions and widgets | [custom-code.md](references/custom-code.md) |
 | A change in a project that already has pages, shared components or custom code | [lessons-from-real-use.md](references/lessons-from-real-use.md) |
 | An error message, or "can the CLI do this?" | [troubleshooting-and-limits.md](references/troubleshooting-and-limits.md) |

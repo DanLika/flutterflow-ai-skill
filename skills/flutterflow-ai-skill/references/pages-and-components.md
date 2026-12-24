@@ -50,6 +50,8 @@ Button(
 
 A dry run does not measure the screen. Look at the page in FlutterFlow at a small and a large phone size, with long text.
 
+More: [layout that fits](layout-that-fits.md), [keyboard and forms](keyboard-and-forms.md), [sheets and dialogs](sheets-and-dialogs.md), [lists and images](lists-and-images.md) and [animations](animations.md).
+
 ## The usual parts of a first app
 
 This example has light and dark colours, a list with an empty text, a form with a required field, a Save button below the scrolling part and a bottom navigation. The script passes the check on our computer with SDK 0.0.41+1. We also pushed it to a new test project, with other page names, and used it in Chrome in light and dark mode (2026-12-24). We have not run it on a phone.
