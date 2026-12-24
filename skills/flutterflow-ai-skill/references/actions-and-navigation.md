@@ -123,24 +123,6 @@ So do not count on `onLoad` to show fresh data after Back. Keep a value that cha
 - **`replaceRoute` needs an earlier page.** It first closes this page, then opens the new one. If this is the only open page, for example after opening a link, it cannot be closed and stays underneath. Use `allowBack: false` when nobody may return.
 - **The Back button of Android** has its own setting. The docs say that Allow Back Navigation does not change it, and that you turn on **Disable Android Back Button** on the page that opens ([docs](https://docs.flutterflow.io/actions/actions/navigation/navigate)). Try it on a phone.
 
-### Two pages that link to each other
-
-A book page has a link to its author, and the author page has links to the books. With a plain `Navigate`, each link opens one more page on top of the others. After a few links, Back goes through all of them, one by one.
-
-Decide what Back should do here. If it should leave the book and the author together, let these links replace the page. Use the name of your own page:
-
-```dart
-final toAuthor = Button(
-  'About the author',
-  name: 'ToAuthorButton', width: double.infinity, height: 48,
-  onTap: Navigate('AuthorPage', replaceRoute: true),
-);
-```
-
-A button that only means "back" needs no page name. Use `NavigateBack(navigateToRootPageOnFailure: true)`.
-
-**Check:** follow the links for a while, then press Back and count the pages you see.
-
 ## Page parameters
 
 - **A plain type is required:** `params: {'title': string}`. If a page opens it without the value, FlutterFlow shows an error ([docs](https://docs.flutterflow.io/concepts/navigation/passing-data)).

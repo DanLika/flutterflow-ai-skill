@@ -68,7 +68,9 @@ onTap: [
 ],
 ```
 
-In a real action, decide what happens when the network fails or the user closes the page before it finishes.
+If the code needs a package, put the `import` lines at the top of `code:`.
+
+In a real action, decide what happens when the network fails or the user closes the page before it finishes. A simple way: return `ok` or a message, and go on only when the answer is `ok`. See [deleting an account](deleting-an-account.md#the-action) for an example.
 
 ## Custom widget
 

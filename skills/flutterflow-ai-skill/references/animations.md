@@ -2,7 +2,7 @@
 
 Use movement to show what changed, not as decoration. Short is better: 150 to 400 milliseconds.
 
-How this page was checked: the snippets were pushed to a test project with SDK 0.0.41+1, and the exported app was used in Chrome in light and dark mode (2026-12-24). On an iPhone 16 simulator with iOS 26.4 and on a Samsung phone with Android 14 we only checked the still copy for less motion.
+How this page was checked: the snippets were pushed to a test project with SDK 0.0.41+1, and the exported app was used in Chrome in light and dark mode (2026-12-24). On an iPhone simulator and on an Android phone we only checked the still copy for less motion.
 
 ## Fade in and move up when the page opens
 
@@ -102,7 +102,7 @@ Text('My books', name: 'StillTitle',
     visible: CustomFunction(reduceMotion, args: const {})),
 ```
 
-Then add the animation to `MovingTitle` only. In Chrome with "reduced motion" on, on the iPhone simulator with **Reduce Motion** on, and on the Samsung phone with animations switched off, our test page showed the still copy. With the setting off it showed the moving one. For small fades this is not needed. Use it for things that slide, bounce, turn or repeat.
+Then add the animation to `MovingTitle` only. In Chrome with "reduced motion" on, on the iPhone simulator with **Reduce Motion** on, and on the Android phone with animations switched off, our test page showed the still copy. With the setting off it showed the moving one. For small fades this is not needed. Use it for things that slide, bounce, turn or repeat.
 
 ## Rules of thumb
 

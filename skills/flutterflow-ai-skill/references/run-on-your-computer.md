@@ -2,7 +2,7 @@
 
 A push changes the project in FlutterFlow. To see how the app really looks and works, run the exported code. It costs nothing, and it shows problems that a dry run cannot see: a button behind the keyboard, text that is hard to read, a wrong search.
 
-How this page was checked (2026-12-24, on a Mac, with Flutter 3.47.8): we ran the export of a test app in Chrome and on an iPhone 16 simulator, and installed a release build on a Samsung phone with Android 14. Not tested: a real iPhone, Windows and Linux.
+How this page was checked (2026-12-24, on a Mac, with Flutter 3.47.8): we ran the export of a test app in Chrome and on an iPhone simulator, and installed a release build on an Android phone. Not tested: a real iPhone, Windows and Linux.
 
 ## What you need
 

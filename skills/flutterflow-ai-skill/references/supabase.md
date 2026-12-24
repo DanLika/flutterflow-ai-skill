@@ -164,7 +164,7 @@ app.ensurePage(
 - `limit: 20` shows the first 20 books only. Keep a limit. For longer lists, the FlutterFlow editor has **Infinite Scroll** on a database list. The table needs a primary key, and the list must be sorted by it ([docs](https://docs.flutterflow.io/resources/backend-query/query-collection/)).
 - The **Add** button does not send `user_id`, because the database fills it in. This works only for a signed-in user.
 - Supabase sign-in is a separate setup in FlutterFlow and needs its own `users` table ([docs](https://docs.flutterflow.io/integrations/authentication/supabase/initial-setup)). Without it every request comes from a signed-out visitor, and the rules above refuse it.
-- **The `users` table holds names and email addresses, so it needs rules too.** Switch on row level security for it, and give it the same `revoke`, `grant` and policies as `books`. Compare `(select auth.uid())` with the column that holds the user's ID. Never keep a role or "has paid" there, because users can change their own row. We have not tested this table.
+- **The `users` table holds names and email addresses, so it needs rules too.** Switch on row level security for it, and give it the same `revoke`, `grant` and policies as `books`. Compare `(select auth.uid())` with the column that holds the user's ID. Never keep a role or "has paid" there, because users can change their own row. We ran these rules on the same local database: a user could read, change and delete only their own row, and a signed-out visitor nothing. Not tested in a real Supabase project.
 
 ## Keys
 

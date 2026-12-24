@@ -11,7 +11,7 @@ This skill is for projects in **FlutterFlow Studio**, the visual builder. Flutte
 
 This skill is unofficial. When it disagrees with the project's own `AGENTS.md` or the [official docs](https://docs.flutterflow.io/flutterflow-cli/build), follow those for commands and code, and tell the user. The rules below still apply. The workspace's `AGENTS.md` tells agents that a push is required. It is not the user's yes: always ask before a push.
 
-Checked 2026-12-23 with `flutterflow_cli` 0.0.56 and FlutterFlow AI SDK 0.0.41+1, on one new test project with the Basic plan: creating the app, small edits, reading them back, and undoing a text with a second push. Email sign-in and a private Firestore list were tested on that project in a web browser. The example app and the layout, form, sheet, list and animation pages were tested in a web browser on a second new project, and those pages also on an iPhone simulator and an Android phone (2026-12-24). The Supabase script passed only a dry run, and no Cloud Function was deployed and no app was published to a store. Taking back a push in the editor was tested there too. Not tested: other sign-in methods and a real iPhone. Large or old projects can behave differently. Tell the user that before the first push. The CLI changes often. If a command fails with "unknown option", run `flutterflow ai --help` and trust its output.
+Checked 2026-12-23 with `flutterflow_cli` 0.0.56 and FlutterFlow AI SDK 0.0.41+1, on one new test project: creating the app, small edits, reading them back, and undoing a text with a second push. Email sign-in and a private Firestore list were tested on that project in a web browser. The example app and the layout, form, sheet, list and animation pages were tested in a web browser on a second new project, and those pages also on an iPhone simulator and an Android phone (2026-12-24). The Supabase script passed only a dry run, and no Cloud Function was deployed and no app was published to a store. Taking back a push in the editor was tested there too. Not tested: other sign-in methods and a real iPhone. Large or old projects can behave differently. Tell the user that before the first push. The CLI changes often. If a command fails with "unknown option", run `flutterflow ai --help` and trust its output.
 
 ## Before the first command
 
@@ -96,6 +96,7 @@ The second command creates the project and prints its ID. From then on, use the 
 | See the app run: browser, simulator, Android phone, build errors | [run-on-your-computer.md](references/run-on-your-computer.md) |
 | Forgotten keys, test data and other checks before other people get the app | [before-you-release.md](references/before-you-release.md) |
 | App Store and Google Play | [publishing-to-stores.md](references/publishing-to-stores.md) |
+| A "Delete my account" button that also removes the data | [deleting-an-account.md](references/deleting-an-account.md) |
 | Custom functions, actions and widgets | [custom-code.md](references/custom-code.md) |
 | A change in a project that already has pages, shared components or custom code | [lessons-from-real-use.md](references/lessons-from-real-use.md) |
 | No error, but the app does something wrong: grey page, dead button, missing part | [silent-traps.md](references/silent-traps.md) |
@@ -103,7 +104,7 @@ The second command creates the project and prints its ID. From then on, use the 
 | A complete small app to copy from | [reading_list.dart](examples/reading_list.dart) |
 | A complete change to an existing app | [edit_reading_list.dart](examples/edit_reading_list.dart) |
 
-The workspace has working samples in its own `references/` and `patterns/` folders. Open the closest one before you write a new shape from memory. `flutterflow ai docs <topic>` prints the reference for your installed version.
+The workspace has working samples in its own `references/` and `patterns/` folders. Open the closest one before you write a new shape from memory. Do not copy its Delete Account button: it asks nothing and leaves the data of the user behind. `flutterflow ai docs <topic>` prints the reference for your installed version.
 
 ## When you report back
 

@@ -2,7 +2,7 @@
 
 Three parts that many apps have.
 
-How this page was checked: the tabs and the introduction below were pushed to a test project with SDK 0.0.41+1 and used in Chrome, also after a refresh and with the Back button (2026-12-24). Earlier versions of them, and a page with the same search, were used on a Samsung phone with Android 14. The final tabs and introduction were not tried on a phone.
+How this page was checked: the tabs and the introduction below were pushed to a test project with SDK 0.0.41+1 and used in Chrome, also after a refresh and with the Back button (2026-12-24). Earlier versions of them, and a page with the same search, were used on an Android phone. The final tabs and introduction were not tried on a phone.
 
 ## Tabs
 

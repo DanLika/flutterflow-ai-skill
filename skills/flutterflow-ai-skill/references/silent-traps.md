@@ -94,7 +94,7 @@ In a Stack, the last child is on top. A Container with a colour takes the tap, e
 
 A widget can be drawn outside its parent, for example a wide Help button that was moved partly below its box. The part outside does not take taps, because Flutter first asks the parent whether the finger is inside it ([docs](https://api.flutter.dev/flutter/widgets/Stack/clipBehavior.html)). Make the parent bigger, so the whole button is inside.
 
-**Check:** tap the part inside the box, then the part outside. If only the first one works, this is the cause.
+**Check:** make the parent bigger for a moment and tap again. If the whole button works now, this was the cause.
 
 ## It reacts late
 

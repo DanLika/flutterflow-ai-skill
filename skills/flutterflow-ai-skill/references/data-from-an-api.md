@@ -2,7 +2,7 @@
 
 An API is a web address that answers with data instead of a page. This example searches for books in [Open Library](https://openlibrary.org/developers/api), which is free and needs no key. It is fine for learning. For a real app, read its rules first: on 2026-12-24 it allowed one request per second for apps that do not say who they are, and it is not meant for commercial apps with many users.
 
-How this page was checked: the example was pushed to a test project with SDK 0.0.41+1 and used as a release build on a Samsung phone with Android 14 (2026-12-24). We saw books, "no book found", and a search with `&`. We saw the error and "Try again" with a copy of the page that asks a wrong address. The final version, which hides a missing year, was used in Chrome. It was not tried on an iPhone.
+How this page was checked: the example was pushed to a test project with SDK 0.0.41+1 and used as a release build on an Android phone (2026-12-24). We saw books, "no book found", and a search with `&`. We saw the error and "Try again" with a copy of the page that asks a wrong address. The final version, which hides a missing year, was used in Chrome. It was not tried on an iPhone.
 
 ## Before you start
 

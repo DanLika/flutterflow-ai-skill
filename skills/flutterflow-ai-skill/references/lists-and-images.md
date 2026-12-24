@@ -1,6 +1,6 @@
 # Lists and images
 
-How this page was checked: the snippets were pushed to a test project with SDK 0.0.41+1, and the exported app was used in Chrome in light and dark mode (2026-12-24). It was also used on an iPhone 16 simulator with iOS 26.4, and as a release build on a Samsung phone with Android 14. It was not tried on a real iPhone.
+How this page was checked: the snippets were pushed to a test project with SDK 0.0.41+1, and the exported app was used in Chrome in light and dark mode (2026-12-24). It was also used on an iPhone simulator, and as a release build on an Android phone. It was not tried on a real iPhone.
 
 ## A list with add, delete and an empty text
 

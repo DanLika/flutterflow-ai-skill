@@ -165,6 +165,8 @@ app.raw((project) {
 });
 ```
 
+- For a **new** page you can use `setPageRequiresAuth` in the same script, after `ensurePage`. Then it is never open to everyone.
+- Name only collections that exist in FlutterFlow. The script stops at any other name.
 - The list must name every private collection. If you use the `users` collection, write `['books', 'users']`. User documents often hold e-mail addresses.
 - `isExcluded` is the **Exclude** option in the FlutterFlow Firestore rules. From then on you keep the rule for this collection yourself.
 - The dry run lists only the page. It does not mention the rule setting, so tell the user about it.
@@ -215,17 +217,7 @@ service cloud.firestore {
 
 ## Deleting an account
 
-Both stores want people to be able to delete their account in the app. `DeleteAccount()` removes the sign-in. It does not remove the books or the `users` document of this example. Afterwards the user is signed out, and the rules above no longer let the app remove them.
-
-So keep this order, after a clear question to the user:
-
-1. Delete all documents of this user, in every collection. Their uploaded photos too.
-2. Delete their document in `users`.
-3. Delete the account last.
-
-If step 3 fails because the user signed in long ago, Firebase wants a new sign-in first. Ask for that before step 1. With a lot of data, let code on a server do all three steps. FlutterFlow also has [Tagged Users](https://docs.flutterflow.io/integrations/authentication/firebase/auth-actions/) for this, but it needs a field with a *reference* to the user, and `owner` here is a text.
-
-We have not tested deleting an account. Try it with a made-up user, and look in the Firebase console whether anything is left.
+`DeleteAccount()` removes only the sign-in. The books and the `users` document stay behind, and afterwards the user can no longer remove them. Delete the data first and the account last. A tested action and a page are in [deleting an account](deleting-an-account.md).
 
 ## The order for a new app
 

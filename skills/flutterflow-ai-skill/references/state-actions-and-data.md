@@ -70,7 +70,7 @@ final books = app.collection(
 
 This part of the script compiles. The full check stops with `Project uses Firestore but Firebase config files are not uploaded` until Firebase is set up in the project. For sign-in, a private list and a tested rule, see [sign-in and private data](sign-in-and-private-data.md).
 
-Create a document with `FirestoreCreate(books, fields: {...})`. Load documents with `FirestoreQuery(books, limit: 20, outputAs: 'loadedBooks')`. Always set a limit.
+Create a document with `FirestoreCreate(books, fields: {...})`. Load documents with `FirestoreQuery(books, limit: 20, outputAs: 'loadedBooks')`. Always set a limit. `FirestoreDelete(reference)` deletes one document. To delete many, use a custom action, as in [deleting an account](deleting-an-account.md).
 
 **Check the rules before real users arrive.** In FlutterFlow, a new collection starts with *create* and *read* open to everyone ([docs](https://docs.flutterflow.io/integrations/database/cloud-firestore/firestore-rules)). That includes people who are not signed in. On our live test project, the generated rules for a collection made by a script were open for *update* and *delete* too (2026-12-23). For private data, set the rule so that only its owner can read, change and delete a document, and nobody can create one in another person's name. A tested rule is in [sign-in and private data](sign-in-and-private-data.md#the-rule-that-protects-the-data).
 

@@ -4,7 +4,7 @@
 
 A free set of instructions for your AI coding agent. You describe the change in your own words. The agent reads your project, prepares the change, tests it and asks for your yes before it touches the real app.
 
-[![Version 0.7.1](https://img.shields.io/badge/version-0.7.1-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
+[![Version 0.7.2](https://img.shields.io/badge/version-0.7.2-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
 
 **[Install](#install)** · **[I am new to this](#i-am-new-to-this)** · **[What has been tested](TESTING.md)** · **[Example app](skills/flutterflow-ai-skill/examples/reading_list.dart)**
 
@@ -69,8 +69,8 @@ It covers pages, layout, forms, sheets, lists, images, tabs, animations, state, 
 | Part | Status |
 |---|---|
 | Creating an app, changing it, reading it back and undoing a change | Tested on small live projects |
-| Layout, forms, sheets, lists and animations | Tested in Chrome, and partly on an iPhone simulator and a Samsung phone |
-| Data from an API, tabs, an introduction, search | Tested on a Samsung phone, the last corrections only in Chrome |
+| Layout, forms, sheets, lists and animations | Tested in Chrome, and partly on an iPhone simulator and an Android phone |
+| Data from an API, tabs, an introduction, search | Tested on an Android phone, the last corrections only in Chrome |
 | Email sign-in and a private Firestore list | Tested in Chrome |
 | Supabase and Cloud Functions | Tested only on our own computer |
 | Publishing to the app stores | Written from the official pages, not tested |
@@ -83,7 +83,7 @@ It covers pages, layout, forms, sheets, lists, images, tabs, animations, state, 
 
 On Linux we tested only the installation. [TESTING.md](TESTING.md) has every test with its date.
 
-**New in 0.7.1:** corrections after a second review of every guide, mostly about private data: deleting an account, the Supabase `users` table and functions on a server. **New in 0.7.0:** actions and navigation, reusing components, photos without hidden details, and checks before a release.
+**New in 0.7.2:** a guide for a "Delete my account" button that also removes the data, and shorter notes about testing. **New in 0.7.1:** corrections after a second review of every guide, mostly about private data: deleting an account, the Supabase `users` table and functions on a server. **New in 0.7.0:** actions and navigation, reusing components, photos without hidden details, and checks before a release.
 
 ## What you need
 
@@ -191,6 +191,7 @@ Start with [SKILL.md](skills/flutterflow-ai-skill/SKILL.md) and use the map:
 - [Saved data and app updates](skills/flutterflow-ai-skill/references/saved-data-and-updates.md)
 - [Data from an API](skills/flutterflow-ai-skill/references/data-from-an-api.md)
 - [Sign-in and private data](skills/flutterflow-ai-skill/references/sign-in-and-private-data.md)
+- [Deleting an account and its data](skills/flutterflow-ai-skill/references/deleting-an-account.md)
 - [Sign-in with Google and Apple](skills/flutterflow-ai-skill/references/google-and-apple-sign-in.md)
 - [Photos and notifications](skills/flutterflow-ai-skill/references/photos-and-notifications.md)
 - [Photos without hidden details](skills/flutterflow-ai-skill/references/photo-privacy.md)
