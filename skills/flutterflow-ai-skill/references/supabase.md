@@ -11,7 +11,7 @@ How this page was checked (2026-12-24):
 ## The order
 
 1. The user makes a Supabase project and creates the table with its rules (next section).
-2. The user connects it in FlutterFlow under **Settings & Integrations > Supabase**, with **Connect with Supabase OAuth** ([docs](https://docs.flutterflow.io/integrations/supabase/setup)). Supabase shows the database password only once, when it creates a project. The user keeps it. An agent never needs it.
+2. Connect it. There are two ways, and you use only one. The script below makes the connection itself, and its dry run passed. Or the user connects it in FlutterFlow under **Settings & Integrations > Supabase**, with **Connect with Supabase OAuth** ([docs](https://docs.flutterflow.io/integrations/supabase/setup)). Supabase shows the database password only once, when it creates a project. The user keeps it. An agent never needs it. We have not tested building pages after this second way.
 3. After every change of a table, click **Get Schema** there, so FlutterFlow knows the new columns.
 4. Build the pages.
 5. Test signed out, as one user and as a second user.
@@ -54,7 +54,7 @@ What the parts do ([docs](https://supabase.com/docs/guides/database/postgres/row
 
 - **Two locks.** `grant` says which kind of user may touch the table at all. A *policy* says which rows. Set both. In older projects a new table starts with every right given to signed-out visitors too, and adding policies does not take that back. That is why the `revoke` line is there.
 - **One policy for each thing a user may do.** An update also needs a policy for reading.
-- **`with check`** looks at the row after the change. Without it a user could give a row to somebody else.
+- **`with check`** looks at the row after the change, so a user cannot give a row to somebody else. In a rule for updates, Postgres uses the `using` part when `with check` is missing. We write both, so that everyone can see the rule.
 - **`default auth.uid()`** fills in the user's ID, so the app does not send it.
 - **`on delete cascade`** deletes the books when the user's account is deleted.
 

@@ -114,6 +114,8 @@ If the component already exists in the project, do not declare it again. See [ch
 
 ## The same component as a dialog
 
+Make a second component like `removeSheet`, with its own name, and store it in `removeDialog`. Its outer Container is a little different, see below.
+
 ```dart
 ShowDialog.component(removeDialog, params: {
   'title': 'Remove this book?',
@@ -140,6 +142,8 @@ With this container the dialog was a clear white card in our second test.
 ## A text field in a sheet
 
 ```dart
+app.state('names', listOf(string), persisted: true);
+
 final addSheet = app.component(
   'AddNameSheet',
   body: Container(

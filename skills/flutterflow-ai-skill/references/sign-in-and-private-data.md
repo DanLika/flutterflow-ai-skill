@@ -195,6 +195,17 @@ service cloud.firestore {
   allow read, create, update: if signedIn() && request.auth.uid == uid;
   ```
 
+  **Users can change every field in their own `users` document.** Never keep a role such as "admin", a balance or "has paid" there, because anyone could give it to themselves. Keep such values in a collection of their own, which only code on a server can change. The user may read it, and nobody can write to it from an app:
+
+  ```text
+  match /roles/{uid} {
+    allow read: if signedIn() && request.auth.uid == uid;
+    allow write: if false;
+  }
+  ```
+
+  Add `roles` to the list of excluded collections too, if it is a collection in FlutterFlow.
+
 - **How to publish it:** in the Firebase console, open **Firestore Database > Rules**. Save a copy of the rules that are there. Add your blocks, and keep the blocks of the other collections. Show the user the complete new rules and the Firebase project ID, and wait for a yes. Then the user presses **Publish**. This replaces the whole live file.
 - **One open block opens everything it covers.** If the live rules have a block such as `match /{document=**}` with `if true` or a date in it, it also opens your private collection. Tell the user. Remove it only after a yes, and only when every collection has its own block.
 - **Never run `firebase deploy` inside `generated_code/firebase`, and never run `flutterflow deploy-firebase`.** Both use FlutterFlow's rules file. Once `books` is excluded, the rules file there has no block for it, so the deploy would remove it and lock everyone out.

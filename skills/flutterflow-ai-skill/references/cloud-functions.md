@@ -76,13 +76,25 @@ We ran it with `firebase-functions` 4 and a pretend database. Without a sign-in 
 
 The rules behind it:
 
-1. **Take the user from `context.auth.uid`, never from the data.** The app's data can be changed by anyone. For something only an admin may do, read the role of that user on the server.
+1. **Take the user from `context.auth.uid`, never from the data.** The app's data can be changed by anyone. For something only an admin may do, read the role of that user on the server, from a place that the user cannot write to. The user's own `users` document is not such a place. See [the rule for roles](sign-in-and-private-data.md#the-rule-that-protects-the-data).
 2. **Server code skips your database rules.** So the function has to check for itself what this user may see.
 3. **Check every value** before you use it.
 4. **Answer with a clear error** (`HttpsError`), so the app can show a message. In the app, handle the failed answer too.
 5. **Set limits:** `timeoutSeconds`, `memory` and `maxInstances`. The last one limits how many copies run at the same time, and with it the cost of a mistake.
 6. **Wait for the work to finish** with `await` before you return.
 7. The name after `exports.` must be exactly the name in FlutterFlow.
+
+The example needs a `finished` field (true or false) in every document of `books`. The list in [sign-in and private data](sign-in-and-private-data.md) does not have it, so add it there first.
+
+## A webhook needs its own check
+
+A webhook comes from another service, so there is no signed-in user, and **Require Authentication** or **Verify JWT** may refuse it. If you turn those off, anyone on the internet can call the function. Without another check, a stranger can send a false "payment done".
+
+- Check the *signature* that the service sends with each message, before you use anything in it. The service's docs show how, and which secret it needs. Keep that secret on the server. For Stripe, see [its page](https://docs.stripe.com/webhooks#verify-events).
+- Refuse every message without a good signature.
+- The same message can arrive twice. Save its ID, and do the work only once.
+
+We have not tested a webhook.
 
 ## Secrets
 
@@ -91,7 +103,7 @@ Do not write a key into the code of a function. Firebase stores it with `defineS
 ## When a deploy fails
 
 - The project is not on Blaze, or the payment on Google's side has a problem.
-- `firebase@flutterflow.io` does not have the rights that FlutterFlow asks for in its [help page](https://docs.flutterflow.io/troubleshooting/cloud-functions/fix-cloud-functions-deployment). They are broad rights, so the person responsible for the Firebase project decides.
+- The project still uses the old access with the address `firebase@flutterflow.io`, which FlutterFlow is turning off. Do not give that address new rights. The person responsible for the Firebase project chooses **Reconnect Firebase Project** under **Settings & Integrations > Project Setup > Firebase** ([docs](https://docs.flutterflow.io/integrations/firebase/connect-to-firebase)).
 - `package.json` asks for an old Node.js. Node.js 20 stopped on 2026-10-30. FlutterFlow uses 22 for new functions, and Google plans to switch 22 off on 2027-10-31 ([dates](https://cloud.google.com/functions/docs/runtime-support)).
 - The name in the code and in FlutterFlow is different.
 - A function was changed between a web request and a *callable* function (one that the app calls). Firebase refuses that. It has to be deleted and made again, so ask the user first.
