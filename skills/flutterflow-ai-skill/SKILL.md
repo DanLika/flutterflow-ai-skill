@@ -1,6 +1,6 @@
 ---
 name: flutterflow-ai-skill
-description: Build and change FlutterFlow projects safely from the terminal with the FlutterFlow CLI (`flutterflow ai`). Use for any FlutterFlow question or task, also when no code is changed: pages, components, state, layout, animations, actions, API calls, custom code, a page from a picture, running the exported app, Firestore or Supabase data and its security rules, undo, plans, errors, a FlutterFlow project ID, a `dsl/` script or `generated_code/`. Not for plain Flutter apps that have no FlutterFlow project.
+description: Build and change FlutterFlow projects safely from the terminal with the FlutterFlow CLI (`flutterflow ai`). Use for any FlutterFlow question or task, also when no code is changed: pages, components, state, layout, animations, actions, API calls, photos, notifications, payments, custom code, a page from a picture, running the exported app, Firestore or Supabase data and its security rules, undo, plans, errors, a FlutterFlow project ID, a `dsl/` script or `generated_code/`. Not for plain Flutter apps that have no FlutterFlow project.
 ---
 
 # FlutterFlow from the terminal
@@ -83,6 +83,9 @@ The second command creates the project and prints its ID. From then on, use the 
 | Page state, app state, actions, Firebase, API keys | [state-actions-and-data.md](references/state-actions-and-data.md) |
 | Data from an API: loading, empty, error, try again | [data-from-an-api.md](references/data-from-an-api.md) |
 | Sign-in, and data that only its owner may see | [sign-in-and-private-data.md](references/sign-in-and-private-data.md) |
+| Sign-in with Google or Apple | [google-and-apple-sign-in.md](references/google-and-apple-sign-in.md) |
+| Choosing or saving a photo, notifications on the phone | [photos-and-notifications.md](references/photos-and-notifications.md) |
+| Subscriptions and payments: RevenueCat, Stripe, test mode only | [payments.md](references/payments.md) |
 | A Supabase table with rules, and a page that uses it | [supabase.md](references/supabase.md) |
 | Code on a server: private keys, webhooks, scheduled work | [cloud-functions.md](references/cloud-functions.md) |
 | See the app run: browser, simulator, Android phone, build errors | [run-on-your-computer.md](references/run-on-your-computer.md) |

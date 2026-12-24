@@ -4,7 +4,7 @@
 
 A free set of instructions for your AI coding agent. You describe the change in your own words. The agent reads your project, prepares the change, tests it and asks for your yes before it touches the real app.
 
-[![Version 0.4.0](https://img.shields.io/badge/version-0.4.0-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
+[![Version 0.5.0](https://img.shields.io/badge/version-0.5.0-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
 
 **[Install](#install)** · **[I am new to this](#i-am-new-to-this)** · **[What has been tested](TESTING.md)** · **[Example app](skills/flutterflow-ai-skill/examples/reading_list.dart)**
 
@@ -60,7 +60,7 @@ We gave the first request to a fresh agent that could read only this skill. Its 
 - **It is made for beginners.** The guides use plain English and explain the words you will meet.
 - **It says what it does not know.** [TESTING.md](TESTING.md) lists what we tested and what we did not.
 
-It covers pages, layout, forms, sheets, lists, images, tabs, animations, state, actions, API data, sign-in, Firestore, Supabase, Cloud Functions, custom code and the way to the app stores.
+It covers pages, layout, forms, sheets, lists, images, tabs, animations, state, actions, API data, sign-in, photos, notifications, payments, Firestore, Supabase, Cloud Functions, custom code and the way to the app stores.
 
 ## How well it is tested
 
@@ -75,11 +75,12 @@ It covers pages, layout, forms, sheets, lists, images, tabs, animations, state, 
 | Supabase and Cloud Functions | Tested only on our own computer |
 | Publishing to the app stores | Written from the official pages, not tested |
 | A page from a picture, and wide screens | Tested in Chrome |
+| Sign-in with Google and Apple, saving photos, notifications, RevenueCat, Stripe | Only a dry run with made-up keys. Nothing was paid or sent |
 | A real iPhone, a tablet, a screen reader, a real Figma file, Windows, large projects, signing in to the CLI through the browser, a task with Codex | Not tested yet |
 
 On Linux we tested only the installation. [TESTING.md](TESTING.md) has every test with its date.
 
-**New in 0.4.0:** from a picture to a page with a comparison at the end, and wide screens and accessibility. **New in 0.3.0:** how to run the app on your own computer and phone, data from an API, tabs, an introduction that is shown once, and search.
+**New in 0.5.0:** sign-in with Google and Apple, photos, notifications, and payments with RevenueCat and Stripe. **New in 0.4.0:** from a picture to a page with a comparison at the end, and wide screens and accessibility. **New in 0.3.0:** how to run the app on your own computer and phone, data from an API, tabs, an introduction that is shown once, and search.
 
 ## What you need
 
@@ -183,6 +184,9 @@ Start with [SKILL.md](skills/flutterflow-ai-skill/SKILL.md) and use the map:
 - [State, actions and data](skills/flutterflow-ai-skill/references/state-actions-and-data.md)
 - [Data from an API](skills/flutterflow-ai-skill/references/data-from-an-api.md)
 - [Sign-in and private data](skills/flutterflow-ai-skill/references/sign-in-and-private-data.md)
+- [Sign-in with Google and Apple](skills/flutterflow-ai-skill/references/google-and-apple-sign-in.md)
+- [Photos and notifications](skills/flutterflow-ai-skill/references/photos-and-notifications.md)
+- [Payments: RevenueCat and Stripe](skills/flutterflow-ai-skill/references/payments.md)
 - [Supabase](skills/flutterflow-ai-skill/references/supabase.md)
 - [Cloud Functions](skills/flutterflow-ai-skill/references/cloud-functions.md)
 - [Run the app on your own computer](skills/flutterflow-ai-skill/references/run-on-your-computer.md)
@@ -208,6 +212,7 @@ FlutterFlow also has official plugins for [Claude Code](https://docs.flutterflow
 - Test on a real iPhone
 - Test a task with Codex
 - Cover `fft` workspaces
+- Test Google and Apple sign-in, notifications and a test payment for real
 - Test the Supabase script with a real Supabase project
 - More on tablet layouts and branches
 
