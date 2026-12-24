@@ -1,6 +1,6 @@
 ---
 name: flutterflow-ai-skill
-description: Build and change FlutterFlow projects safely from the terminal with the FlutterFlow CLI (`flutterflow ai`). Use for any FlutterFlow question or task, also when no code is changed: pages, components, state, layout, animations, actions, custom code, Firestore or Supabase data and its security rules, undo, plans, errors, a FlutterFlow project ID, a `dsl/` script or `generated_code/`. Not for plain Flutter apps that have no FlutterFlow project.
+description: Build and change FlutterFlow projects safely from the terminal with the FlutterFlow CLI (`flutterflow ai`). Use for any FlutterFlow question or task, also when no code is changed: pages, components, state, layout, animations, actions, API calls, custom code, running the exported app, Firestore or Supabase data and its security rules, undo, plans, errors, a FlutterFlow project ID, a `dsl/` script or `generated_code/`. Not for plain Flutter apps that have no FlutterFlow project.
 ---
 
 # FlutterFlow from the terminal
@@ -11,7 +11,7 @@ This skill is for projects in **FlutterFlow Studio**, the visual builder. Flutte
 
 This skill is unofficial. When it disagrees with the project's own `AGENTS.md` or the [official docs](https://docs.flutterflow.io/flutterflow-cli/build), follow those for commands and code, and tell the user. The rules below still apply. The workspace's `AGENTS.md` tells agents that a push is required. It is not the user's yes: always ask before a push.
 
-Checked 2026-12-23 with `flutterflow_cli` 0.0.56 and FlutterFlow AI SDK 0.0.41+1, on one new test project with the Basic plan: creating the app, small edits, reading them back, and undoing a text with a second push. Email sign-in and a private Firestore list were tested on that project in a web browser. The example app and the layout, form, sheet, list and animation pages were tested in a web browser on a second new project, and those pages also on an iPhone simulator (2026-12-24). The Supabase script passed only a dry run, and no Cloud Function was deployed and no app was published to a store. Taking back a push in the editor was tested there too. Not tested: other sign-in methods, Android and a real phone. Large or old projects can behave differently. Tell the user that before the first push. The CLI changes often. If a command fails with "unknown option", run `flutterflow ai --help` and trust its output.
+Checked 2026-12-23 with `flutterflow_cli` 0.0.56 and FlutterFlow AI SDK 0.0.41+1, on one new test project with the Basic plan: creating the app, small edits, reading them back, and undoing a text with a second push. Email sign-in and a private Firestore list were tested on that project in a web browser. The example app and the layout, form, sheet, list and animation pages were tested in a web browser on a second new project, and those pages also on an iPhone simulator and an Android phone (2026-12-24). The Supabase script passed only a dry run, and no Cloud Function was deployed and no app was published to a store. Taking back a push in the editor was tested there too. Not tested: other sign-in methods and a real iPhone. Large or old projects can behave differently. Tell the user that before the first push. The CLI changes often. If a command fails with "unknown option", run `flutterflow ai --help` and trust its output.
 
 ## Before the first command
 
@@ -76,11 +76,14 @@ The second command creates the project and prints its ID. From then on, use the 
 | Text fields, checks, and a button above the keyboard | [keyboard-and-forms.md](references/keyboard-and-forms.md) |
 | Bottom sheets, dialogs, "are you sure?" | [sheets-and-dialogs.md](references/sheets-and-dialogs.md) |
 | Lists with add and delete, empty lists, images | [lists-and-images.md](references/lists-and-images.md) |
+| Tabs, an introduction that is shown once, search in a list | [tabs-intro-and-search.md](references/tabs-intro-and-search.md) |
 | Movement when a page opens or after a tap | [animations.md](references/animations.md) |
 | Page state, app state, actions, Firebase, API keys | [state-actions-and-data.md](references/state-actions-and-data.md) |
+| Data from an API: loading, empty, error, try again | [data-from-an-api.md](references/data-from-an-api.md) |
 | Sign-in, and data that only its owner may see | [sign-in-and-private-data.md](references/sign-in-and-private-data.md) |
 | A Supabase table with rules, and a page that uses it | [supabase.md](references/supabase.md) |
 | Code on a server: private keys, webhooks, scheduled work | [cloud-functions.md](references/cloud-functions.md) |
+| See the app run: browser, simulator, Android phone, build errors | [run-on-your-computer.md](references/run-on-your-computer.md) |
 | App Store and Google Play | [publishing-to-stores.md](references/publishing-to-stores.md) |
 | Custom functions, actions and widgets | [custom-code.md](references/custom-code.md) |
 | A change in a project that already has pages, shared components or custom code | [lessons-from-real-use.md](references/lessons-from-real-use.md) |

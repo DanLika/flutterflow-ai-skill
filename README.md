@@ -4,7 +4,7 @@
 
 A free set of instructions for your AI coding agent. You describe the change in your own words. The agent reads your project, prepares the change, tests it and asks for your yes before it touches the real app.
 
-[![Version 0.2.2](https://img.shields.io/badge/version-0.2.2-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
+[![Version 0.3.0](https://img.shields.io/badge/version-0.3.0-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
 
 **[Install](#install)** · **[I am new to this](#i-am-new-to-this)** · **[What has been tested](TESTING.md)** · **[Example app](skills/flutterflow-ai-skill/examples/reading_list.dart)**
 
@@ -60,7 +60,7 @@ We gave the first request to a fresh agent that could read only this skill. Its 
 - **It is made for beginners.** The guides use plain English and explain the words you will meet.
 - **It says what it does not know.** [TESTING.md](TESTING.md) lists what we tested and what we did not.
 
-It covers pages, layout, forms, sheets, lists, images, animations, state, actions, sign-in, Firestore, Supabase, Cloud Functions, custom code and the way to the app stores.
+It covers pages, layout, forms, sheets, lists, images, tabs, animations, state, actions, API data, sign-in, Firestore, Supabase, Cloud Functions, custom code and the way to the app stores.
 
 ## How well it is tested
 
@@ -69,15 +69,16 @@ It covers pages, layout, forms, sheets, lists, images, animations, state, action
 | Part | Status |
 |---|---|
 | Creating an app, changing it, reading it back and undoing a change | Tested on small live projects |
-| Pages, layout, forms, sheets, lists and animations | Tested in Chrome, and partly on an iPhone simulator |
+| Layout, forms, sheets, lists and animations | Tested in Chrome, and partly on an iPhone simulator and a Samsung phone |
+| Data from an API, tabs, an introduction, search | Tested on a Samsung phone, the last corrections only in Chrome |
 | Email sign-in and a private Firestore list | Tested in Chrome |
 | Supabase and Cloud Functions | Tested only on our own computer |
 | Publishing to the app stores | Written from the official pages, not tested |
-| A real phone, Android, Windows, large projects, signing in to the CLI through the browser, a task with Codex | Not tested yet |
+| A real iPhone, Windows, large projects, signing in to the CLI through the browser, a task with Codex | Not tested yet |
 
 On Linux we tested only the installation. [TESTING.md](TESTING.md) has every test with its date.
 
-**New in 0.2.2:** safer advice on roles, webhooks and Firebase access, after a full safety review. **New in 0.2.1:** a full example with a form, a list and a "delete?" question, and help with button text that is hard to read in dark mode. **New in 0.2.0:** guides for layout, forms, sheets, lists, animations, Supabase, Cloud Functions and the app stores.
+**New in 0.3.0:** how to run the app on your own computer and phone, data from an API, tabs, an introduction that is shown once, and search. **New in 0.2.2:** safer advice on roles, webhooks and Firebase access, after a full safety review.
 
 ## What you need
 
@@ -174,11 +175,14 @@ Start with [SKILL.md](skills/flutterflow-ai-skill/SKILL.md) and use the map:
 - [Keyboard and forms](skills/flutterflow-ai-skill/references/keyboard-and-forms.md)
 - [Sheets and dialogs](skills/flutterflow-ai-skill/references/sheets-and-dialogs.md)
 - [Lists and images](skills/flutterflow-ai-skill/references/lists-and-images.md)
+- [Tabs, an introduction and search](skills/flutterflow-ai-skill/references/tabs-intro-and-search.md)
 - [Animations](skills/flutterflow-ai-skill/references/animations.md)
 - [State, actions and data](skills/flutterflow-ai-skill/references/state-actions-and-data.md)
+- [Data from an API](skills/flutterflow-ai-skill/references/data-from-an-api.md)
 - [Sign-in and private data](skills/flutterflow-ai-skill/references/sign-in-and-private-data.md)
 - [Supabase](skills/flutterflow-ai-skill/references/supabase.md)
 - [Cloud Functions](skills/flutterflow-ai-skill/references/cloud-functions.md)
+- [Run the app on your own computer](skills/flutterflow-ai-skill/references/run-on-your-computer.md)
 - [Publishing to the App Store and Google Play](skills/flutterflow-ai-skill/references/publishing-to-stores.md)
 - [Custom code](skills/flutterflow-ai-skill/references/custom-code.md)
 - [Lessons from real use](skills/flutterflow-ai-skill/references/lessons-from-real-use.md)
@@ -189,7 +193,7 @@ Start with [SKILL.md](skills/flutterflow-ai-skill/SKILL.md) and use the map:
 ## What it does not do
 
 - It does not replace the FlutterFlow editor or its documentation.
-- It does not run your app or test it on a phone.
+- It does not test your app for you. It explains how to run the app and what to look at.
 - It does not cover the CLI's newer kind of workspace, called `fft`. [Getting started](skills/flutterflow-ai-skill/references/getting-started.md#why---interface-sdk) explains the difference.
 - It does not install the FlutterFlow CLI or store your API key.
 - It cannot stop an agent from making a mistake. Read what the agent shows you before you say yes.
@@ -198,7 +202,8 @@ FlutterFlow also has official plugins for [Claude Code](https://docs.flutterflow
 
 ## Next
 
-- Test on a real phone and on Android
+- Test on a real iPhone
+- From a picture or a Figma design to a page
 - Test a task with Codex
 - Cover `fft` workspaces
 - Test the Supabase script with a real Supabase project

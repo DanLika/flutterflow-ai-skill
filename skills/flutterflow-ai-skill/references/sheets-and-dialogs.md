@@ -2,7 +2,7 @@
 
 A **dialog** is a small box in the middle of the screen. A **bottom sheet** slides up from the bottom. Both stop the user, so use them for a question or a short task, and a normal page for everything longer.
 
-How this page was checked: these shapes were pushed to a test project with SDK 0.0.41+1, and the exported app was used in Chrome in light and dark mode (2026-12-24). It was also used on an iPhone 16 simulator with iOS 26.4, but not on Android or a real phone.
+How this page was checked: these shapes were pushed to a test project with SDK 0.0.41+1, and the exported app was used in Chrome in light and dark mode (2026-12-24). It was also used on an iPhone 16 simulator with iOS 26.4, and as a release build on a Samsung phone with Android 14. It was not tried on a real iPhone.
 
 | You want | Use |
 |---|---|
@@ -174,7 +174,7 @@ final addSheet = app.component(
 
 Read the field first, then close. In our test the new name was in the list on the page right after the sheet closed.
 
-The exported code moves the sheet up by the height of the keyboard. That is read in the code, not seen on a phone. For more than two or three fields, use a page.
+The exported code moves the sheet up by the height of the keyboard. We saw this on an iPhone simulator and on a Samsung phone. For more than two or three fields, use a page.
 
 ## The button spins while the sheet is open
 

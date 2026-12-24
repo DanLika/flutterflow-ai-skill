@@ -1,6 +1,6 @@
 # Keyboard and forms
 
-How this page was checked: the form was pushed to a test project with SDK 0.0.41+1 and filled in in Chrome (2026-12-24). The form and the example with a list were also used on an iPhone 16 simulator with iOS 26.4 and the phone keyboard open: the button stayed above it. It was not tried on Android or on a real phone. **Test your form on a real phone.**
+How this page was checked: the form was pushed to a test project with SDK 0.0.41+1 and filled in in Chrome (2026-12-24). The form and the example with a list were also used on an iPhone 16 simulator with iOS 26.4 and on a Samsung phone with Android 14, with the keyboard open: the button stayed above it. It was not tried on a real iPhone. **Test your own form on a phone too.** See [run the app](run-on-your-computer.md).
 
 ## A form with a button that stays visible
 
