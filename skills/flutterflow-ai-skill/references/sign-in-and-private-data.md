@@ -17,7 +17,7 @@ This page is for an app where people sign in with Firebase and see only their ow
 - A Firestore database. For a Firebase project that you already had, create it in the Firebase console under **Firestore Database**. Choose production mode. Test mode lets everyone read and write for the first weeks.
 - An older guide may tell you to invite a FlutterFlow e-mail address to your Firebase project. Do not follow it. FlutterFlow has turned that way off. If an older project still uses it, deploys fail until you choose **Reconnect Firebase Project** in the same Firebase settings.
 - **Email/Password**, turned on under Authentication in the Firebase console.
-- An index: a list that filters by one field and sorts by another needs one. The dry run does not check this. Without the index the running app shows no error, only the loading text that never ends. A new index took several minutes to get ready in our test, and until then the list looks the same. To deploy only the indexes, open **Firestore > Settings** in FlutterFlow, scroll to **Firestore Indexes** and press **Deploy** in that section. The Firestore rules have a **Deploy** button of their own. Do not press that one. Or open the link that Firebase prints in the app's log.
+- An index: a list that filters by one field and sorts by another needs one. The dry run does not check this. Without the index the running app shows no error, only the loading text that never ends. A new index took several minutes to get ready in our test, and until then the list looks the same. To deploy only the indexes, open **Firestore > Settings** in FlutterFlow, scroll to **Firestore Indexes** and press **Deploy** in that section. This deploy starts at once, without a page to review. The Firestore rules and **Delete User References** have **Deploy** buttons of their own. Do not press those. Or open the link that Firebase prints in the app's log.
 
 ## Pages for sign-in and a private list
 
@@ -168,7 +168,7 @@ app.raw((project) {
 - The list must name every private collection. If you use the `users` collection, write `['books', 'users']`. User documents often hold e-mail addresses.
 - `isExcluded` is the **Exclude** option in the FlutterFlow Firestore rules. From then on you keep the rule for this collection yourself.
 - The dry run lists only the page. It does not mention the rule setting, so tell the user about it.
-- After the push, look at `generated_code/firebase/firestore.rules`. There must be no `match /books` with `if true` in it, and no such block for `users`. We have not tested what the Deploy button for the rules does after this.
+- After the push, look at `generated_code/firebase/firestore.rules`. There must be no `match /books` with `if true` in it, and no such block for `users`. The editor can still say `Firestore rules not deployed`, also when your own rule is live. That message is about FlutterFlow's own deploys. In our test (2026-12-24), pressing **Deploy** for the rules with `books` excluded kept the live `books` block, and all 12 access checks still passed. Publish your own rule first. In the Deploy dialog, open **After** and check that your block is there before you press **Deploy Now**. If it is missing, press **Cancel**.
 
 ## The rule that protects the data
 

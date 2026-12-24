@@ -189,4 +189,5 @@ The CLI checks the format, the names and the shape of custom code. It does not c
    - Run `flutter pub get` inside `.ffai_staging`.
    - We tested this on 2026-12-23. It found a misspelled setting name that a dry run lets through. A warning about `flutter_lints` in `analysis_options.yaml` is harmless. If you see `Undefined class 'Widget'`, the preparation did not work.
 3. Copy the code into your script without the added import, and do a dry run. For a custom function, copy only the body.
-4. After the push, run the app from FlutterFlow and use the feature ([ways to run it](https://docs.flutterflow.io/testing/run-your-app)). Only that shows that the code works. If the code calls a paid or AI service, ask before the first real call and say how many calls you will make. Test with a fixed sample answer first.
+4. After the push of a custom widget, the editor shows the warning `Custom widgets have not been compiled or validated`. Click it. FlutterFlow then checks the code. In our test the warning went away when the code was right (2026-12-24).
+5. Run the app from FlutterFlow and use the feature ([ways to run it](https://docs.flutterflow.io/testing/run-your-app)). Only that shows that the code works. If the code calls a paid or AI service, ask before the first real call and say how many calls you will make. Test with a fixed sample answer first.

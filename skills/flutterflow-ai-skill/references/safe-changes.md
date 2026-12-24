@@ -61,16 +61,25 @@ Some changes are not safe to repeat. Changing a label twice gives the same label
 
 Every push appears as a commit in FlutterFlow ([docs](https://docs.flutterflow.io/flutterflow-cli/build)). The first push of a new app has nothing before it to go back to. If you do not want that app, delete the project in FlutterFlow. For every later push, follow the steps below.
 
-**First make sure that there is something to go back to.** Edits made in the FlutterFlow editor are not a commit until somebody creates one. Before your push, ask the user to create a commit in the editor if anybody edited there since the last one. Without it, the last commit can be old, and restoring it also removes the edits made after it.
+**First make sure that there is something to go back to.** Edits made in the FlutterFlow editor are not a commit until somebody creates one. Saving with **Cmd + S** does not create one either. To create one on a Mac, click an empty part of the editor, press **Cmd + Enter**, write a message and press **Commit**. Ask the user to do this before your push if anybody edited there since the last commit. In our test, FlutterFlow also made a commit called `Before agent step` by itself when we pushed over an edit without a commit. We saw this once, so do not count on it.
 
-These steps come from the FlutterFlow documentation. We have not tested them.
+There are three ways back. We tested all of them on a live test project (2026-12-24, second push 2026-12-23).
 
-1. Open the project in FlutterFlow and go to the branch history.
-2. Find the commit from before your push.
-3. Choose **Restore Branch to Commit**. This makes a new commit with the old state ([docs](https://docs.flutterflow.io/collaboration/branching)).
-4. Run `flutterflow ai refresh-context <project-id>` before the next script.
+| What you want | Use |
+|---|---|
+| Put one small value back | A second push with the old value |
+| Take back one push and keep the work done after it | **Revert commit** |
+| Put the whole project back to an earlier state | **Restore branch to commit** |
 
-Restoring also removes everything that was done after that commit, including other people's work. For one small change, a second push that puts the old value back is often better. We tested that on a live project (2026-12-23).
+For the last two, the user works in the FlutterFlow editor:
+
+1. Click the branch name at the bottom left, usually **main**. Then choose **Branch history**. Every push is there under its commit message.
+2. Move the mouse over the commit and open the three dots, **Commit options**.
+   - **Revert commit:** choose it on the push you want to take back. A page with the changes opens. Nothing happens until you press the blue **Revert** button. Read **Merged View** first. In our test, a text that was changed later on another page stayed as it was.
+   - **Restore branch to commit:** choose it on the last commit you want to keep. FlutterFlow asks once more. **This removes everything that was done after that commit**, including other people's work and edits without a commit.
+3. Run `flutterflow ai refresh-context <project-id>` before the next script, and read the page again.
+
+Both make a new commit and leave the old ones in the list. So you can also revert a restore. We did that, and the page was back as before.
 
 **To take back a page that you added,** first remove every button that opens it, then remove the page with `app.removePage('AboutPage')`. Both can be in one script. If a button still opens the page, the dry run stops with `Navigate action for ... set to page that doesn't exist`. We removed pages from a live test project, one of them together with its button in the same script, and the rest of the app still worked (2026-12-24). Do not remove a page that is the start page or the sign-in page. For the start page, the dry run stops with `Entry Page is not an existing page in the project`.
 
@@ -85,6 +94,8 @@ Automatic snapshots are another way back, but they do not last long ([docs](http
 | Enterprise | Set per customer |
 
 The [pricing page](https://www.flutterflow.io/pricing) also uses newer names: Growth is Pro there, and Business is Max (read 2026-12-23).
+
+You find the snapshots in the editor, next to **Branch history**. We have not gone back to a snapshot.
 
 Before a risky change, create a commit in the editor and write down its ID, or work on a branch. A new branch needs the Growth plan or higher. Commits work on every plan ([docs](https://docs.flutterflow.io/collaboration/branching)).
 
