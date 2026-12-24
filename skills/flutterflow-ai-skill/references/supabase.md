@@ -162,8 +162,9 @@ app.ensurePage(
 - This example saves an empty title too. Put the field in a `Form`, as in [keyboard and forms](keyboard-and-forms.md). We have not tested what the user sees when saving or loading fails, for example without internet.
 - The list loads when the page opens and again after **Add**. It does not change by itself when somebody else adds a row.
 - `limit: 20` shows the first 20 books only. Keep a limit. For longer lists, the FlutterFlow editor has **Infinite Scroll** on a database list. The table needs a primary key, and the list must be sorted by it ([docs](https://docs.flutterflow.io/resources/backend-query/query-collection/)).
-- `user_id` is not in the list of fields, because the database fills it in. This works only for a signed-in user.
+- The **Add** button does not send `user_id`, because the database fills it in. This works only for a signed-in user.
 - Supabase sign-in is a separate setup in FlutterFlow and needs its own `users` table ([docs](https://docs.flutterflow.io/integrations/authentication/supabase/initial-setup)). Without it every request comes from a signed-out visitor, and the rules above refuse it.
+- **The `users` table holds names and email addresses, so it needs rules too.** Switch on row level security for it, and give it the same `revoke`, `grant` and policies as `books`. Compare `(select auth.uid())` with the column that holds the user's ID. Never keep a role or "has paid" there, because users can change their own row. We have not tested this table.
 
 ## Keys
 

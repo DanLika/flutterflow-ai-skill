@@ -2,7 +2,7 @@
 
 Before you change a project with anything on this page, follow [Safe changes](safe-changes.md): dry run, ask the user, know the way back, read the result back.
 
-These are the problems that came back most often while we worked on real FlutterFlow projects. Most of them were seen with earlier CLI versions and are not repeated with 0.0.56. The error texts are the CLI's own.
+These are common problems when you change a FlutterFlow project with scripts. Most of them were seen with earlier CLI versions and are not repeated with 0.0.56. The error texts are the CLI's own.
 
 Contents
 - Before you build
@@ -16,12 +16,12 @@ Contents
 
 ## Before you build
 
-- **Copy what already works.** Look for a page, row or button in the same project that does the same job. Copy its spacing, corner radius, border, colours and visibility, and change only the text and the options. A new one made from memory almost always looks a little different.
-- **Use the widget's own settings.** Space between items is `spacing:` on the Column or Row, not an empty Container. Padding, border and shadow go on the widget itself.
-- **Go from simple to difficult:** a FlutterFlow widget, then an image for decoration, then a well-kept package, and custom code last.
-- **Fix the project, not the export.** A repair in `generated_code/` is gone after the next push.
-- **The user's own edits win.** If a value in the live project differs from your old script, ask. Do not put the old value back.
-- **One page first.** When the same change is needed on many pages, do one, let the user look at it on a phone, then do the rest.
+- **Look around the project first.** `flutterflow ai inspect` shows how the existing pages are built. Start from the closest one, so that the new part fits the rest of the app.
+- **Keep the widget tree small.** Try `spacing:` and `padding:` before you add another Container.
+- **Choose what is easiest to look after.** The user can change built-in widgets in the editor. Every package and every piece of custom code must be kept up to date.
+- **`generated_code/` is only for reading.** The next export writes it again.
+- **Ask when a value is not what your script expects.** Somebody may have changed it on purpose in the editor.
+- **Try a repeated change on one page.** Show it to the user before you use it on the other pages.
 
 ## Read without changing
 
@@ -71,8 +71,8 @@ app.raw((project) {
 
 ## Components
 
-- Before you remove a button or a text, check whether it was the last thing that used a parameter. If so, the dry run stops with `... declared but not referenced in widget tree`. Remove the parameter in the same change, together with every place that passes it.
-- A component that other pages use is shared code. List and test those pages.
+- `... declared but not referenced in widget tree` stops the dry run when the component has a parameter that nothing inside it uses any more. Use it again, or remove it from the component and from the pages that fill it in.
+- A change to a component shows on every page that uses it. Open those pages too.
 
 ## Actions and conditions
 

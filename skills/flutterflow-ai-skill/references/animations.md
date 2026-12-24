@@ -110,4 +110,4 @@ Then add the animation to `MovingTitle` only. In Chrome with "reduced motion" on
 - Do not animate every row of a long list.
 - Something that repeats without end takes attention and battery. Use it only while something loads.
 - A part that fades in takes its space from the first moment, so what is below it jumps down at once.
-- A widget that is hidden with `visible:` disappears at once. It cannot fade out that way.
+- A widget that is hidden with `visible:` disappears at once. It cannot fade out that way. A button that you fade to 0 can [still be pressed](silent-traps.md#a-button-with-opacity-0-can-still-be-pressed).

@@ -97,7 +97,7 @@ Image(
 - **Always set the height.** Without it the page jumps when the picture arrives.
 - `ImageFit.cover` fills the box and cuts the edges. `ImageFit.contain` shows the whole picture and can leave empty bars. Use `contain` for logos.
 - For a picture on the internet, the export of our test app used a package that keeps a copy on the phone, so it does not load each time.
-- Upload small pictures. A photo straight from a phone is often many times larger than the box on the screen.
+- Upload small pictures. A photo straight from a phone is often many times larger than the box on the screen. It can also contain the place where it was taken, even after you make it smaller. See [photos without hidden details](photo-privacy.md).
 - Use only pictures that you may use. A picture from a search result usually belongs to somebody.
 
 ### When a picture does not load

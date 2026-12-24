@@ -131,7 +131,7 @@ Add the package in the same script as the code that uses it:
 app.pubDependency('intl', '^0.20.0');
 ```
 
-The CLI does not choose a package or a version for you. Check that the package supports every platform the app runs on and that it is still maintained. The version above is only an example.
+The CLI does not choose a package or a version for you. Check that the package supports every platform the app runs on and that it is still maintained. The version above is only an example. First look in `generated_code/pubspec.yaml`. If the package is already there, do not add it again.
 
 ## Changing code that already exists
 

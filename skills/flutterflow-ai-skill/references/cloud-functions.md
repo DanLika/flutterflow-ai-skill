@@ -32,7 +32,7 @@ An agent does not switch on Blaze, enter a card or deploy a function. The user d
 1. Open **Cloud Functions** in the left menu, click **+** and choose Firebase or Supabase.
 2. Set the name, the parameters and the return value.
 3. Firebase: turn on **Require Authentication** if only signed-in users may call it. Set the **region** to the region of the Firebase project. Do not leave it at *default*.
-   Supabase: leave **Verify JWT** on. It lets only requests with a valid token in. Turn on **Enable CORS** if the app also runs in a web browser.
+   Supabase: leave **Verify JWT** on, but do not count on it alone. A request with only the public key of the app passes this check too ([docs](https://supabase.com/docs/guides/functions/auth-headers)). The function itself must look who is signed in, and refuse when nobody is ([docs](https://supabase.com/docs/guides/functions/auth)). Turn on **Enable CORS** if the app also runs in a web browser.
 4. Click **[</>]** for the starter code, copy it into the editor and write your part.
 5. Save. The user clicks **Deploy**.
 6. The function is now an action. Give the action an output name to use the answer.
@@ -58,7 +58,7 @@ exports.countMyBooks = functions
     if (!context.auth) {
       throw new functions.https.HttpsError('unauthenticated', 'Sign in first.');
     }
-    const status = data.status;
+    const status = data?.status;
     if (status !== 'finished' && status !== 'open') {
       throw new functions.https.HttpsError('invalid-argument', 'Unknown status.');
     }
@@ -76,7 +76,7 @@ We ran it with `firebase-functions` 4 and a pretend database. Without a sign-in 
 
 The rules behind it:
 
-1. **Take the user from `context.auth.uid`, never from the data.** The app's data can be changed by anyone. For something only an admin may do, read the role of that user on the server, from a place that the user cannot write to. The user's own `users` document is not such a place. See [the rule for roles](sign-in-and-private-data.md#the-rule-that-protects-the-data).
+1. **Take the user from `context.auth.uid`, never from the data.** In a Supabase function, take the user from the checked sign-in token. The app's data can be changed by anyone. For something only an admin may do, read the role of that user on the server, from a place that the user cannot write to. The user's own `users` document is not such a place. See [the rule for roles](sign-in-and-private-data.md#the-rule-that-protects-the-data).
 2. **Server code skips your database rules.** So the function has to check for itself what this user may see.
 3. **Check every value** before you use it.
 4. **Answer with a clear error** (`HttpsError`), so the app can show a message. In the app, handle the failed answer too.
@@ -98,7 +98,7 @@ We have not tested a webhook.
 
 ## Secrets
 
-Do not write a key into the code of a function. Firebase stores it with `defineSecret` ([docs](https://firebase.google.com/docs/functions/config-env)). Supabase has **Edge Functions > Secrets**, and the code reads it with `Deno.env.get('NAME')`. The user types the value there. It does not go into the chat.
+Do not write a key into the code of a function. Firebase keeps it in Secret Manager. For a function like the example above, add `secrets: ['MY_KEY']` inside `runWith({ ... })` and read it with `process.env.MY_KEY`. Without the first part, the value is empty ([docs](https://firebase.google.com/docs/functions/1st-gen/config-env-1st)). We have not tested this. Supabase has **Edge Functions > Secrets**, and the code reads it with `Deno.env.get('NAME')`. The user types the value there. It does not go into the chat.
 
 ## When a deploy fails
 

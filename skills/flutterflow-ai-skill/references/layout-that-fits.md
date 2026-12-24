@@ -32,7 +32,7 @@ app.ensurePage(
             name: 'DoneButton',
             width: double.infinity,
             height: 48,
-            onTap: const NavigateBack(),
+            onTap: const NavigateBack(navigateToRootPageOnFailure: true),
           ),
         ),
       ],

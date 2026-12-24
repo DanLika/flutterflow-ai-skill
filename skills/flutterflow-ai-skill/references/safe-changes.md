@@ -1,6 +1,6 @@
 # Safe changes
 
-Some advice here says "in our projects". That comes from real pushes with earlier CLI versions, up to 0.0.49. We have not repeated those pushes with 0.0.56.
+Some advice here comes from earlier CLI versions, up to 0.0.49. We have not repeated it with 0.0.56.
 
 ## Three things that look the same
 
@@ -41,13 +41,13 @@ flutterflow ai run dsl/rename_button.dart --project-id <project-id> --commit-mes
 flutterflow ai inspect <project-id> --page SettingsPage
 ```
 
-Look for a line that starts with `Pushed project`. In our projects, a run that ended without that line had sometimes changed nothing, even though it looked successful. Then read the page back and find the new value. `inspect` with a project ID asks FlutterFlow, so it shows the live page.
+Look for a line that starts with `Pushed project`. A run that ends without that line may have changed nothing, even when it looks successful. Then read the page back and find the new value. `inspect` with a project ID asks FlutterFlow, so it shows the live page.
 
 After that, open the project in FlutterFlow and look at the page. Reload any editor tab that was open during the push, so it does not show the old version.
 
 ## If the push timed out or crashed
 
-Do not run it again yet. The push can finish even when your terminal does not. In our projects this happened after a timeout, after a full disk and after a failed export.
+Do not run it again yet. The push can finish even when your terminal does not. This can happen after a timeout, a full disk or a failed export.
 
 1. Read the page from the server with `inspect`.
 2. If the change is there, refresh your local copy. You are done.

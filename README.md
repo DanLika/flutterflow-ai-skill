@@ -4,7 +4,7 @@
 
 A free set of instructions for your AI coding agent. You describe the change in your own words. The agent reads your project, prepares the change, tests it and asks for your yes before it touches the real app.
 
-[![Version 0.7.0](https://img.shields.io/badge/version-0.7.0-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
+[![Version 0.7.1](https://img.shields.io/badge/version-0.7.1-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
 
 **[Install](#install)** · **[I am new to this](#i-am-new-to-this)** · **[What has been tested](TESTING.md)** · **[Example app](skills/flutterflow-ai-skill/examples/reading_list.dart)**
 
@@ -83,7 +83,7 @@ It covers pages, layout, forms, sheets, lists, images, tabs, animations, state, 
 
 On Linux we tested only the installation. [TESTING.md](TESTING.md) has every test with its date.
 
-**New in 0.7.0:** actions and navigation, reusing components, photos without hidden details, and checks before a release. **New in 0.6.0:** ready-made widgets such as a calendar and a carousel, traps that give no error message, and data that survives an app update.
+**New in 0.7.1:** corrections after a second review of every guide, mostly about private data: deleting an account, the Supabase `users` table and functions on a server. **New in 0.7.0:** actions and navigation, reusing components, photos without hidden details, and checks before a release.
 
 ## What you need
 

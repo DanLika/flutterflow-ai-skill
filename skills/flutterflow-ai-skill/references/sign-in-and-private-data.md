@@ -192,7 +192,7 @@ service cloud.firestore {
 - The file must have a block for every collection that the app uses. Firebase refuses everything that no block allows. If you turned on `autoCreateUserDocument`, add a second block after the `books` block. Write its first line like the `books` one, with `users` instead of `books` and `{uid}` instead of `{id}`. This is the only line inside it:
 
   ```text
-  allow read, create, update: if signedIn() && request.auth.uid == uid;
+  allow read, create, update, delete: if signedIn() && request.auth.uid == uid;
   ```
 
   **Users can change every field in their own `users` document.** Never keep a role such as "admin", a balance or "has paid" there, because anyone could give it to themselves. Keep such values in a collection of their own, which only code on a server can change. The user may read it, and nobody can write to it from an app:
@@ -212,6 +212,20 @@ service cloud.firestore {
 - Rules do not filter a list. If the query does not ask for the user's own documents only, Firebase refuses the whole query.
 - Read [how rules are deployed](state-actions-and-data.md#firebase-firestore) first. A deploy from the wrong place can remove other rules.
 - Test signed out, and as a second user who must not see the first user's books.
+
+## Deleting an account
+
+Both stores want people to be able to delete their account in the app. `DeleteAccount()` removes the sign-in. It does not remove the books or the `users` document of this example. Afterwards the user is signed out, and the rules above no longer let the app remove them.
+
+So keep this order, after a clear question to the user:
+
+1. Delete all documents of this user, in every collection. Their uploaded photos too.
+2. Delete their document in `users`.
+3. Delete the account last.
+
+If step 3 fails because the user signed in long ago, Firebase wants a new sign-in first. Ask for that before step 1. With a lot of data, let code on a server do all three steps. FlutterFlow also has [Tagged Users](https://docs.flutterflow.io/integrations/authentication/firebase/auth-actions/) for this, but it needs a field with a *reference* to the user, and `owner` here is a text.
+
+We have not tested deleting an account. Try it with a made-up user, and look in the Firebase console whether anything is left.
 
 ## The order for a new app
 

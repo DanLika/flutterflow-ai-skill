@@ -15,10 +15,11 @@ How this page was checked: from the official pages of Apple, Google and FlutterF
 
 ## Before the first build
 
+- [ ] The checks in [before you release](before-you-release.md) are done. They look for forgotten keys and test data.
 - [ ] The app works on a **real phone**, not only in the browser. Try it without internet too.
 - [ ] No test text, empty pages or buttons that do nothing. Apple rejects unfinished apps.
 - [ ] The launcher icon has no transparent parts. Both stores refuse them, says FlutterFlow.
-- [ ] **If people can create an account, they can also delete it in the app.** Both stores ask for this, and Google also wants a web page for it ([Apple](https://developer.apple.com/help/app-review/guideline-reference/5-1-1-account-deletion), [Google](https://support.google.com/googleplay/android-developer/answer/13327111)). Switching the account off is not enough.
+- [ ] **If people can create an account, they can also delete it in the app.** Both stores ask for this, and Google also wants a web page for it ([Apple](https://developer.apple.com/help/app-review/guideline-reference/5-1-1-account-deletion), [Google](https://support.google.com/googleplay/android-developer/answer/13327111)). Switching the account off is not enough. See [deleting an account](sign-in-and-private-data.md#deleting-an-account).
 - [ ] If you offer sign-in with Google, Facebook or a similar service, Apple wants a second one that protects privacy, such as Sign in with Apple. There are exceptions ([rule 4.8](https://developer.apple.com/app-store/review/guidelines/#login-services)).
 - [ ] Digital things sold in the app (premium features, subscriptions, coins) generally use the store's own payment system. There are exceptions, and they differ between countries ([Apple 3.1.1](https://developer.apple.com/app-store/review/guidelines/#in-app-purchase), [Google](https://support.google.com/googleplay/android-developer/answer/9858738)).
 - [ ] A privacy policy is online, and its link works.

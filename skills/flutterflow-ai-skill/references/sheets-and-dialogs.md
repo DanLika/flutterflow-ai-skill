@@ -9,7 +9,7 @@ How this page was checked: these shapes were pushed to a test project with SDK 0
 | Tell something, one button | `ShowDialog.message` |
 | Yes or no, before something that cannot be undone | `ConfirmDialog` |
 | Your own design, a choice, a short form | Your own component, in a sheet or a dialog |
-| "Saved", without stopping the user | `Snackbar` |
+| "Saved", without stopping the user | `Snackbar`. From inside a sheet, [close the sheet first](silent-traps.md#a-message-is-hidden) |
 
 ## A message
 
@@ -172,7 +172,7 @@ final addSheet = app.component(
 );
 ```
 
-Read the field first, then close. In our test the new name was in the list on the page right after the sheet closed.
+Read the field first, then close. This short example saves an empty name too. To refuse it, put the field in a `Form`, as in [keyboard and forms](keyboard-and-forms.md). In our test the new name was in the list on the page right after the sheet closed.
 
 The exported code moves the sheet up by the height of the keyboard. We saw this on an iPhone simulator and on a Samsung phone. For more than two or three fields, use a page.
 
