@@ -4,7 +4,7 @@
 
 A free set of instructions for your AI coding agent. You describe the change in your own words. The agent reads your project, prepares the change, tests it and asks for your yes before it touches the real app.
 
-[![Version 0.5.0](https://img.shields.io/badge/version-0.5.0-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
+[![Version 0.6.0](https://img.shields.io/badge/version-0.6.0-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
 
 **[Install](#install)** · **[I am new to this](#i-am-new-to-this)** · **[What has been tested](TESTING.md)** · **[Example app](skills/flutterflow-ai-skill/examples/reading_list.dart)**
 
@@ -74,13 +74,14 @@ It covers pages, layout, forms, sheets, lists, images, tabs, animations, state, 
 | Email sign-in and a private Firestore list | Tested in Chrome |
 | Supabase and Cloud Functions | Tested only on our own computer |
 | Publishing to the app stores | Written from the official pages, not tested |
-| A page from a picture, and wide screens | Tested in Chrome |
+| A page from a picture, wide screens and ready-made widgets | Tested in Chrome |
+| Traps without an error message, saved data after an update | Partly seen in Chrome, the rest read in the exported code or in documentation |
 | Sign-in with Google and Apple, saving photos, notifications, RevenueCat, Stripe | Only a dry run with made-up keys. Nothing was paid or sent |
 | A real iPhone, a tablet, a screen reader, a real Figma file, Windows, large projects, signing in to the CLI through the browser, a task with Codex | Not tested yet |
 
 On Linux we tested only the installation. [TESTING.md](TESTING.md) has every test with its date.
 
-**New in 0.5.0:** sign-in with Google and Apple, photos, notifications, and payments with RevenueCat and Stripe. **New in 0.4.0:** from a picture to a page with a comparison at the end, and wide screens and accessibility. **New in 0.3.0:** how to run the app on your own computer and phone, data from an API, tabs, an introduction that is shown once, and search.
+**New in 0.6.0:** ready-made widgets such as a calendar and a carousel, traps that give no error message, and data that survives an app update. **New in 0.5.0:** sign-in with Google and Apple, photos, notifications, and payments with RevenueCat and Stripe.
 
 ## What you need
 
@@ -174,6 +175,7 @@ Start with [SKILL.md](skills/flutterflow-ai-skill/SKILL.md) and use the map:
 
 - [Pages, layout and components](skills/flutterflow-ai-skill/references/pages-and-components.md)
 - [Layout that fits every phone](skills/flutterflow-ai-skill/references/layout-that-fits.md)
+- [Ready-made widgets](skills/flutterflow-ai-skill/references/ready-made-widgets.md)
 - [Keyboard and forms](skills/flutterflow-ai-skill/references/keyboard-and-forms.md)
 - [Sheets and dialogs](skills/flutterflow-ai-skill/references/sheets-and-dialogs.md)
 - [Lists and images](skills/flutterflow-ai-skill/references/lists-and-images.md)
@@ -182,6 +184,7 @@ Start with [SKILL.md](skills/flutterflow-ai-skill/SKILL.md) and use the map:
 - [Tabs, an introduction and search](skills/flutterflow-ai-skill/references/tabs-intro-and-search.md)
 - [Animations](skills/flutterflow-ai-skill/references/animations.md)
 - [State, actions and data](skills/flutterflow-ai-skill/references/state-actions-and-data.md)
+- [Saved data and app updates](skills/flutterflow-ai-skill/references/saved-data-and-updates.md)
 - [Data from an API](skills/flutterflow-ai-skill/references/data-from-an-api.md)
 - [Sign-in and private data](skills/flutterflow-ai-skill/references/sign-in-and-private-data.md)
 - [Sign-in with Google and Apple](skills/flutterflow-ai-skill/references/google-and-apple-sign-in.md)
@@ -193,6 +196,7 @@ Start with [SKILL.md](skills/flutterflow-ai-skill/SKILL.md) and use the map:
 - [Publishing to the App Store and Google Play](skills/flutterflow-ai-skill/references/publishing-to-stores.md)
 - [Custom code](skills/flutterflow-ai-skill/references/custom-code.md)
 - [Lessons from real use](skills/flutterflow-ai-skill/references/lessons-from-real-use.md)
+- [Traps without an error message](skills/flutterflow-ai-skill/references/silent-traps.md)
 - [Troubleshooting and limits](skills/flutterflow-ai-skill/references/troubleshooting-and-limits.md)
 - [Example app](skills/flutterflow-ai-skill/examples/reading_list.dart)
 - [Example change to an existing app](skills/flutterflow-ai-skill/examples/edit_reading_list.dart)

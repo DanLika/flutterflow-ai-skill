@@ -33,6 +33,7 @@ app.ensurePage(
           onTap: [
             const UploadData(
               key: 'pickPhoto',
+              actionName: 'pickPhoto',
               source: UploadSource.gallery,
               destination: UploadDestination.localFile,
             ),
@@ -55,6 +56,7 @@ app.ensurePage(
 ```
 
 - **The next actions also run when somebody closes the window without choosing.** Our first version said "Photo chosen" then. That is why `isChosen` looks whether there is a photo.
+- **Give every upload action in the project its own `actionName`.** Without it, a second one stops the dry run with `Name for Upload Data action on ... is not unique`.
 - `localFile` keeps the photo in the open page only. It is gone when the page closes.
 - To show the photo before it is saved, add an `Image` in the editor, set its type to **Uploaded File**, and take the value from the page state `photo`. The normal commands for a script can only show a picture from an address or from the project's files.
 - The phone asks for permission to use the camera or the photos. Write in FlutterFlow, under **Settings & Integrations > Permissions**, why the app needs it. Apple rejects apps with an empty or vague reason.
@@ -100,6 +102,7 @@ app.ensurePage(
           onTap: [
             const UploadData(
               key: 'uploadPhoto',
+              actionName: 'uploadPhoto',
               source: UploadSource.gallery,
               destination: UploadDestination.firebase,
             ),

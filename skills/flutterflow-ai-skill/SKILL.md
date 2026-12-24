@@ -75,12 +75,14 @@ The second command creates the project and prints its ID. From then on, use the 
 | Something does not fit: rows, scrolling, long text, small screens | [layout-that-fits.md](references/layout-that-fits.md) |
 | A page from a picture, a screenshot or a Figma design | [from-a-picture-to-a-page.md](references/from-a-picture-to-a-page.md) |
 | Tablet, browser, screen readers, contrast | [wide-screens-and-accessibility.md](references/wide-screens-and-accessibility.md) |
+| Calendar, rating, menus, carousel, badge, progress bar and other finished widgets | [ready-made-widgets.md](references/ready-made-widgets.md) |
 | Text fields, checks, and a button above the keyboard | [keyboard-and-forms.md](references/keyboard-and-forms.md) |
 | Bottom sheets, dialogs, "are you sure?" | [sheets-and-dialogs.md](references/sheets-and-dialogs.md) |
 | Lists with add and delete, empty lists, images | [lists-and-images.md](references/lists-and-images.md) |
 | Tabs, an introduction that is shown once, search in a list | [tabs-intro-and-search.md](references/tabs-intro-and-search.md) |
 | Movement when a page opens or after a tap | [animations.md](references/animations.md) |
 | Page state, app state, actions, Firebase, API keys | [state-actions-and-data.md](references/state-actions-and-data.md) |
+| Data that stays on the phone, and what an update does to it | [saved-data-and-updates.md](references/saved-data-and-updates.md) |
 | Data from an API: loading, empty, error, try again | [data-from-an-api.md](references/data-from-an-api.md) |
 | Sign-in, and data that only its owner may see | [sign-in-and-private-data.md](references/sign-in-and-private-data.md) |
 | Sign-in with Google or Apple | [google-and-apple-sign-in.md](references/google-and-apple-sign-in.md) |
@@ -92,6 +94,7 @@ The second command creates the project and prints its ID. From then on, use the 
 | App Store and Google Play | [publishing-to-stores.md](references/publishing-to-stores.md) |
 | Custom functions, actions and widgets | [custom-code.md](references/custom-code.md) |
 | A change in a project that already has pages, shared components or custom code | [lessons-from-real-use.md](references/lessons-from-real-use.md) |
+| No error, but the app does something wrong: grey page, dead button, missing part | [silent-traps.md](references/silent-traps.md) |
 | An error message, or "can the CLI do this?" | [troubleshooting-and-limits.md](references/troubleshooting-and-limits.md) |
 | A complete small app to copy from | [reading_list.dart](examples/reading_list.dart) |
 | A complete change to an existing app | [edit_reading_list.dart](examples/edit_reading_list.dart) |
