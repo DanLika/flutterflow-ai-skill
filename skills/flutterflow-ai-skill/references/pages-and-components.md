@@ -152,7 +152,7 @@ app.bottomNav(items: [
 - **Empty list:** `empty:` and `loading:` on a ListView work only with `query:` (a database list). For a list from app state, show a text with `visible:` as above.
 - **Form:** `ValidateForm` comes first, so the other actions run only when the form is valid. `ClearTextField` empties the field after saving. Without it, a second tap on Save adds the same book again. `required: true` accepts a name made of spaces only, because the generated check looks only for an empty text.
 - **Typed text:** read it from the field with `WidgetState('TitleField', WidgetStateProperty.text)`, as above. Do not save it with `onChanged: SetState(...)` for a button. In the exported code `onChanged` waits 2 seconds after the last key, so a quick tap on the button uses old or empty text (seen 2026-12-23).
-- **Bottom navigation:** put your start page first in `app.bottomNav`. In our exported app, the app opened the first item of the bar, although another page in the bar had `isInitial: true`. A second script with `app.bottomNav` added its items to the bar and did not remove the old ones (both seen 2026-12-24).
+- **Bottom navigation:** put your start page first in `app.bottomNav`. In our exported app, the app opened the first item of the bar, although another page in the bar had `isInitial: true`. A second script with `app.bottomNav` added its items to the bar and did not remove the old ones. Removing a page also removed its item from the bar (all three seen 2026-12-24).
 - **Saved message:** look at it in light mode after the first push. In our test app, the message from the first push was white on a transparent background. In a later test project it was easy to read (2026-12-24). If yours is hard to read, set its background colour in FlutterFlow.
 - **Dark mode:** give buttons a theme colour for their text, as the Save button above does with `textColor:`. The default is one fixed colour.
 
@@ -250,7 +250,7 @@ app.editPage(ff.Pages.booksPage, (page) {
 });
 ```
 
-`findByName` works here because the same script made the row. `setExpanded` does the job of `Expanded` for a widget that already exists. We ran this as a dry run on a live test project and read the resulting page (2026-12-23). We did not push it.
+`findByName` works here because the same script made the row. `setExpanded` does the job of `Expanded` for a widget that already exists. We pushed this to a live test project and used the exported app in Chrome (2026-12-24): both buttons were equally wide, and each still opened its page.
 
 ### More about edits
 

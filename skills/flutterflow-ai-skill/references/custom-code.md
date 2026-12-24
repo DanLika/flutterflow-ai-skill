@@ -167,7 +167,7 @@ app.raw((project) {
 });
 ```
 
-The comparison is needed because FlutterFlow does not warn you when someone else has changed the code since you read it. The rest of the item stays as it is. So if the new code of a widget has a new setting, FlutterFlow does not know about it yet. Add the setting with `app.editCustomWidget(ff.CustomWidgets.progressDots, (widget) => widget.ensureParam('total', int_, defaultValue: 0));`. We ran both shapes as dry runs on a live test project (2026-12-23). Do a dry run, ask the user before the push, and read the code back afterwards. To go back, push the saved copy the same way.
+The comparison is needed because FlutterFlow does not warn you when someone else has changed the code since you read it. The rest of the item stays as it is. So if the new code of a widget has a new setting, FlutterFlow does not know about it yet. Add the setting with `app.editCustomWidget(ff.CustomWidgets.progressDots, (widget) => widget.ensureParam('total', int_, defaultValue: 0));`. A widget that is already on a page does not get the `defaultValue`: in our exported app its new setting stayed empty. So handle the empty value in the code (`widget.total ?? 0`), and set the value on the page where you need another one. We pushed both shapes to a live test project and used the exported app (2026-12-24). Do a dry run, ask the user before the push, and read the code back afterwards. To go back, push the saved copy the same way.
 
 The old code alone does not remove a setting that you added. First remove its value from every place that uses the widget. Then, together with the old code, pass the live list without that one setting. Here `live` is the widget from `listCustomWidgets(project)`:
 

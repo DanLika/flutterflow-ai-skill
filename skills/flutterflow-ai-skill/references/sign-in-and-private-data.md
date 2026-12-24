@@ -36,35 +36,43 @@ final signIn = app.page(
   'SignInPage',
   route: '/sign-in',
   body: Scaffold(
-    body: Column(spacing: 12, children: [
-      TextField(
-        name: 'EmailField',
-        label: 'Email',
-        keyboard: Keyboard.email,
+    body: Container(
+      padding: 16,
+      child: Column(
+        spacing: 12,
+        children: [
+          TextField(
+            name: 'EmailField',
+            label: 'Email',
+            keyboard: Keyboard.email,
+          ),
+          TextField(
+            name: 'PasswordField',
+            label: 'Password',
+            obscureText: true,
+          ),
+          Button(
+            'Sign in',
+            name: 'SignInButton',
+            height: 48,
+            onTap: LoginEmailPassword(
+              WidgetState('EmailField', WidgetStateProperty.text),
+              WidgetState('PasswordField', WidgetStateProperty.text),
+            ),
+          ),
+          Button(
+            'Create account',
+            name: 'SignUpButton',
+            height: 48,
+            onTap: SignupEmailPassword(
+              WidgetState('EmailField', WidgetStateProperty.text),
+              WidgetState('PasswordField', WidgetStateProperty.text),
+              confirmPassword: WidgetState('PasswordField', WidgetStateProperty.text),
+            ),
+          ),
+        ],
       ),
-      TextField(
-        name: 'PasswordField',
-        label: 'Password',
-        obscureText: true,
-      ),
-      Button(
-        'Sign in',
-        name: 'SignInButton',
-        onTap: LoginEmailPassword(
-          WidgetState('EmailField', WidgetStateProperty.text),
-          WidgetState('PasswordField', WidgetStateProperty.text),
-        ),
-      ),
-      Button(
-        'Create account',
-        name: 'SignUpButton',
-        onTap: SignupEmailPassword(
-          WidgetState('EmailField', WidgetStateProperty.text),
-          WidgetState('PasswordField', WidgetStateProperty.text),
-          confirmPassword: WidgetState('PasswordField', WidgetStateProperty.text),
-        ),
-      ),
-    ]),
+    ),
   ),
 );
 
@@ -73,31 +81,43 @@ final myBooks = app.page(
   route: '/my-books',
   isInitial: true,
   body: Scaffold(
-    body: Column(children: [
-      Expanded(
-        ListView(
-          query: FirestoreQuery(
-            books,
-            where: {'owner': const AuthUser(AuthUserField.userId)},
-            orderBy: FirestoreOrderBy('created', descending: true),
-            limit: 20,
+    body: Container(
+      padding: 16,
+      child: Column(
+        spacing: 12,
+        children: [
+          Expanded(
+            ListView(
+              query: FirestoreQuery(
+                books,
+                where: {'owner': const AuthUser(AuthUserField.userId)},
+                orderBy: FirestoreOrderBy('created', descending: true),
+                limit: 20,
+              ),
+              loading: loading(),
+              empty: empty(),
+              itemBuilder: (book) => Text(book['title']),
+            ),
           ),
-          loading: loading(),
-          empty: empty(),
-          itemBuilder: (book) => Text(book['title']),
-        ),
+          Button(
+            'Add a book',
+            name: 'AddButton',
+            height: 48,
+            onTap: FirestoreCreate(books, fields: {
+              'title': 'New book',
+              'owner': const AuthUser(AuthUserField.userId),
+              'created': Global(GlobalProperty.currentTimestamp),
+            }),
+          ),
+          Button(
+            'Sign out',
+            name: 'SignOutButton',
+            height: 48,
+            onTap: const Logout(),
+          ),
+        ],
       ),
-      Button(
-        'Add a book',
-        name: 'AddButton',
-        onTap: FirestoreCreate(books, fields: {
-          'title': 'New book',
-          'owner': const AuthUser(AuthUserField.userId),
-          'created': Global(GlobalProperty.currentTimestamp),
-        }),
-      ),
-      Button('Sign out', name: 'SignOutButton', onTap: const Logout()),
-    ]),
+    ),
   ),
 );
 

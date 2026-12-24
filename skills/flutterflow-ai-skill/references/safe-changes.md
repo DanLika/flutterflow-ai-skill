@@ -72,7 +72,7 @@ These steps come from the FlutterFlow documentation. We have not tested them.
 
 Restoring also removes everything that was done after that commit, including other people's work. For one small change, a second push that puts the old value back is often better. We tested that on a live project (2026-12-23).
 
-**To take back a page that you added,** first remove every button that opens it, then remove the page with `app.removePage('AboutPage')`. Both can be in one script. If a button still opens the page, the dry run stops with `Navigate action for ... set to page that doesn't exist`. We ran this as a dry run only. Do not remove a page that is the start page or the sign-in page.
+**To take back a page that you added,** first remove every button that opens it, then remove the page with `app.removePage('AboutPage')`. Both can be in one script. If a button still opens the page, the dry run stops with `Navigate action for ... set to page that doesn't exist`. We removed two pages from a live test project, and the rest of the app still worked (2026-12-24). No button opened those pages. Removing the button in the same script was a dry run only. Do not remove a page that is the start page or the sign-in page. For the start page, the dry run stops with `Entry Page is not an existing page in the project`.
 
 Automatic snapshots are another way back, but they do not last long ([docs](https://docs.flutterflow.io/collaboration/saving-versioning), read 2026-12-22):
 
