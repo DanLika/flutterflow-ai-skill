@@ -4,7 +4,7 @@
 
 A free set of instructions for your AI coding agent. You describe the change in your own words. The agent reads your project, prepares the change, tests it and asks for your yes before it touches the real app.
 
-[![Version 0.1.10](https://img.shields.io/badge/version-0.1.10-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
+[![Version 0.1.11](https://img.shields.io/badge/version-0.1.11-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
 
 **[Install](#install)** · **[I am new to this](#i-am-new-to-this)** · **[What has been tested](TESTING.md)** · **[Example app](skills/flutterflow-ai-skill/examples/reading_list.dart)**
 

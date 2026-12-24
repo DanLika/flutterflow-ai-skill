@@ -54,6 +54,7 @@ final signIn = app.page(
           Button(
             'Sign in',
             name: 'SignInButton',
+            width: double.infinity,
             height: 48,
             onTap: LoginEmailPassword(
               WidgetState('EmailField', WidgetStateProperty.text),
@@ -63,6 +64,7 @@ final signIn = app.page(
           Button(
             'Create account',
             name: 'SignUpButton',
+            width: double.infinity,
             height: 48,
             onTap: SignupEmailPassword(
               WidgetState('EmailField', WidgetStateProperty.text),
@@ -102,6 +104,7 @@ final myBooks = app.page(
           Button(
             'Add a book',
             name: 'AddButton',
+            width: double.infinity,
             height: 48,
             onTap: FirestoreCreate(books, fields: {
               'title': 'New book',
@@ -112,6 +115,7 @@ final myBooks = app.page(
           Button(
             'Sign out',
             name: 'SignOutButton',
+            width: double.infinity,
             height: 48,
             onTap: const Logout(),
           ),

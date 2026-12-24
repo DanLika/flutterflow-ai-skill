@@ -32,6 +32,7 @@ void addAboutPage(App app) {
             Button(
               'Back',
               name: 'BackButton',
+              width: double.infinity,
               height: 48,
               onTap: NavigateBack(navigateToRootPageOnFailure: true),
             ),
@@ -44,10 +45,18 @@ void addAboutPage(App app) {
   // Stops the script if there is no such widget, or more than one.
   final addButton = ff.Pages.booksPage.widgets.byText('Add a book').single;
 
+  // The two buttons sit in a Column here. In a Row, this width makes the whole
+  // row disappear. See "Move existing widgets" in pages-and-components.md.
   app.editPage(ff.Pages.booksPage, (page) {
     page.ensureInsertedAfter(
       addButton,
-      Button('About', name: 'AboutButton', height: 48, onTap: Navigate('AboutPage')),
+      Button(
+        'About',
+        name: 'AboutButton',
+        width: double.infinity,
+        height: 48,
+        onTap: Navigate('AboutPage'),
+      ),
     );
   });
 }

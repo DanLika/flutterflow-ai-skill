@@ -45,8 +45,8 @@ Button(
 - **Do not use a Checkbox to change its own item in a list of your own data type.** In the exported app, with a list in app state, it showed a tick after the second tap, although the saved value was *not finished* (tested 2026-12-23). The exported code remembers the tick by the content of the item, so expect the same in page state. Use two icon buttons with `visible:`, as in the [example app](../examples/reading_list.dart).
 - **Give a page its own Back button.** In light mode the automatic arrow of `AppBar` was white on an almost white bar in our exported app. Add a Back button to the page, or set the colour of the arrow in FlutterFlow.
 - **Use `spacing:`** on a Column, Row or ListView for the gaps. You do not need empty boxes between items.
-- **Do not set a fixed width for a full-width button.** Use `width: double.infinity`. Not directly inside a Row: there, wrap the button in `Expanded`. The dry run accepts the wrong version, but the page breaks when it runs.
-- **Give a button a height.** Without one, the buttons of our example app were only 28 pixels high in a web browser, which is hard to hit with a finger (measured 2026-12-24). `height: 48` is a good size.
+- **Do not set a fixed width for a full-width button.** Use `width: double.infinity`. Not directly inside a Row: there, wrap the button in `Expanded`. The dry run accepts the wrong version, but the page breaks when it runs: in our test, both buttons in the row disappeared (2026-12-24). So before you insert a button next to another one, look with `inspect` whether they are in a Row or a Column.
+- **Give a button a height.** Without one, the buttons of our example app were only 28 pixels high in a web browser, which is hard to hit with a finger (measured 2026-12-24). `height: 48` is a good size. Give it a width too, such as `width: double.infinity`. Without one, the button was only as wide as its text, and the text touched the edges.
 
 A dry run does not measure the screen. Look at the page in FlutterFlow at a small and a large phone size, with long text.
 
@@ -251,6 +251,21 @@ app.editPage(ff.Pages.booksPage, (page) {
 ```
 
 `findByName` works here because the same script made the row. `setExpanded` does the job of `Expanded` for a widget that already exists. We pushed this to a live test project and used the exported app in Chrome (2026-12-24): both buttons were equally wide, and each still opened its page.
+
+**To add a new button to a row that already exists,** insert it without `width:` and make it `Expanded` in the same script (same import as above). `ensureInsertedAfter` does not accept `Expanded(Button(...))`. We pushed this shape and used it in Chrome (2026-12-24):
+
+```dart
+app.editPage(ff.Pages.booksPage, (page) {
+  page.ensureInsertedAfter(
+    page.findByKey(addButton.key),
+    Button('Help', name: 'HelpButton', height: 48, onTap: Navigate(ff.Pages.addBookPage)),
+  );
+  page.mutateNode(
+    page.findByName('HelpButton'),
+    (node) => setExpanded(node, flex: 1),
+  );
+});
+```
 
 ### More about edits
 
