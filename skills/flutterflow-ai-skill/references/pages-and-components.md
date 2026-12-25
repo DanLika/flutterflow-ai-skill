@@ -222,7 +222,7 @@ Then make one change:
 app.editPage(ff.Pages.booksPage, (page) {
   // Pick one of these.
   page.update(addButton, (patch) => patch.text('Add a new book'));
-  page.update(addButton, (patch) => patch.color(Colors.secondary));
+  page.update(addButton, (patch) => patch.color(Colors.primary));
   page.ensureInsertedAfter(addButton, Text('Tap a box when you finish.', name: 'HintText'));
   page.ensureRemoved(addButton);
   page.ensureActions(

@@ -149,7 +149,7 @@ app.ensurePage(
 
 The first three actions forget the photo from before. Without them, somebody who cancels, or picks a file that is refused, would still see "Ready" and could upload the old photo. `isChosen` is the same function as on the photos page. FlutterFlow shows its own message **Success!** after the choice. It only means that the photo was chosen. Nothing was uploaded yet.
 
- Now add the upload in the editor. The script's `UploadData` can only send a photo that the user picks in that step, not one from the page state.
+Now add the upload in the editor. The script's `UploadData` can only send a photo that the user picks in that step, not one from the page state.
 
 1. Select `UploadItemPhotoButton` and add the action **Upload/Save Media**.
 2. Set **Upload Type** to Firebase or Supabase, and **File Type** to **Uploaded File**.

@@ -1,6 +1,6 @@
 # What has been tested
 
-This page belongs to version 0.8.2 of the [FlutterFlow AI skill](README.md).
+This page belongs to version 0.8.3 of the [FlutterFlow AI skill](README.md).
 
 New to words like CLI, workspace or push? They are explained in [Getting started](skills/flutterflow-ai-skill/references/getting-started.md#words-you-will-meet).
 
@@ -24,7 +24,7 @@ New to words like CLI, workspace or push? They are explained in [Getting started
 | Name, optional email, list and "delete?" question on one page, new in 0.2.1 | A fresh agent got a beginner's request and only this skill. Its first script passed the dry run at the first try. It also named the points where the guides were unclear, and version 0.2.1 corrects them. We pushed the shorter example that is now in the forms guide and used it on the simulator (2026-12-24): no name, a wrong email, no email, a good email, cancel, delete, and opening the app again. All worked. |
 | Deleting an account, new in 0.7.2 | Tested 2026-12-24 in Chrome with the Firebase emulators and made-up users. A wrong password deleted nothing. The right one removed the books, the `users` document and the account, also with 852 books, and another user kept everything. On 2026-12-25 we pushed the page and pressed its buttons in the exported app, also with the emulators: cancel, a wrong password and the right one all did what they should. A wrong and the right password also worked on an iPhone simulator. Not tested on a real phone or with a real Firebase project. |
 | Animations and other settings in one script, corrected in 0.8.1 | Tested 2026-12-25: a new page with three animation effects was pushed to a live test project with one script, the exported code has them, and the animation after a tap was seen in Chrome. For a new app, the same script passed only a dry run. The guide said before that two pushes are needed. |
-| From a list to one item, new in 0.8.0 | Tested 2026-12-25 in the exported app in Chrome: 16 checks with adding, wrong values, searching, changing, cancelling, deleting and opening the app again. The Back button, the filter and sharing worked too. The main steps were repeated on an iPhone simulator. Not tested on a real phone. |
+| From a list to one item, new in 0.8.0 | Tested 2026-12-25 in the exported app in Chrome: 16 checks with adding, wrong values, searching, changing, cancelling, deleting and opening the app again. The Back button, the filter and sharing worked too. The main steps were repeated on an iPhone simulator. The new look of the Delete button in 0.8.3 passed only a dry run. Not tested on a real phone. |
 | Adding a field to a data type with a script, new in 0.8.0 | Tested 2026-12-25 on a live test project and in Chrome. Old rows stayed. An old button erased the new value, and the guide now warns about it. |
 | Two beginners' requests, new in 0.8.0 | Two fresh AI agents got only this skill, one for a new app and one for changing an existing app. Both scripts passed the dry run in the end. The points where the guides were unclear or wrong are corrected in 0.8.0. |
 | The Supabase `users` table, new in 0.7.2 | The rules ran on a local Postgres database: ten checks passed, and six of them failed without the rules, as they should. Not tested in a real Supabase project. |
