@@ -65,6 +65,8 @@ app.ensurePage(
 
 Firebase Storage needs the Blaze plan, also for a small amount ([docs](https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024)). The free amount exists only for files stored in three places in the United States: `us-central1`, `us-east1` and `us-west1`. Files stored in Europe can cost money from the first one. You choose the place once, so check the price before. This part passed only a dry run.
 
+The app needs sign-in first, with a document for each user: `autoCreateUserDocument: true` and `userCollectionName: 'users'` in `app.firebaseAuth` ([sign-in](sign-in-and-private-data.md)). Without them, the script stops with `requires Firebase auth with a configured user document collection`.
+
 ```dart
 final users = app.collection(
   'users',
@@ -122,10 +124,19 @@ app.ensurePage(
     ),
   ),
 );
+
+app.raw((project) {
+  setPageRequiresAuth(project, pageName: 'ProfilePhotoPage', requiresAuth: true);
+  final id = project.backend.collections.entries
+      .singleWhere((e) => e.value.identifier.name == 'users')
+      .key;
+  final rules = project.backend.ensureFirestore().ensureRules().collectionRules;
+  rules[id] = (rules[id]?.deepCopy() ?? CollectionRules())..isExcluded = true;
+});
 ```
 
 - **A photo can contain the place where it was taken.** This example uploads the original file. If other people can open the photos, first make a [clean copy](photo-privacy.md).
-- **The `users` collection holds email addresses and phone numbers.** A new collection can be open to everybody. Before real people use the app, close it: follow [Close the page and the open rule](sign-in-and-private-data.md#close-the-page-and-the-open-rule) with `['users']` in the list, and use the `users` part of [the rule that protects the data](sign-in-and-private-data.md#the-rule-that-protects-the-data).
+- **The `users` collection holds email addresses and phone numbers.** The last part of the script closes it, so FlutterFlow never makes a rule that opens it to everybody. It needs the import from [close the page and the open rule](sign-in-and-private-data.md#close-the-page-and-the-open-rule). Then the user must publish the `users` part of [the rule that protects the data](sign-in-and-private-data.md#the-rule-that-protects-the-data). Without it, Firebase refuses to read and save these documents.
 - **The `If` is important.** Without it, somebody who opens the window and closes it again would save an empty address, and their old photo would be gone from the profile.
 - `users` is the collection with one document for each user. FlutterFlow wants these six fields in it: `email`, `display_name`, `photo_url`, `uid`, `created_time` and `phone_number`, and `photo_url` must have the type `imagePath`. The dry run names what is missing. If the project already has the collection, use it and do not declare it again.
 - Set a maximum width, height and quality in the editor, in the settings of the upload action. A photo from a phone can be many megabytes, and every view costs data.

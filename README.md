@@ -4,9 +4,9 @@
 
 A free set of instructions for your AI coding agent. You describe the change in your own words. The agent reads your project, prepares the change, tests it and asks for your yes before it touches the real app.
 
-[![Version 0.8.6](https://img.shields.io/badge/version-0.8.6-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
+[![Version 0.8.7](https://img.shields.io/badge/version-0.8.7-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
 
-**[Install](#install)** · **[I am new to this](#i-am-new-to-this)** · **[What has been tested](TESTING.md)** · **[Example app](skills/flutterflow-ai-skill/examples/reading_list.dart)**
+**[Install](#install)** · **[I am new to this](#i-am-new-to-this)** · **[All guides](#all-guides)** · **[What has been tested](TESTING.md)** · **[Contribute](CONTRIBUTING.md)**
 
 ## See it work
 
@@ -46,7 +46,8 @@ Write it the way you would tell a person. For example:
 - "I want a page where I can write down guests for my party: name and email, email doesn't have to be filled in. I see the list, I can delete a guest but it should ask me first if I am sure."
 - "The keyboard covers the Send button. Fix it."
 - "Let the title on my first page fade in."
-- "Let people sign in with email, and show each person only their own books."
+- "I want to write down what I spend and see the total of this month."
+- "Let people sign in with email and write private notes. Nobody else may see them."
 - "Is my app ready for the App Store? Give me a list of what is missing."
 
 We gave the first request to a fresh agent that could read only this skill. Its first script passed the test run. The page in the [forms guide](skills/flutterflow-ai-skill/references/keyboard-and-forms.md#a-field-that-may-stay-empty-with-a-list-on-the-same-page) comes from that test, and it worked on an iPhone simulator.
@@ -72,6 +73,8 @@ It covers pages, layout, forms, sheets, lists, images, tabs, animations, state, 
 | Layout, forms, sheets, lists and animations | Tested in Chrome, and partly on an iPhone simulator and an Android phone |
 | Data from an API, tabs, an introduction, search | Tested on an Android phone, the last corrections only in Chrome |
 | Email sign-in and a private Firestore list | Tested in Chrome |
+| Private notes: add, open, change, delete, and the rule that keeps others out | Tested in Chrome with a local copy of Firebase |
+| Money, dates and totals | Tested in Chrome |
 | Supabase and Cloud Functions | Tested only on our own computer |
 | Publishing to the app stores | Written from the official pages, not tested |
 | A page from a picture, wide screens and ready-made widgets | Tested in Chrome |
@@ -83,7 +86,7 @@ It covers pages, layout, forms, sheets, lists, images, tabs, animations, state, 
 
 On Linux we tested only the installation. [TESTING.md](TESTING.md) has every test with its date.
 
-**New in 0.8.6:** private data is closed from the first push, a guide for private notes, and words under the icons of the bottom menu. **New in 0.8.5:** a guide for money, dates and totals. All changes are on the [releases page](https://github.com/DanLika/flutterflow-ai-skill/releases).
+**New in 0.8.7:** a better overview on this page, and the photo example closes its user data from the first push. **New in 0.8.6:** private data is closed from the first push, and a guide for private notes. All changes are on the [releases page](https://github.com/DanLika/flutterflow-ai-skill/releases).
 
 ## What you need
 
@@ -173,43 +176,79 @@ First [install the CLI](skills/flutterflow-ai-skill/references/getting-started.m
 
 ### I know FlutterFlow and Dart well
 
-Start with [SKILL.md](skills/flutterflow-ai-skill/SKILL.md) and use the map:
+Start with [SKILL.md](skills/flutterflow-ai-skill/SKILL.md), the file that the agent reads first. Then use the list of [all guides](#all-guides).
 
-- [Pages, layout and components](skills/flutterflow-ai-skill/references/pages-and-components.md)
-- [Layout that fits every phone](skills/flutterflow-ai-skill/references/layout-that-fits.md)
-- [Reusing components](skills/flutterflow-ai-skill/references/reusing-components.md)
-- [Ready-made widgets](skills/flutterflow-ai-skill/references/ready-made-widgets.md)
-- [Keyboard and forms](skills/flutterflow-ai-skill/references/keyboard-and-forms.md)
-- [Sheets and dialogs](skills/flutterflow-ai-skill/references/sheets-and-dialogs.md)
-- [Lists and images](skills/flutterflow-ai-skill/references/lists-and-images.md)
+## All guides
+
+The agent opens the right guide by itself. You can read them too. They are written for beginners.
+
+**Start here**
+
+- [Getting started](skills/flutterflow-ai-skill/references/getting-started.md): the words, the tools and your first check
+- [Safe changes](skills/flutterflow-ai-skill/references/safe-changes.md): dry run, push, check and undo
+
+**Screens**
+
+- [Pages, layout and components](skills/flutterflow-ai-skill/references/pages-and-components.md): the parts of a first app
+- [Layout that fits every phone](skills/flutterflow-ai-skill/references/layout-that-fits.md): small screens and long text
+- [Keyboard and forms](skills/flutterflow-ai-skill/references/keyboard-and-forms.md): fields, checks and messages
+- [Sheets and dialogs](skills/flutterflow-ai-skill/references/sheets-and-dialogs.md): with "are you sure?"
+- [Lists and images](skills/flutterflow-ai-skill/references/lists-and-images.md): add, delete and empty lists
+- [Tabs, an introduction and search](skills/flutterflow-ai-skill/references/tabs-intro-and-search.md)
+- [Ready-made widgets](skills/flutterflow-ai-skill/references/ready-made-widgets.md): calendar, rating, menus and more
+- [Reusing components](skills/flutterflow-ai-skill/references/reusing-components.md): the same part on several pages
+- [Animations](skills/flutterflow-ai-skill/references/animations.md)
 - [From a picture or Figma to a page](skills/flutterflow-ai-skill/references/from-a-picture-to-a-page.md)
 - [Wide screens and accessibility](skills/flutterflow-ai-skill/references/wide-screens-and-accessibility.md)
-- [From a list to one item: open, change, delete](skills/flutterflow-ai-skill/references/from-a-list-to-one-item.md)
-- [Money, dates and totals](skills/flutterflow-ai-skill/references/money-and-dates.md)
-- [Tabs, an introduction and search](skills/flutterflow-ai-skill/references/tabs-intro-and-search.md)
-- [Animations](skills/flutterflow-ai-skill/references/animations.md)
+
+**Actions and data**
+
+- [From a list to one item](skills/flutterflow-ai-skill/references/from-a-list-to-one-item.md): open, change and delete
+- [Money, dates and totals](skills/flutterflow-ai-skill/references/money-and-dates.md): the sum of this month, and what is due today
 - [Actions and navigation](skills/flutterflow-ai-skill/references/actions-and-navigation.md)
-- [State, actions and data](skills/flutterflow-ai-skill/references/state-actions-and-data.md)
-- [Saved data and app updates](skills/flutterflow-ai-skill/references/saved-data-and-updates.md)
-- [Data from an API](skills/flutterflow-ai-skill/references/data-from-an-api.md)
-- [Sign-in and private data](skills/flutterflow-ai-skill/references/sign-in-and-private-data.md)
-- [Private notes: add, open, change and delete in Firestore](skills/flutterflow-ai-skill/references/private-notes.md)
-- [Deleting an account and its data](skills/flutterflow-ai-skill/references/deleting-an-account.md)
-- [Sign-in with Google and Apple](skills/flutterflow-ai-skill/references/google-and-apple-sign-in.md)
-- [Photos and notifications](skills/flutterflow-ai-skill/references/photos-and-notifications.md)
-- [Photos without hidden details](skills/flutterflow-ai-skill/references/photo-privacy.md)
-- [Payments: RevenueCat and Stripe](skills/flutterflow-ai-skill/references/payments.md)
+- [State, actions and data](skills/flutterflow-ai-skill/references/state-actions-and-data.md): what to keep where
+- [Saved data and app updates](skills/flutterflow-ai-skill/references/saved-data-and-updates.md): so that an update loses nothing
+- [Data from an API](skills/flutterflow-ai-skill/references/data-from-an-api.md): loading, empty and error
 - [Supabase](skills/flutterflow-ai-skill/references/supabase.md)
 - [Cloud Functions](skills/flutterflow-ai-skill/references/cloud-functions.md)
+
+**Users and privacy**
+
+- [Sign-in and private data](skills/flutterflow-ai-skill/references/sign-in-and-private-data.md): and the rule that protects it
+- [Private notes](skills/flutterflow-ai-skill/references/private-notes.md): add, open, change and delete in Firestore, and each user sees only their own
+- [Sign-in with Google and Apple](skills/flutterflow-ai-skill/references/google-and-apple-sign-in.md)
+- [Deleting an account and its data](skills/flutterflow-ai-skill/references/deleting-an-account.md)
+- [Photos and notifications](skills/flutterflow-ai-skill/references/photos-and-notifications.md)
+- [Photos without hidden details](skills/flutterflow-ai-skill/references/photo-privacy.md): such as the place
+
+**Run and publish**
+
 - [Run the app on your own computer](skills/flutterflow-ai-skill/references/run-on-your-computer.md)
-- [Before you release](skills/flutterflow-ai-skill/references/before-you-release.md)
+- [Before you release](skills/flutterflow-ai-skill/references/before-you-release.md): a list of checks
 - [Publishing to the App Store and Google Play](skills/flutterflow-ai-skill/references/publishing-to-stores.md)
-- [Custom code](skills/flutterflow-ai-skill/references/custom-code.md)
-- [Lessons from real use](skills/flutterflow-ai-skill/references/lessons-from-real-use.md)
+- [Payments: RevenueCat and Stripe](skills/flutterflow-ai-skill/references/payments.md)
+
+**Code and problems**
+
+- [Custom code](skills/flutterflow-ai-skill/references/custom-code.md): functions, actions and widgets of your own
 - [Traps without an error message](skills/flutterflow-ai-skill/references/silent-traps.md)
+- [Lessons from real use](skills/flutterflow-ai-skill/references/lessons-from-real-use.md)
 - [Troubleshooting and limits](skills/flutterflow-ai-skill/references/troubleshooting-and-limits.md)
-- [Example app](skills/flutterflow-ai-skill/examples/reading_list.dart)
+
+**Complete scripts**
+
+- [Example app](skills/flutterflow-ai-skill/examples/reading_list.dart): a small reading list
 - [Example change to an existing app](skills/flutterflow-ai-skill/examples/edit_reading_list.dart)
+
+## What is in this repository
+
+| File or folder | What it is |
+|---|---|
+| [skills/flutterflow-ai-skill](skills/flutterflow-ai-skill) | The skill. This is the only folder that you install |
+| [SKILL.md](skills/flutterflow-ai-skill/SKILL.md) in it | The rules for the agent, and the list of what to read for which task |
+| [TESTING.md](TESTING.md) | Every test with its date, and what we did not test |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to report a mistake or send a correction, also for beginners |
+| [LICENSE](LICENSE) | MIT: free to use, change and share |
 
 ## What it does not do
 
