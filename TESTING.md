@@ -1,6 +1,6 @@
 # What has been tested
 
-This page belongs to version 0.8.3 of the [FlutterFlow AI skill](README.md).
+This page belongs to version 0.8.4 of the [FlutterFlow AI skill](README.md).
 
 New to words like CLI, workspace or push? They are explained in [Getting started](skills/flutterflow-ai-skill/references/getting-started.md#words-you-will-meet).
 
@@ -26,6 +26,7 @@ New to words like CLI, workspace or push? They are explained in [Getting started
 | Animations and other settings in one script, corrected in 0.8.1 | Tested 2026-12-25: a new page with three animation effects was pushed to a live test project with one script, the exported code has them, and the animation after a tap was seen in Chrome. For a new app, the same script passed only a dry run. The guide said before that two pushes are needed. |
 | From a list to one item, new in 0.8.0 | Tested 2026-12-25 in the exported app in Chrome: 16 checks with adding, wrong values, searching, changing, cancelling, deleting and opening the app again. The Back button, the filter and sharing worked too. The main steps were repeated on an iPhone simulator. The new look of the Delete button in 0.8.3 passed only a dry run. Not tested on a real phone. |
 | Adding a field to a data type with a script, new in 0.8.0 | Tested 2026-12-25 on a live test project and in Chrome. Old rows stayed. An old button erased the new value, and the guide now warns about it. |
+| One more review of every page, new in 0.8.4 | Done 2026-12-25 by an AI. A program checked the names and options in almost all code examples and found no wrong one, and all external links opened. The changed first example passed a dry run. |
 | Two beginners' requests, new in 0.8.0 | Two fresh AI agents got only this skill, one for a new app and one for changing an existing app. Both scripts passed the dry run in the end. The points where the guides were unclear or wrong are corrected in 0.8.0. |
 | The Supabase `users` table, new in 0.7.2 | The rules ran on a local Postgres database: ten checks passed, and six of them failed without the rules, as they should. Not tested in a real Supabase project. |
 | A second review of every page, new in 0.7.1 | Done 2026-12-24 by separate AI reviewers, for private data and for mistakes. They found nothing private. Version 0.7.1 corrects what they found in the older guides. The rules for `books`, `users` and `roles` then ran again in the Firestore emulator with 28 requests, also from strangers and other users, and every answer was right. Secrets in a Firebase function were not tested. |

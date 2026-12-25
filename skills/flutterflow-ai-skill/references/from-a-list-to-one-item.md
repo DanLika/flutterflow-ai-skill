@@ -321,7 +321,7 @@ app.ensurePage(
 - **`maxLines: 1`** keeps a name on one line. Without it, the Enter key starts a new line in the field.
 - **A text field has no start value in a script.** `SetFormField` fills it when the page opens.
 - **The new item replaces the whole old one.** Write every field of the data type in `Struct(...)`, also the ones that this page does not change. A field that you leave out is lost.
-- **The Delete button is not red.** White letters on FlutterFlow's own red have a contrast of only 3.1 to 1, and small text needs at least 4.5 to 1. The word and the question say what happens.
+- **The Delete button is not red.** White letters on FlutterFlow's own red have a contrast of only 3.1 to 1, and small text needs at least 4.5 to 1. The word and the question say what happens. The red message on a light page has the same problem, and [this line](keyboard-and-forms.md#a-field-that-may-stay-empty-with-a-list-on-the-same-page) gives a darker red.
 - **Look for -1 before you change or delete.** It means that the item is no longer there.
 - The page never keeps the place of the plant. It looks for it again at the moment of the tap.
 

@@ -46,9 +46,9 @@ final dynamic loadGreeting = app.customAction(
   args: {'name': string},
   returns: string,
   code: r"""
-Future<String> loadGreeting(String name) async {
+Future<String> loadGreeting(String? name) async {
   await Future<void>.delayed(const Duration(milliseconds: 200));
-  return 'Hello, $name';
+  return 'Hello, ${name ?? 'reader'}';
 }
 """,
   description: 'Builds a greeting after a short wait.',
@@ -67,6 +67,8 @@ onTap: [
   UpdateAppState.set('greeting', ActionOutput('greetingResult')),
 ],
 ```
+
+Write `String? name` with the question mark, and say what happens when the value is empty.
 
 If the code needs a package, put the `import` lines at the top of `code:`.
 

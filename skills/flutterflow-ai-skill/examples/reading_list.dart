@@ -85,7 +85,7 @@ void buildReadingList(App app) {
             // The form shows its own message under the field when it is empty.
             Form(
               name: 'BookForm',
-              child: TextField(name: 'titleInput', hint: 'Book title', required: true),
+              child: TextField(name: 'titleInput', label: 'Book title', required: true),
             ),
             Button(
               'Save',

@@ -177,7 +177,7 @@ app.raw((project) {
 });
 ```
 
-`setPageRequiresAuth` needs the import from [close the page](sign-in-and-private-data.md#close-the-page-and-the-open-rule). With it, the app should go to the sign-in page by itself when the account is gone. Add a button to this page from a page that users already have, for example the settings.
+`setPageRequiresAuth` needs the import from [close the page](sign-in-and-private-data.md#close-the-page-and-the-open-rule). With it, the app should go to the sign-in page by itself when the account is gone. Add a button to this page from a page that users already have, for example the settings. The red message is hard to read on a light page. [This line](keyboard-and-forms.md#a-field-that-may-stay-empty-with-a-list-on-the-same-page) gives a darker red.
 
 ## What it cannot do
 

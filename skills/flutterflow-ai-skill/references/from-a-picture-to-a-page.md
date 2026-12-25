@@ -65,10 +65,10 @@ app.ensurePage(
             children: [
               Text('Reading goal', style: Styles.headlineMedium),
               Text(
-              '4 of 12 books this year',
-              style: Styles.bodyMedium,
-              color: Colors.secondaryText,
-            ),
+                '4 of 12 books this year',
+                style: Styles.bodyMedium,
+                color: Colors.secondaryText,
+              ),
             ],
           ),
           Container(
@@ -90,9 +90,9 @@ app.ensurePage(
                   color: Colors.custom('brick'),
                 ),
                 Text(
-                'You are one book behind your plan.',
-                style: Styles.bodyMedium,
-              ),
+                  'You are one book behind your plan.',
+                  style: Styles.bodyMedium,
+                ),
               ],
             ),
           ),

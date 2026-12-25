@@ -66,9 +66,9 @@ app.ensurePage(
           width: double.infinity,
           height: 48,
           visible: Not(CustomFunction(
-              hasPro,
-              args: {'entitlements': RevenueCat(RevenueCatField.entitlementIds)},
-            )),
+            hasPro,
+            args: {'entitlements': RevenueCat(RevenueCatField.entitlementIds)},
+          )),
           onTap: [
             ProtoAction(
               internal.Actions.revenueCatShowPaywall(
