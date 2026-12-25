@@ -1,6 +1,6 @@
 # What has been tested
 
-This page belongs to version 0.8.5 of the [FlutterFlow AI skill](README.md).
+This page belongs to version 0.8.6 of the [FlutterFlow AI skill](README.md).
 
 New to words like CLI, workspace or push? They are explained in [Getting started](skills/flutterflow-ai-skill/references/getting-started.md#words-you-will-meet).
 
@@ -26,6 +26,9 @@ New to words like CLI, workspace or push? They are explained in [Getting started
 | Animations and other settings in one script, corrected in 0.8.1 | Tested 2026-12-25: a new page with three animation effects was pushed to a live test project with one script, the exported code has them, and the animation after a tap was seen in Chrome. For a new app, the same script passed only a dry run. The guide said before that two pushes are needed. |
 | From a list to one item, new in 0.8.0 | Tested 2026-12-25 in the exported app in Chrome: 16 checks with adding, wrong values, searching, changing, cancelling, deleting and opening the app again. The Back button, the filter and sharing worked too. The main steps were repeated on an iPhone simulator. The new look of the Delete button in 0.8.3 passed only a dry run. Not tested on a real phone. |
 | Adding a field to a data type with a script, new in 0.8.0 | Tested 2026-12-25 on a live test project and in Chrome. Old rows stayed. An old button erased the new value, and the guide now warns about it. |
+| Private notes, new in 0.8.6 | Tested 2026-12-25 in Chrome with a local copy of Firebase and two made-up users: adding, changing, deleting, a save without internet, and the address of somebody else's note. The rule passed 29 checks there. Not with a real Firebase project and not on a phone. |
+| Words in the bottom menu and the introduction, changed in 0.8.6 | Tested 2026-12-25 in Chrome: the words are visible, and the introduction does not come back after a change of tab. |
+| Two more AI agents with only this skill, new in 0.8.6 | Done 2026-12-25: a recipe app with a search, and private notes in an existing app. They made dry runs only. |
 | Money, dates and totals, new in 0.8.5 | Tested 2026-12-25 in Chrome: wrong amounts and dates, the total of the month, changing and deleting one item, an old saved row without a date, and a button inside a row. Not on a phone. |
 | Two AI agents with only this skill, new in 0.8.5 | Done 2026-12-25. One got a request for a new app, one for a change in an existing app. They made dry runs only. What was wrong or unclear for them is corrected in this version. |
 | One more review of every page, new in 0.8.4 | Done 2026-12-25 by an AI. A program checked the names and options in almost all code examples and found no wrong one, and all external links opened. The changed first example passed a dry run. |

@@ -66,6 +66,7 @@ DslWidget introCard(String title, String text) => Column(
 app.ensurePage(
   'IntroPage',
   route: '/intro',
+  onLoad: [UpdateAppState.set('introSeen', true)],
   body: Scaffold(
     body: Column(
       children: [
@@ -85,10 +86,7 @@ app.ensurePage(
             name: 'StartButton',
             width: double.infinity,
             height: 48,
-            onTap: [
-              UpdateAppState.set('introSeen', true),
-              const NavigateBack(navigateToRootPageOnFailure: true),
-            ],
+            onTap: const NavigateBack(navigateToRootPageOnFailure: true),
           ),
         ),
       ],
@@ -115,7 +113,7 @@ app.ensurePage(
 - `isInitial: true` makes this the page that opens first. Without it, a new app opens its old `HomePage`, and nobody sees the introduction.
 - `persisted: true` saves the answer on the phone, so the introduction does not come back the next time.
 - The introduction opens on top of the start page, and **Start** goes back to it. Do not use `Navigate('StartPage')` there: it makes a second start page, and the Back button shows the first one again. `navigateToRootPageOnFailure` is for the web: after a refresh there is no page to go back to, so the app opens its first page.
-- Somebody who leaves the introduction with the Back button did not press **Start**. They see it again the next time.
+- `introSeen` is saved when the introduction opens, not with the **Start** button. A page in the bottom menu runs its `onLoad` again after every change of tab. Somebody who left with the Back button would then get the introduction again and again.
 - The Start button is on every card, so nobody has to swipe through all of them.
 - Keep it to two or three cards. Do not ask for permissions here. Ask when the user needs the camera or the location.
 - If the start page is already in the project, do not declare it again. Add the `If` to the page load of the page that opens first, as in [change an existing page](pages-and-components.md#change-an-existing-page).

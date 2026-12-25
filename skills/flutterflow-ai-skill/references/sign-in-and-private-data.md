@@ -135,6 +135,8 @@ app.firebaseAuth(
 The list listens for changes while it is on the screen, and Firebase counts every changed document that it receives as a read. To load it only once, add `singleTimeQuery: true` to `FirestoreQuery(...)`. Then a new row does not appear by itself.
 
 - Every document stores the user ID of its owner. The query asks only for documents of the signed-in user.
+- `limit: 20` hides older books without a word. Choose a number that fits, and tell the user.
+- **This Add button is only the shortest example.** It says nothing when the save fails. Without internet, Firebase keeps the new book on the phone and sends it later. For a page where people write something of their own, with messages, use [private notes](private-notes.md).
 - `loading:` and `empty:` must be components, not plain widgets.
 - The buttons read the text straight from the fields. Do not use `onChanged: SetState(...)` for this. It waits 2 seconds after the last key, so a quick tap would send an old or empty password.
 - `obscureText: true` hides the password while the user types.
@@ -142,7 +144,7 @@ The list listens for changes while it is on the screen, and Firebase counts ever
 
 ## Close the page and the open rule
 
-Do this in a separate script, after the push that adds the pages. Without it, two things are wrong (seen on a live project, 2026-12-23):
+**Put this in the same script that makes the collection and the pages, at the end.** Then there is no time in which the data is open. On 2026-12-25 we pushed a script like that, and the exported rules never had an open block for the new collection. If the pages are already in the project, use a separate script. Without this part, two things are wrong (seen on a live project, 2026-12-23):
 
 - A signed-out person can open `/my-books` by its address. They see no books, only "Loading..." that never ends.
 - FlutterFlow makes its own rules for the new collection, and they let **everyone** read, change and delete the books. If somebody presses Deploy for the Firestore **rules** in FlutterFlow, these can replace the safe rule below.
@@ -167,11 +169,10 @@ app.raw((project) {
 });
 ```
 
-- For a **new** page you can use `setPageRequiresAuth` in the same script, after `ensurePage`. Then it is never open to everyone.
 - Name only collections that exist in FlutterFlow. The script stops at any other name.
 - The list must name every private collection. If you use the `users` collection, write `['books', 'users']`. User documents often hold e-mail addresses.
 - `isExcluded` is the **Exclude** option in the FlutterFlow Firestore rules. From then on you keep the rule for this collection yourself.
-- The dry run lists only the page. It does not mention the rule setting, so tell the user about it.
+- The dry run can leave out a new collection, and it does not mention the rule setting. Tell the user about both.
 - After the push, look at `generated_code/firebase/firestore.rules`. There must be no `match /books` with `if true` in it, and no such block for `users`. The editor can still say `Firestore rules not deployed`, also when your own rule is live. That message is about FlutterFlow's own deploys. In our test (2026-12-24), pressing **Deploy** for the rules with `books` excluded kept the live `books` block, and all 12 access checks still passed. Publish your own rule first. In the Deploy dialog, open **After** and check that your block is there before you press **Deploy Now**. If it is missing, press **Cancel**.
 
 ## The rule that protects the data
@@ -213,6 +214,7 @@ service cloud.firestore {
 - **How to publish it:** in the Firebase console, open **Firestore Database > Rules**. Save a copy of the rules that are there. Add your blocks, and keep the blocks of the other collections. Show the user the complete new rules and the Firebase project ID, and wait for a yes. Then the user presses **Publish**. This replaces the whole live file.
 - **One open block opens everything it covers.** If the live rules have a block such as `match /{document=**}` with `if true` or a date in it, it also opens your private collection. Tell the user. Remove it only after a yes, and only when every collection has its own block.
 - **Never run `firebase deploy` inside `generated_code/firebase`, and never run `flutterflow deploy-firebase`.** Both use FlutterFlow's rules file. Once `books` is excluded, the rules file there has no block for it, so the deploy would remove it and lock everyone out.
+- **Who can still read the data?** With these rules, no other user of the app. The owner of the Firebase project, and everyone who has access to its console, can still read everything. Say this when the user asks if the data is really private.
 - Rules do not filter a list. If the query does not ask for the user's own documents only, Firebase refuses the whole query.
 - Read [how rules are deployed](state-actions-and-data.md#firebase-firestore) first. A deploy from the wrong place can remove other rules.
 - Test signed out, and as a second user who must not see the first user's books.
@@ -225,8 +227,7 @@ service cloud.firestore {
 
 1. First push the pages without sign-in and without Firestore.
 2. The user sets up Firebase in FlutterFlow.
-3. Add sign-in and Firestore with a second script.
-4. Close the page and the open rule with a third script.
-5. After the user's yes, publish the rule in the Firebase console and deploy only the index, wait until the index is ready, then test with two made-up users.
+3. Add sign-in and Firestore with a second script. The same script closes the page and the open rule.
+4. After the user's yes, publish the rule in the Firebase console and deploy only the index, wait until the index is ready, then test with two made-up users.
 
 Until step 2 is done, the check stops with `... but Firebase config files are not uploaded`. The workspace sample `references/auth_shell_dsl.dart` hides this message with a filter called `_keepValidationError`. You may use that filter for a dry run, to check the rest of the script. Never use it for a push. A check that passes with it does not mean that Firebase is ready, so say this to the user.

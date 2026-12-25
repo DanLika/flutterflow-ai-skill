@@ -160,11 +160,25 @@ app.bottomNav(items: [
   BottomNavItem(shelf, icon: 'home'),
   BottomNavItem(add, icon: 'add'),
 ]);
+
+// The words under the icons. Without this part, the menu has only icons.
+app.raw((project) {
+  project.ensureNavBar()
+    ..showSelectedLabels = true
+    ..showUnselectedLabels = true;
+  const words = {'ShelfPage': 'Books', 'AddBookPage': 'Add'};
+  words.forEach((page, word) {
+    findPage(project, name: page)!.node.props.scaffold.ensureNavBarItem().label =
+        FFText(textValue: FFStringValue(inputValue: word));
+  });
+});
 ```
 
 - **Empty list:** `empty:` and `loading:` on a ListView work only with `query:` (a database list). For a list from app state, show a text with `visible:` as above.
 - **Form:** `ValidateForm` comes first, so the other actions run only when the form is valid. `ClearTextField` empties the field after saving. Without it, a second tap on Save adds the same book again. `required: true` accepts a name made of spaces only, because the generated check looks only for an empty text.
 - **Typed text:** read it from the field with `WidgetState('TitleField', WidgetStateProperty.text)`, as above. Do not save it with `onChanged: SetState(...)` for a button. In the exported code `onChanged` waits 2 seconds after the last key, so a quick tap on the button uses old or empty text (seen 2026-12-23).
+- **Words in the menu:** `BottomNavItem` has no setting for them. Without the last part of the example, the exported menu showed only icons, and their names were empty, so a screen reader has nothing to say either (2026-12-25).
+- **A page in the menu is made again every time the user comes back to its tab.** Its page state and typed text are gone, and its `onLoad` runs again. Keep what must stay in app state.
 - **Bottom navigation:** put your start page first in `app.bottomNav`. In our exported app, the app opened the first item of the bar, although another page in the bar had `isInitial: true`. A second script with `app.bottomNav` added its items to the bar and did not remove the old ones. Removing a page also removed its item from the bar (all three seen 2026-12-24).
 - **Saved message:** look at it in light mode after the first push. In our test app, the message from the first push was white on a transparent background. In a later test project it was easy to read (2026-12-24). If yours is hard to read, set its background colour in FlutterFlow.
 - **Dark mode:** without `textColor:`, the text of a filled button is always white. When `primary` is a light colour in dark mode, nobody can read it: white on our light green has a contrast of 1.8 to 1, and small text needs at least 4.5 to 1. What to do depends on your `primary` colour:

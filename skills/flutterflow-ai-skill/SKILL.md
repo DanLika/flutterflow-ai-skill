@@ -89,6 +89,7 @@ The second command creates the project and prints its ID. From then on, use the 
 | Data that stays on the phone, and what an update does to it | [saved-data-and-updates.md](references/saved-data-and-updates.md) |
 | Data from an API: loading, empty, error, try again | [data-from-an-api.md](references/data-from-an-api.md) |
 | Sign-in, and data that only its owner may see | [sign-in-and-private-data.md](references/sign-in-and-private-data.md) |
+| A private list in Firestore: add, open, change, delete, with messages | [private-notes.md](references/private-notes.md) |
 | Sign-in with Google or Apple | [google-and-apple-sign-in.md](references/google-and-apple-sign-in.md) |
 | Choosing or saving a photo, notifications on the phone | [photos-and-notifications.md](references/photos-and-notifications.md). Photos that others can see: also [photo-privacy.md](references/photo-privacy.md) |
 | The place and other details hidden in a photo | [photo-privacy.md](references/photo-privacy.md) |

@@ -4,7 +4,7 @@
 
 A free set of instructions for your AI coding agent. You describe the change in your own words. The agent reads your project, prepares the change, tests it and asks for your yes before it touches the real app.
 
-[![Version 0.8.5](https://img.shields.io/badge/version-0.8.5-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
+[![Version 0.8.6](https://img.shields.io/badge/version-0.8.6-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
 
 **[Install](#install)** · **[I am new to this](#i-am-new-to-this)** · **[What has been tested](TESTING.md)** · **[Example app](skills/flutterflow-ai-skill/examples/reading_list.dart)**
 
@@ -83,7 +83,7 @@ It covers pages, layout, forms, sheets, lists, images, tabs, animations, state, 
 
 On Linux we tested only the installation. [TESTING.md](TESTING.md) has every test with its date.
 
-**New in 0.8.5:** a guide for money, dates and totals, and corrections after two AI agents tried it on their own. **New in 0.8.3:** a Delete button that is easier to read. All changes are on the [releases page](https://github.com/DanLika/flutterflow-ai-skill/releases).
+**New in 0.8.6:** private data is closed from the first push, a guide for private notes, and words under the icons of the bottom menu. **New in 0.8.5:** a guide for money, dates and totals. All changes are on the [releases page](https://github.com/DanLika/flutterflow-ai-skill/releases).
 
 ## What you need
 
@@ -193,6 +193,7 @@ Start with [SKILL.md](skills/flutterflow-ai-skill/SKILL.md) and use the map:
 - [Saved data and app updates](skills/flutterflow-ai-skill/references/saved-data-and-updates.md)
 - [Data from an API](skills/flutterflow-ai-skill/references/data-from-an-api.md)
 - [Sign-in and private data](skills/flutterflow-ai-skill/references/sign-in-and-private-data.md)
+- [Private notes: add, open, change and delete in Firestore](skills/flutterflow-ai-skill/references/private-notes.md)
 - [Deleting an account and its data](skills/flutterflow-ai-skill/references/deleting-an-account.md)
 - [Sign-in with Google and Apple](skills/flutterflow-ai-skill/references/google-and-apple-sign-in.md)
 - [Photos and notifications](skills/flutterflow-ai-skill/references/photos-and-notifications.md)

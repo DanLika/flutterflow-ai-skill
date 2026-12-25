@@ -109,6 +109,7 @@ final checks = <DslAction>[
 |---|---|
 | `Navigate` opens the page | Yes, every time, because it is a new copy |
 | The user comes **back** to it from a later page | No. The page was still there, underneath |
+| The user taps its item in the bottom menu again, from another tab | Yes. The page is made again, and its page state and typed text are gone |
 
 So do not count on `onLoad` to show fresh data after Back. Keep a value that changes on another page in app state, or show it with a live database query. For a page that exists already, `app.editPageOnLoad(ff.Pages.shelfPage, [...])` sets the actions. It **replaces** all page load actions that are there, so include the ones you want to keep.
 

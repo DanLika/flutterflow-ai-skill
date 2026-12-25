@@ -130,7 +130,7 @@ app.ensurePage(
 
 - **`response:` describes the answer.** The answer here is one object with a list called `docs`, so there are two structs. If the answer itself is a list, write `response: listOf(foundBook)`.
 - **`look` is one word for what the user sees:** start, loading, empty, error or done. One value is easier than four yes-or-no values, because two of them can never be true together.
-- **A missing number becomes 0.** Some books have no year, and the app would show "0". That is why the year is hidden when it is 0. A missing text becomes empty.
+- **A missing number becomes 0.** Some books have no year, and the app would show "0". That is why the year is hidden when it is 0. A missing text becomes empty. A list that is `null` becomes an empty list, so the user sees "No book found" (read in the exported code, 2026-12-25).
 - **`[q]`** in the address is the place for the typed text.
 
 ## Typed text can break an address
@@ -141,6 +141,8 @@ So always send typed text through a function like `forAddress`. This is for a pa
 
 ## Things to know
 
+- **An empty field also starts a search.** Check the text first, as in [small helpers](from-a-list-to-one-item.md#small-helpers).
+- **Is the search page in the bottom menu?** Then the results are gone after a change of tab. Keep `found` and `look` in app state instead of page state.
 - A phone can be offline. Always write `onFailure`, and give the user a button to try again.
 - `onFailure` also runs when the server answers with an error such as 404. That is how we tested the error text.
 - In a browser, the other service must allow calls from your website (*CORS*). An API can work on a phone and fail in the web version.
