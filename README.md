@@ -74,7 +74,7 @@ It covers pages, layout, forms, sheets, lists, images, tabs, animations, state, 
 | Data from an API, tabs, an introduction, search | Tested on an Android phone, the last corrections only in Chrome |
 | Email sign-in and a private Firestore list | Tested in Chrome |
 | Private notes: add, open, change, delete, and the rule that keeps others out | Tested in Chrome with a local copy of Firebase |
-| Money, dates and totals | Tested in Chrome |
+| Money, dates and totals | Tested in Chrome and partly on an iPhone simulator |
 | Supabase and Cloud Functions | Tested only on our own computer |
 | Publishing to the app stores | Written from the official pages, not tested |
 | A page from a picture, wide screens and ready-made widgets | Tested in Chrome |

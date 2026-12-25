@@ -2,7 +2,7 @@
 
 With this page you can build a list of expenses: type an amount such as 12,50, choose a category and a date, see the newest first and the total of this month, and change or delete one. The same parts work for hours, distances or anything else that you add up.
 
-How this page was checked: on 2026-12-25 we used these pages in a test app in Chrome, 390 points wide. We tried wrong amounts and dates, added three expenses, changed one, cancelled a delete, deleted one and opened the app again. Not tested on a phone, so also not the decimal keyboard.
+How this page was checked: on 2026-12-25 we used these pages in a test app in Chrome, 390 points wide. We tried wrong amounts and dates, added three expenses, changed one, cancelled a delete, deleted one and opened the app again. On an iPhone simulator with a German region, the decimal keyboard had a comma. We added an expense there, opened it, cancelled a delete and started the app again. The page with the plants worked there too. Not tested on a real phone.
 
 It uses the shape from [a list to one item](from-a-list-to-one-item.md): every item has an ID, and the page finds it by that ID. Read that page first.
 
