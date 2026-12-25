@@ -212,14 +212,26 @@ app.ensurePage(
 ```
 
 - The message is above the button, so it stays visible when the keyboard is open.
-- FlutterFlow's own red for errors is weak on a light page: its contrast is 2.8 to 1, and small text needs at least 4.5 to 1. This line gives a darker red in light mode and a lighter one in dark mode (5.9 and 6.9): `app.themeColor('error', 0xFFB3261E, dark: 0xFFFF8A80);`. It changes the colour in the whole app, so ask first. We tried this line only in a dry run.
+- FlutterFlow's own red for errors is weak on a light page: its contrast is 2.8 to 1, and small text needs at least 4.5 to 1. This line gives a darker red in light mode and a lighter one in dark mode (5.9 and 6.9): `app.themeColor('error', 0xFFB3261E, dark: 0xFFFF8A80);`. It changes the colour in the whole app, so ask first.
+- **The small message under a field with `required: true` does not use that colour.** It has its own red, which is hard to read in dark mode (3.2 to 1). This gives it the colour of the theme. The normal commands have no setting for it, so this changes the field directly. In Chrome the message was then easy to read in both modes (5.9 and 6.9, 2026-12-25):
+
+  ```dart
+  app.editPage('SignUpPage', (page) {
+    page.mutateNode(page.findByName('EmailField'), (node) {
+      final style = node.props.textField.inputDecoration.ensureErrorTextStyle();
+      style.colorValue = FFColorValue(
+        inputValue: FFColor(themeColor: FFColor_ThemeColor.ERROR),
+      );
+    });
+  });
+  ```
 - The list grows inside the part that scrolls. This is for a short list. For a long one, give the list its own `Expanded`, as in [lists and images](lists-and-images.md).
 - The guests are saved only on this phone. For a list on two phones you need a database.
 
 ## Rules for fields
 
 - **Give every field a `label`.** A `hint` disappears when the user types.
-- **Choose the keyboard:** `Keyboard.text`, `Keyboard.number` or `Keyboard.email`. It only changes the keys. The user can still paste letters into a number field, so check the value. A function that checks for a whole number from 1 to 60 is in [small helpers](from-a-list-to-one-item.md#small-helpers).
+- **Choose the keyboard:** `Keyboard.text`, `Keyboard.number` or `Keyboard.email`. It only changes the keys. The user can still paste letters into a number field, so check the value. **For an amount such as 12,50,** the number keyboard of an iPhone may have no comma or point. After the page, in the same script, give the field the decimal keyboard with `page.update(page.findByName('AmountField'), (patch) => patch.keyboardType(KeyboardType.decimal))` inside `app.editPage`. The whole recipe is in [money and dates](money-and-dates.md). A function that checks for a whole number from 1 to 60 is in [small helpers](from-a-list-to-one-item.md#small-helpers).
 - **Save what you checked.** If the check ignores spaces around a text, the text field still has them. Remove them before you save, with `trimmed` from the same page.
 - **Say what is wrong and how to fix it.** "Enter your email" is better than "Invalid".
 - **Passwords:** `obscureText: true`.

@@ -34,6 +34,23 @@ A function cannot have imports and cannot read app state by itself. Pass the val
 
 **Every argument can be empty (`null`), also a list.** FlutterFlow writes the function as `int? countFinished(List<BookStruct>? books)`. So write `(books ?? [])` or `(total ?? 0)` before you use a value. Without it, a call such as `books.where(...)` does not build (tested with the code exported from a live project, 2026-12-23), and a text can show the word `null`. The dry run does not warn you about either.
 
+**When you go through a list with `for`, write `[...?books]`.** With `(books ?? [])` there, Dart no longer knows what kind of items the list has. Then `total += b.pages` does not build, and a misspelled field name is not found by any check, only when the app runs (tested with the Dart analyzer, 2026-12-25). In `(books ?? []).where(...)` it is fine.
+
+```dart
+final totalPages = app.customFunction(
+  'totalPages',
+  args: {'books': listOf(book)},
+  returns: int_,
+  code: '''
+var total = 0;
+for (final b in [...?books]) {
+  total += b.pages;
+}
+return total;
+''',
+);
+```
+
 The `r` before the quote stops your script from filling in `$finished` too early. Without it, Dart looks for `finished` in the script and fails.
 
 ## Custom action: write the whole function
@@ -139,7 +156,7 @@ The CLI does not choose a package or a version for you. Check that the package s
 
 ## Changing code that already exists
 
-`app.customFunction`, `app.customAction` and `app.customWidget` create new items. In a later script, the same declaration does nothing. The same name with different code stops with an error (tested with a function, 2026-12-23).
+`app.customFunction`, `app.customAction` and `app.customWidget` create new items. In a later script, the same declaration does nothing. The same name with different code stops with an error (tested with a function, 2026-12-23). So to **use** an existing function in a later script, write the same declaration again, with exactly the live code, and call it as before (dry run, 2026-12-25).
 
 To change an existing item, read its current code first, save a copy of it, and keep the parts you were not asked to change. Then use the matching update call: `updateCustomFunction`, `updateCustomAction` or `updateCustomWidget`. This prints the current code of every custom function and stops without a push:
 
@@ -188,10 +205,36 @@ Do not copy a file out of `generated_code/` and send it back as the new code. Fl
 The CLI checks the format, the names and the shape of custom code. It does not check that the code fits the rest of your project. A wrong field name or a missing import can pass a dry run. In our test, a widget with a misspelled setting name in its code passed too.
 
 1. The workspace has a scratch folder called `.ffai_staging`. Put the code in a file under `.ffai_staging/lib/`. For a widget, add `import 'package:flutter/material.dart';` at the top of this test file only. For a custom function, wrap the body in a complete function in this test file, such as `String? progressLabel(int? finished, int? total) { ... }`. Keep the question marks, because FlutterFlow writes them too.
-2. Prepare the folder once, then run `dart analyze .ffai_staging/` and fix the errors. You need Flutter for this, and a fresh `generated_code/` (run `flutterflow ai refresh-context <project-id>` first). So it only works for a project that already exists. For a new app, skip steps 1 and 2 until after the first push.
+2. Prepare the folder once, then run `dart analyze .ffai_staging/` and fix the errors. You need Flutter for this, and a fresh `generated_code/` (run `flutterflow ai refresh-context <project-id>` first). So it only works for a project that already exists. For a new app, use the [short check](#a-short-check-for-functions) before the first push, and these two steps after it.
    - Open `.ffai_staging/pubspec.yaml`. Under `dependencies:` it says `generated_code:`. Replace that one word with the `name:` from `generated_code/pubspec.yaml`. Leave the `path:` line as it is. Without this, the next command stops with `"name" field doesn't match expected name`.
    - Run `flutter pub get` inside `.ffai_staging`.
    - We tested this on 2026-12-23. It found a misspelled setting name that a dry run lets through. A warning about `flutter_lints` in `analysis_options.yaml` is harmless. If you see `Undefined class 'Widget'`, the preparation did not work.
 3. Copy the code into your script without the added import, and do a dry run. For a custom function, copy only the body.
 4. After the push of a custom widget, the editor shows the warning `Custom widgets have not been compiled or validated`. Click it. FlutterFlow then checks the code. In our test the warning went away when the code was right (2026-12-24).
 5. Run the app from FlutterFlow and use the feature ([ways to run it](https://docs.flutterflow.io/testing/run-your-app)). Only that shows that the code works. If the code calls a paid or AI service, ask before the first real call and say how many calls you will make. Test with a fixed sample answer first.
+
+### A short check for functions
+
+This works before the first push too, because it needs no project. Make one file outside `dsl/`, for example `check/functions.dart`. Write a small class with the same name as the data type plus `Struct`, and put every body in a complete function:
+
+```dart
+class BookStruct {
+  BookStruct(this.pages);
+  final int pages;
+}
+
+int? totalPages(List<BookStruct>? books) {
+  var total = 0;
+  for (final b in [...?books]) {
+    total += b.pages;
+  }
+  return total;
+}
+
+void main() {
+  print(totalPages([BookStruct(120), BookStruct(80)])); // 200
+  print(totalPages(null)); // 0
+}
+```
+
+Run `dart analyze check/functions.dart`, and then `dart run check/functions.dart` to see the answers. Try an empty list and wrong input too. Every function in the project has a `?` after its arguments and its result, so write it here as well.

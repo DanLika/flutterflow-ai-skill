@@ -81,6 +81,7 @@ The second command creates the project and prints its ID. From then on, use the 
 | Bottom sheets, dialogs, "are you sure?" | [sheets-and-dialogs.md](references/sheets-and-dialogs.md) |
 | Lists with add and delete, empty lists, images | [lists-and-images.md](references/lists-and-images.md) |
 | Tap a row to open one item, then change or delete it | [from-a-list-to-one-item.md](references/from-a-list-to-one-item.md) |
+| Money, dates, a total of this month, what is due today | [money-and-dates.md](references/money-and-dates.md) |
 | Tabs, an introduction that is shown once, search in a list | [tabs-intro-and-search.md](references/tabs-intro-and-search.md) |
 | Movement when a page opens or after a tap | [animations.md](references/animations.md) |
 | Several actions in a row, opening pages and going back, double taps | [actions-and-navigation.md](references/actions-and-navigation.md) |

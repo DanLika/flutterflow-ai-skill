@@ -32,7 +32,7 @@ final genreDropdown = Dropdown(
 );
 ```
 
-- **A start value must be one of the options, letter for letter** ([docs](https://docs.flutterflow.io/resources/forms/dropdown)). `value: 'novel'` does not match `'Novel'`. Leave `value` out to show the hint. The script takes only fixed options, not a list from your data.
+- **A start value must be one of the options, letter for letter** ([docs](https://docs.flutterflow.io/resources/forms/dropdown)). `value: 'novel'` does not match `'Novel'`. Leave `value` out to show the hint. The script takes only fixed options, not a list from your data. To show a saved choice when a page opens, give `value:` a custom function that returns it, or `null` for a new item. See [money and dates](money-and-dates.md#add-change-and-delete).
 - `required: true` needs a `Form` around it and `ValidateForm`. See [keyboard and forms](keyboard-and-forms.md).
 
 ## Date and time

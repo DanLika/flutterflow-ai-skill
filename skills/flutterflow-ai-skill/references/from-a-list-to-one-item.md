@@ -18,7 +18,7 @@ final nextPlantId = app.customFunction(
   returns: int_,
   code: '''
 var highest = 0;
-for (final p in (plants ?? [])) {
+for (final p in [...?plants]) {
   if (p.id > highest) highest = p.id;
 }
 return highest + 1;
@@ -57,7 +57,7 @@ final plantName = app.customFunction(
   args: {'plants': listOf(plant), 'plantId': int_},
   returns: string,
   code: '''
-for (final p in (plants ?? [])) {
+for (final p in [...?plants]) {
   if (p.id == plantId) return p.name;
 }
 return '';
@@ -69,7 +69,7 @@ final plantDays = app.customFunction(
   args: {'plants': listOf(plant), 'plantId': int_},
   returns: string,
   code: r'''
-for (final p in (plants ?? [])) {
+for (final p in [...?plants]) {
   if (p.id == plantId) return '${p.days}';
 }
 return '';
@@ -170,7 +170,7 @@ app.ensurePage(
 );
 ```
 
-- **`onTap:` on the `Container` makes the whole row a button.** Do not put another button inside such a row before you have tried both.
+- **`onTap:` on the `Container` makes the whole row a button.** A button inside such a row is shown in [what is due now](money-and-dates.md#what-is-due-now-with-a-button-in-every-row).
 - The search starts about two seconds after the last letter. To make it faster, see [the delay](silent-traps.md#typing-changes-something-after-two-seconds).
 
 ## One page to add, change and delete
@@ -252,6 +252,7 @@ app.ensurePage(
                         ),
                       }),
                     ),
+                    const NavigateBack(navigateToRootPageOnFailure: true),
                   ],
                   orElse: [
                     If(
@@ -272,11 +273,14 @@ app.ensurePage(
                             ),
                           }),
                         ),
+                        const NavigateBack(navigateToRootPageOnFailure: true),
+                      ],
+                      orElse: [
+                        SetState('problem', 'This plant was already deleted.'),
                       ],
                     ),
                   ],
                 ),
-                const NavigateBack(navigateToRootPageOnFailure: true),
               ],
             ),
           ],
@@ -322,7 +326,7 @@ app.ensurePage(
 - **A text field has no start value in a script.** `SetFormField` fills it when the page opens.
 - **The new item replaces the whole old one.** Write every field of the data type in `Struct(...)`, also the ones that this page does not change. A field that you leave out is lost.
 - **The Delete button is not red.** White letters on FlutterFlow's own red have a contrast of only 3.1 to 1, and small text needs at least 4.5 to 1. The word and the question say what happens. The red message on a light page has the same problem, and [this line](keyboard-and-forms.md#a-field-that-may-stay-empty-with-a-list-on-the-same-page) gives a darker red.
-- **Look for -1 before you change or delete.** It means that the item is no longer there.
+- **Look for -1 before you change or delete.** It means that the item is no longer there. Say so and stay on the page. Going back without a word would look as if the change was saved.
 - The page never keeps the place of the plant. It looks for it again at the moment of the tap.
 
 ## Two small extras

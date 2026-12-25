@@ -115,8 +115,9 @@ app.raw((project) => addDataStructField(
 ));
 ```
 
-- **Then look at every action that writes a whole row.** An old button does not know the new field. When it changes a row, it writes the row without the field, and the saved value is gone. Find these places in the exported code with `grep -rn "PlantStruct(" generated_code/lib`, and add the field to each of them.
-- The dry run does not list the new field. Tell the user about it yourself.
+- **Then look at every action that writes a whole row.** An old button does not know the new field. When it changes a row, it writes the row without the field, and the saved value is gone. Find these places in the exported code with `grep -rn "PlantStruct(" generated_code/lib`, and add the field to each of them. Safer: change only one field with a function, as in [what is due now](money-and-dates.md#what-is-due-now-with-a-button-in-every-row). Then the other fields stay.
+- **Ask what an empty value means for the old rows.** For example: does a plant without a date need water now, or not?
+- The dry run does not list the new field. It can even print `Edit summary: No changes detected`. That is normal here. Tell the user about the field yourself.
 - Push the field first, and use it on new pages in a second script. In the same script, a new page stops with `Field ... is not on struct ...`.
 - We tried this on 2026-12-25 in Chrome. A row saved without the field was still there. An old Save button, which did not know the new field, erased its value from the row that it saved.
 - Never remove or rename a field this way. See the table above.

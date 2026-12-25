@@ -4,7 +4,7 @@
 
 A free set of instructions for your AI coding agent. You describe the change in your own words. The agent reads your project, prepares the change, tests it and asks for your yes before it touches the real app.
 
-[![Version 0.8.4](https://img.shields.io/badge/version-0.8.4-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
+[![Version 0.8.5](https://img.shields.io/badge/version-0.8.5-4B39EF)](#install) [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE) [![Tested with FlutterFlow CLI 0.0.56](https://img.shields.io/badge/tested%20with-FlutterFlow%20CLI%200.0.56-555555)](TESTING.md) [![Unofficial](https://img.shields.io/badge/project-unofficial-lightgrey)](#about-this-project)
 
 **[Install](#install)** · **[I am new to this](#i-am-new-to-this)** · **[What has been tested](TESTING.md)** · **[Example app](skills/flutterflow-ai-skill/examples/reading_list.dart)**
 
@@ -83,7 +83,7 @@ It covers pages, layout, forms, sheets, lists, images, tabs, animations, state, 
 
 On Linux we tested only the installation. [TESTING.md](TESTING.md) has every test with its date.
 
-**New in 0.8.4:** corrections after one more review of every page. **New in 0.8.3:** a Delete button that is easier to read. **New in 0.8.1:** an animation needs only one push, and buttons that are easier to read in dark mode. All changes are on the [releases page](https://github.com/DanLika/flutterflow-ai-skill/releases).
+**New in 0.8.5:** a guide for money, dates and totals, and corrections after two AI agents tried it on their own. **New in 0.8.3:** a Delete button that is easier to read. All changes are on the [releases page](https://github.com/DanLika/flutterflow-ai-skill/releases).
 
 ## What you need
 
@@ -185,6 +185,7 @@ Start with [SKILL.md](skills/flutterflow-ai-skill/SKILL.md) and use the map:
 - [From a picture or Figma to a page](skills/flutterflow-ai-skill/references/from-a-picture-to-a-page.md)
 - [Wide screens and accessibility](skills/flutterflow-ai-skill/references/wide-screens-and-accessibility.md)
 - [From a list to one item: open, change, delete](skills/flutterflow-ai-skill/references/from-a-list-to-one-item.md)
+- [Money, dates and totals](skills/flutterflow-ai-skill/references/money-and-dates.md)
 - [Tabs, an introduction and search](skills/flutterflow-ai-skill/references/tabs-intro-and-search.md)
 - [Animations](skills/flutterflow-ai-skill/references/animations.md)
 - [Actions and navigation](skills/flutterflow-ai-skill/references/actions-and-navigation.md)
