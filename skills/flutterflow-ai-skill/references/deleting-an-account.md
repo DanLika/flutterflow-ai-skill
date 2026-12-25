@@ -162,6 +162,7 @@ app.ensurePage(
           'Back',
           name: 'AccountBackButton',
           variant: ButtonVariant.text,
+          textColor: Colors.primaryText,
           width: double.infinity,
           height: 48,
           onTap: const NavigateBack(navigateToRootPageOnFailure: true),

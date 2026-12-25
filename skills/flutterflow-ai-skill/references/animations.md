@@ -6,9 +6,36 @@ How this page was checked: the snippets were pushed to a test project with SDK 0
 
 ## Fade in and move up when the page opens
 
-An animation is added to a widget that **already exists in the project**. So it takes two scripts: the first one makes the page, the second one adds the animation. In one script it fails with `Expected a generated FlutterFlow project handle`.
+A widget gets its animation in an `app.editPage` block, not where you create it. For a page that you make in this script, put the block after the page, in the **same script**. Then one push is enough:
 
-Plan this with the user from the start, because it means **two pushes and two questions**. The second script cannot even do a dry run before the first push: the new page has no generated name yet, so it stops with `Member not found: 'guestsPage'`. The title stays still until the second push.
+```dart
+app.ensurePage(
+  'WelcomePage',
+  route: '/welcome',
+  body: Scaffold(
+    body: Column(
+      padding: 16,
+      children: [Text('Welcome to my books', name: 'WelcomeTitle')],
+    ),
+  ),
+);
+
+app.editPage('WelcomePage', (page) {
+  page.update(
+    page.findByName('WelcomeTitle'),
+    (patch) => patch.animations([
+      WidgetAnimation(
+        trigger: AnimationTrigger.onPageLoad,
+        effects: [FadeEffect(begin: 0, end: 1, durationMs: 400)],
+      ),
+    ]),
+  );
+});
+```
+
+We pushed a page with a fade, a slide and an animation after a tap this way, and the animations are in the exported app (2026-12-25). In Chrome, the box grew after the tap.
+
+For a page that was there **before** this script, use the generated names instead. With a plain name, the script usually stops with a message that starts with `Use ff.Pages.` or with `Expected a generated FlutterFlow project handle`.
 
 ```dart
 final title = ff.Pages.booksPage.widgets.byText('My books').single;

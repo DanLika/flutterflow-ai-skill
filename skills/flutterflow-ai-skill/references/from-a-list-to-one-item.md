@@ -35,6 +35,8 @@ final plantIndex = app.customFunction(
 
 `plantIndex` gives the place of the plant at this moment, or -1 when it is gone.
 
+After you delete the newest plant, the next new one gets its number again. That is fine here, because nothing else remembers the number. If another list in your app stores plant IDs, keep the highest number in its own saved app state field and only count up.
+
 Does your list already have saved items without an ID? They all get the ID 0. Read [saved data and updates](saved-data-and-updates.md) before you add one.
 
 ## Small helpers
@@ -304,6 +306,7 @@ app.ensurePage(
           'Back',
           name: 'PlantBackButton',
           variant: ButtonVariant.text,
+          textColor: Colors.primaryText,
           width: double.infinity,
           height: 48,
           onTap: const NavigateBack(navigateToRootPageOnFailure: true),

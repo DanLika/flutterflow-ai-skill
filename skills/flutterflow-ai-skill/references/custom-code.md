@@ -30,7 +30,7 @@ Use the result where a value goes: `Text(CustomFunction(progressLabel, args: {'f
 
 A function cannot have imports and cannot read app state by itself. Pass the value in as an argument ([docs](https://docs.flutterflow.io/concepts/custom-code/custom-functions)).
 
-If you write a full function here, the dry run still passes, so nothing warns you.
+**The dry run does not check this code.** A full function here, a misspelled name or an argument that is called `plant` in `args` and `plants` in the code all pass. See [how to check it](#check-it-properly).
 
 **Every argument can be empty (`null`), also a list.** FlutterFlow writes the function as `int? countFinished(List<BookStruct>? books)`. So write `(books ?? [])` or `(total ?? 0)` before you use a value. Without it, a call such as `books.where(...)` does not build (tested with the code exported from a live project, 2026-12-23), and a text can show the word `null`. The dry run does not warn you about either.
 

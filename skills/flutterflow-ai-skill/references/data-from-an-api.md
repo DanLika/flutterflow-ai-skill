@@ -97,6 +97,7 @@ app.ensurePage(
               'Try again',
               name: 'RetryButton',
               variant: ButtonVariant.outlined,
+              textColor: Colors.primaryText,
               width: double.infinity,
               height: 48,
               onTap: load(),

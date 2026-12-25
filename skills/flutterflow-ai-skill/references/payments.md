@@ -81,6 +81,7 @@ app.ensurePage(
           'Restore purchases',
           name: 'RestoreButton',
           variant: ButtonVariant.outlined,
+          textColor: Colors.primaryText,
           width: double.infinity,
           height: 48,
           onTap: [ProtoAction(internal.Actions.revenueCatRestore())],

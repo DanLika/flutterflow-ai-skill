@@ -51,7 +51,7 @@ final dayText = Text(DateFormat(State('visitDay'), 'd MMM y'), name: 'VisitDayTe
 
 **Give it a `color`.** That is the colour of the chosen day. Without it, our test app showed a white number on a light background. With a colour, the day was easy to read. Read the calendar inside an action, as this button does. A `Text` cannot read it directly. The dry run stops with `Cannot access state variable from this context`.
 
-**Add a picker that opens after a tap in the editor,** with the action **Date/Time Picker** on a button, and choose its colours there ([docs](https://docs.flutterflow.io/resources/forms/date-time-picker)). A script can make this action too (`DatePicker`), but it cannot set the colours. In our export they were all transparent, so nobody could read the picker.
+**Add a picker that opens after a tap in the editor,** with the action **Date/Time Picker** on a button, and choose its colours there ([docs](https://docs.flutterflow.io/resources/forms/date-time-picker)). A script can make this action too (`DatePicker`), but the normal command has no setting for the colours. In our export they were all transparent, so nobody could read the picker.
 
 - **Try Cancel twice: before and after a day was chosen.** The next actions still run. In the code that FlutterFlow made for us, the value stays empty the first time, and later Cancel sets it to **today**. Show the chosen day on the page, so the user sees what will be saved.
 
@@ -118,7 +118,7 @@ final line = Divider(name: 'CartLine');
 ```
 
 - **An expandable needs all three parts.** `collapsed` is the text under the header while it is closed. `initiallyExpanded: true` opens it at the start. Do not put an error or a required field in it. Nobody sees it while the section is closed.
-- **An expandable made by a script has a fixed height of 200.** So there is an empty space under a short text, and a long text does not fit. The script cannot change this. Open the widget in the editor, remove its height or set another one, and look at it open and closed.
+- **An expandable made by a script has a fixed height of 200.** So there is an empty space under a short text, and a long text does not fit. The normal script commands cannot change this. Open the widget in the editor, remove its height or set another one, and look at it open and closed.
 - **`visible:` on a `Badge` hides the icon too.** To hide only the 0, set **Show Badge** from a variable in the editor ([docs](https://docs.flutterflow.io/resources/ui/widgets/built-in-widgets/badge)). Without `content`, the badge is a small dot.
 - `Divider` takes no colour or thickness when you make it. Set them in the editor. For space without a line, use `spacing`.
 

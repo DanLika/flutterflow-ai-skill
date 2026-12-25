@@ -170,6 +170,7 @@ app.bottomNav(items: [
 - **Dark mode:** without `textColor:`, the text of a filled button is always white. When `primary` is a light colour in dark mode, nobody can read it: white on our light green has a contrast of 1.8 to 1, and small text needs at least 4.5 to 1. What to do depends on your `primary` colour:
   - Dark in light mode and light in dark mode, as in this example: `textColor: Colors.primaryBackground` on every filled button. The contrast is then 4.5 and 8.8.
   - The same dark colour in both modes, as in a new FlutterFlow project: leave `textColor:` out. White has a contrast of 6.7 there, and `primaryBackground` would only have 2.3 in dark mode.
+  - A button without a fill (`ButtonVariant.text` or `ButtonVariant.outlined`): FlutterFlow gives its text the colour `primary`. In a new project that has a contrast of only 2.3 on the dark page. Write `textColor: Colors.primaryText`.
 
 ## A component
 
@@ -240,6 +241,10 @@ app.editPage(ff.Pages.booksPage, (page) {
 - **`page.ensureReplaced(old, newWidget)` puts another widget in the same place, but it forgets `Expanded`.** A list that filled the rest of the page then has no height limit any more, and the dry run still passes. Give the new widget a `name:` and add `page.mutateNode(page.findByName('NewList'), (node) => setExpanded(node, flex: 1));` with the import from the next section.
 - **A page that exists has no `state:` in the script.** Add a value with `app.editPageState(ff.Pages.booksPage, (state) => state.ensureField('filter', string.withDefault('All')));`.
 - **Do not run an insert script twice.** The result depends on what is next to that place. If the copy from the first run is still there, the second run replaces it, and later changes to that widget are lost. If something else is there now, you get a second copy. We saw both in our tests.
+
+### Some settings only work after the widget is made
+
+A maximum width, an animation, the colour of the back arrow and the loading circle of a button cannot be set where you create the widget. You do not need a second push for them. After the page, in the same script, write `app.editPage('BookPage', (page) { ... })` with the plain name of the page, and find the widget with `page.findByName('...')`. This is only for a page that the same script makes. It also works in the first script of a new app (dry run, 2026-12-25).
 
 ### Move existing widgets
 

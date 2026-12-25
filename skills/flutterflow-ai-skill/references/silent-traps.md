@@ -102,7 +102,7 @@ A widget can be drawn outside its parent, for example a wide Help button that wa
 
 The `onChanged` of a text field waits about two seconds after the last key. A button that is tapped sooner uses the old text. For a button, [read the field itself](keyboard-and-forms.md#rules-for-fields).
 
-For a search, make the time shorter. In the editor, the setting is **Update Delay (ms)** of the text field, which belongs to **Update Page On Text Change** ([docs](https://docs.flutterflow.io/resources/forms/textfield#update-page-on-change)). A script has no normal setting for it, but a raw change can set it. This is a second script, for the [search page](tabs-intro-and-search.md#search-in-a-list) after it was pushed:
+For a search, make the time shorter. In the editor, the setting is **Update Delay (ms)** of the text field, which belongs to **Update Page On Text Change** ([docs](https://docs.flutterflow.io/resources/forms/textfield#update-page-on-change)). A script has no normal setting for it, but a raw change can set it. This script is for the [search page](tabs-intro-and-search.md#search-in-a-list) after it was pushed:
 
 ```dart
 app.editPage(ff.Pages.nameSearchPage, (page) {
@@ -112,7 +112,7 @@ app.editPage(ff.Pages.nameSearchPage, (page) {
 });
 ```
 
-Take the key of the field from `inspect`. In our exported app, a field without the setting waited 2000 milliseconds before `onChanged`, and the field with it waited 300. The FlutterFlow docs describe the setting only for redrawing the page, and say not to rely on it to delay API calls. If the search costs money or reads a database, use `onSubmitted` with `maxLines: 1`. It runs when the user presses the search or done key.
+Take the key of the field from `inspect`. In the script that makes the page, put the same change after the page, with `app.editPage('NameSearchPage', ...)` and `page.findByName(...)` with the name of the field. Then you do not need a second push. In our exported app, a field without the setting waited 2000 milliseconds before `onChanged`, and the field with it waited 300. The FlutterFlow docs describe the setting only for redrawing the page, and say not to rely on it to delay API calls. If the search costs money or reads a database, use `onSubmitted` with `maxLines: 1`. It runs when the user presses the search or done key.
 
 **Check:** type one letter and count.
 
@@ -128,7 +128,7 @@ Choose a rebuild in the editor, or add `const Rebuild()` after the action. In a 
 
 A query can run once (**Single Time Query**) or keep its answer (**query cache**). Then a new row does not appear by itself ([docs](https://docs.flutterflow.io/resources/backend-query#backend-query-caching)).
 
-After saving, run `RefreshDatabaseRequest('OrderList')` with the `name:` of the list (this action is in the SDK, we did not try it). For a cached query, first use `ClearQueryCache` with the name from the cache settings.
+After saving, run `RefreshDatabaseRequest('OrderList')` with the `name:` of the list that uses `singleTimeQuery: true`. We tried it in Chrome with a local copy of Firestore (2026-12-25): the new row appeared only after this action. For a cached query, first use `ClearQueryCache` with the name from the cache settings.
 
 **Check:** close the app completely and open it again. If the row is there now, the list was old.
 
@@ -136,7 +136,7 @@ After saving, run `RefreshDatabaseRequest('OrderList')` with the `name:` of the 
 
 `visible:` decides what is drawn. A query on the page itself runs also when the only list that uses it is hidden. A list hidden with `opacity: 0` is built and loads as well. Both cost time, and reads in a paid database.
 
-Put the query on the list that needs it, and hide that list with `visible:`. That the hidden list then does not load is from experience, not tested again.
+Put the query on the list that needs it, and hide that list with `visible:`. In our exported code, the whole list with its query then stands behind an `if`, so it does not load until it is shown (2026-12-25).
 
 **Check:** look at the number of reads in the database console, with the part hidden and with it shown.
 

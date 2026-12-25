@@ -69,6 +69,7 @@ final removeSheet = app.component(
           'Keep',
           name: 'NoButton',
           variant: ButtonVariant.text,
+          textColor: Colors.primaryText,
           width: double.infinity,
           height: 48,
           onTap: const CloseDialog(),
@@ -183,5 +184,7 @@ FlutterFlow shows a loading circle in a button until its action is finished, and
 ```dart
 page.update(openButton, (patch) => patch.buttonLoading(false));
 ```
+
+For a page from the same script, use `app.editPage('BookPage', ...)` after the page, and `page.findByName('...')` with the name of the button.
 
 After this change the button in our test kept its text while the dialog was open. The other button still showed the circle.
