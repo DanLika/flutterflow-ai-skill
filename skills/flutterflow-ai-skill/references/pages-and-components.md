@@ -43,7 +43,7 @@ Button(
 - **A list inside a Column needs a limit on its height.** Wrap it: `Expanded(ListView(...))`.
 - **Text beside an icon or checkbox in a Row** needs `Expanded(Text(...))`. Without it, long text can run off the screen.
 - **Do not use a Checkbox to change its own item in a list of your own data type.** In the exported app, with a list in app state, it showed a tick after the second tap, although the saved value was *not finished* (tested 2026-12-23). The exported code remembers the tick by the content of the item, so expect the same in page state. Use two icon buttons with `visible:`, as in the [example app](../examples/reading_list.dart).
-- **Give a page its own Back button.** In light mode the automatic arrow of `AppBar` was white on an almost white bar in our exported app. Add a Back button to the page, or give the arrow the colour of the text. For that, give the `AppBar` a name, here `AppBar(title: 'Book', name: 'TopBar')`, and add this after the page (pushed 2026-12-25, and the exported code has the new colour):
+- **Give a page its own Back button.** In light mode the automatic arrow of `AppBar` was white on an almost white bar in our exported app. Add a Back button to the page, or give the arrow the colour of the text. For that, give the `AppBar` a name, here `AppBar(title: 'Book', name: 'TopBar')`, and add this after the page (tested 2026-12-25 in Chrome and on an iPhone simulator, in light mode):
 
   ```dart
   app.editPage('BookPage', (page) {

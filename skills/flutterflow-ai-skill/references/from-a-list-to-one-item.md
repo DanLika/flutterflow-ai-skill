@@ -2,7 +2,7 @@
 
 With this page you can build a list where a tap opens one item on its own page. There the user can change it or delete it. The data stays on the phone. The example is a list of plants.
 
-How this page was checked: on 2026-12-25 we used these two pages in a test app in Chrome, 390 points wide. We tried empty and wrong values, added three plants, searched, changed one, cancelled a delete, deleted one, and opened the app again. Only the right plant changed each time. After that we added the Back button and `maxLines: 1`, and those two passed only a dry run. Not tested on a phone.
+How this page was checked: on 2026-12-25 we used these two pages in a test app in Chrome, 390 points wide. We tried empty and wrong values, added three plants, searched, changed one, cancelled a delete, deleted one, and opened the app again. Only the right plant changed each time. We then tried the main steps on an iPhone simulator too, also with the keyboard open and after closing the app. Not tested on a real phone.
 
 ## Give every item an ID
 
@@ -322,7 +322,7 @@ app.ensurePage(
 
 ## Two small extras
 
-These two only passed a dry run.
+We tried both in Chrome and on an iPhone simulator (2026-12-25).
 
 - **A filter with a few choices.** Put it above the list, add a page state value for it, and give that value to the function that picks the items:
 
