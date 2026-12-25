@@ -1,6 +1,6 @@
 # What has been tested
 
-This page belongs to version 0.8.1 of the [FlutterFlow AI skill](README.md).
+This page belongs to version 0.8.2 of the [FlutterFlow AI skill](README.md).
 
 New to words like CLI, workspace or push? They are explained in [Getting started](skills/flutterflow-ai-skill/references/getting-started.md#words-you-will-meet).
 

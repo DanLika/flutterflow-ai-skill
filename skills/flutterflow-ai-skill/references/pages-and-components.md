@@ -68,7 +68,7 @@ More: [layout that fits](layout-that-fits.md), [keyboard and forms](keyboard-and
 This example has light and dark colours, a list with an empty text, a form with a required field, a Save button below the scrolling part and a bottom navigation. The script passes the check on our computer with SDK 0.0.41+1. We also pushed it to a new test project, with other page names, and used it in Chrome in light and dark mode (2026-12-24). We have not run it on a phone.
 
 ```dart
-app.themeColor('primary', 0xFF2E7D5B, dark: 0xFF7BD3AC);
+app.themeColor('primary', 0xFF2B7B60, dark: 0xFF7BD3AC);
 app.darkMode(enabled: true);
 
 final book = app.struct('Book', {'title': string, 'finished': bool_});
@@ -168,7 +168,7 @@ app.bottomNav(items: [
 - **Bottom navigation:** put your start page first in `app.bottomNav`. In our exported app, the app opened the first item of the bar, although another page in the bar had `isInitial: true`. A second script with `app.bottomNav` added its items to the bar and did not remove the old ones. Removing a page also removed its item from the bar (all three seen 2026-12-24).
 - **Saved message:** look at it in light mode after the first push. In our test app, the message from the first push was white on a transparent background. In a later test project it was easy to read (2026-12-24). If yours is hard to read, set its background colour in FlutterFlow.
 - **Dark mode:** without `textColor:`, the text of a filled button is always white. When `primary` is a light colour in dark mode, nobody can read it: white on our light green has a contrast of 1.8 to 1, and small text needs at least 4.5 to 1. What to do depends on your `primary` colour:
-  - Dark in light mode and light in dark mode, as in this example: `textColor: Colors.primaryBackground` on every filled button. The contrast is then 4.5 and 8.8.
+  - Dark in light mode and light in dark mode, as in this example: `textColor: Colors.primaryBackground` on every filled button. The contrast is then 4.6 and 8.8.
   - The same dark colour in both modes, as in a new FlutterFlow project: leave `textColor:` out. White has a contrast of 6.7 there, and `primaryBackground` would only have 2.3 in dark mode.
   - A button without a fill (`ButtonVariant.text` or `ButtonVariant.outlined`): FlutterFlow gives its text the colour `primary`. In a new project that has a contrast of only 2.3 on the dark page. Write `textColor: Colors.primaryText`.
 

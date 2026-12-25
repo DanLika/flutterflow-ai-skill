@@ -29,7 +29,7 @@ Ask the agent for this list, and correct it before it writes code:
 
 | Part | Size and spacing | Colour | Text style |
 |---|---|---|---|
-| Page | 24 on every side, 24 between the groups | `#F6F3EE` | |
+| Page | 24 on every side, 24 between the groups | `#F7F4ED` | |
 | Big card | inside 20, corners 20, line 1 | white, line `#E4DFD6` | |
 | `33%` in the card | | `#B4532A` | large, bold |
 | Button | full width, height 52, corners 26 | `#B4532A`, white text | medium, bold |
@@ -41,7 +41,7 @@ An agent can see a colour a little wrong. Take the exact value with a colour pic
 First look for a page in the project that has the same kind of card, row or button, and copy its values. Use the colours and text styles of the theme when they are close. Add a new colour to the theme only when the design really needs it, and give it a value for dark mode.
 
 ```dart
-app.customColor('paper', 0xFFF6F3EE, dark: 0xFF1B1916);
+app.customColor('paper', 0xFFF7F4ED, dark: 0xFF1B1916);
 app.customColor('brick', 0xFFB4532A, dark: 0xFFB4532A);
 app.customColor('cardLine', 0xFFE4DFD6, dark: 0xFF3A362F);
 
